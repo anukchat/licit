@@ -10,5 +10,6 @@ export interface Records {
   saveAnswer(answer: Answer): Promise<void>;
   answer(matterId: string): Promise<Answer | undefined>;
   saveSession(session: SessionRecord): Promise<void>;
+  session(id: string): Promise<SessionRecord | undefined>;
   openSessions(): Promise<SessionRecord[]>;
 }

@@ -20,6 +20,7 @@ export function memoryRecords(): Records {
     saveAnswer: async (answer) => void answers.set(answer.matterId, answer),
     answer: async (matterId) => answers.get(matterId),
     saveSession: async (session) => void sessions.set(session.id, session),
+    session: async (id) => sessions.get(id),
     openSessions: async () => [...sessions.values()].filter((session) => !session.done),
   };
 }

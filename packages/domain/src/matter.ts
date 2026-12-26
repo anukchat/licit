@@ -23,6 +23,9 @@ export const SessionRecord = z.object({
   matterId: z.string(),
   agent: z.string(),
   harness: z.string(),
+  /** The turn in flight, kept so a restart can send it again. */
+  input: z.string(),
+  requestId: z.string(),
   done: z.boolean(),
 });
 export type SessionRecord = z.infer<typeof SessionRecord>;

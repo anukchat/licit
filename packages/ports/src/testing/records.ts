@@ -61,9 +61,18 @@ export function describeRecords(name: string, open: () => Promise<Records>) {
 
     it("lists only unfinished sessions", async () => {
       const records = await open();
-      const session = { id: id(), matterId: id(), agent: "research", harness: "pi", done: false };
+      const session = {
+        id: id(),
+        matterId: id(),
+        agent: "research",
+        harness: "pi",
+        input: "Do I file?",
+        requestId: id(),
+        done: false,
+      };
       await records.saveSession(session);
       expect(await records.openSessions()).toContainEqual(session);
+      expect(await records.session(session.id)).toEqual(session);
       await records.saveSession({ ...session, done: true });
       expect((await records.openSessions()).map((item) => item.id)).not.toContain(session.id);
     });

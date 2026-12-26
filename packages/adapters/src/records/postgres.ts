@@ -58,6 +58,8 @@ export async function openPostgresRecords(
         .values({ id: data.id, done: data.done, data })
         .onConflictDoUpdate({ target: sessions.id, set: { done: data.done, data } });
     },
+    session: async (id) =>
+      first(await db.select().from(sessions).where(eq(sessions.id, id)), SessionRecord),
     openSessions: async () =>
       (await db.select().from(sessions).where(eq(sessions.done, false))).map((row) =>
         SessionRecord.parse(row.data),
