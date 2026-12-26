@@ -1,0 +1,92 @@
+import type { Layer, Passage, Source } from "@lecit/domain";
+import {
+  type DocumentParser,
+  defineTool,
+  type Library,
+  type Records,
+  type Tool,
+} from "@lecit/ports";
+import { z } from "zod";
+import { libraryAgent } from "./library.ts";
+import { refresh } from "./snapshots.ts";
+
+// Where a person can read each kind of address. What has no publisher page cannot be cited.
+const PUBLISHERS: [address: RegExp, layer: Layer, url: (...parts: string[]) => string][] = [
+  [
+    /^\/us\/usc\/t(\d+)\/s([^/]+)/,
+    "statute",
+    (title, section) =>
+      `https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title${title}-section${section}`,
+  ],
+  [
+    /^\/us\/cfr\/t(\d+)\/s([^/]+)/,
+    "regulation",
+    (title, section) => `https://www.ecfr.gov/current/title-${title}/section-${section}`,
+  ],
+  [
+    /^\/us\/pl\/(\d+)\/(\d+)/,
+    "statute",
+    (congress, law) => `https://www.govinfo.gov/app/details/PLAW-${congress}publ${law}`,
+  ],
+];
+
+function sourceOf(address: string, title: string): Source | undefined {
+  for (const [pattern, layer, url] of PUBLISHERS) {
+    const match = pattern.exec(address);
+    if (match) return { id: `library:${address}`, title, url: url(...match.slice(1)), layer };
+  }
+}
+
+const escapeText = (text: string) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+export type Provisions = { library: Library; records: Records; parser: DocumentParser };
+
+/** Library search and reading, where what is read is saved so that it can be cited and checked. */
+export function provisionTools({ library, records, parser }: Provisions): Tool[] {
+  const [search, browse] = libraryAgent(library).tools;
+  if (!search || !browse) return [];
+
+  const read = defineTool({
+    name: "read_provision",
+    description:
+      "Read a provision of the library at an address. Returns the snapshot id and numbered blocks to cite.",
+    parameters: z.object({ address: z.string().min(1) }),
+    repeatable: true,
+    async execute({ address }, context) {
+      const at = address.replace(/\/$/, "");
+      const { passage, under } = await library.get(at);
+      const all = [...(passage ? [passage] : []), ...under];
+      const { output } = await browse.execute({ address: at }, context);
+      const [first] = all;
+      if (!first) return { output };
+      const source = sourceOf(at, first.path.slice(-2).join(" > ") || at);
+      if (!source || all.some((item) => item.tags.includes("proposed"))) {
+        return {
+          output: `${output}\nThis is not enacted or has no publisher page: it cannot be cited.`,
+        };
+      }
+      const paragraphs = [first.path.join(" > "), ...all.slice(0, 80).flatMap(paragraphsOf)];
+      const page = `<html><head></head><body><main>${paragraphs
+        .map((text) => `<p>${escapeText(text)}</p>`)
+        .join("")}</main></body></html>`;
+      const connector = {
+        fetch: async () => ({ bytes: new TextEncoder().encode(page), contentType: "text/html" }),
+      };
+      const { snapshot } = await refresh({ records, parser, connector }, source);
+      const blocks = snapshot.blocks.map((block) => `${block.id}: ${block.text.slice(0, 1200)}`);
+      // What cites it follows the blocks, so an amendment is never missed.
+      const citing = output.slice(Math.max(0, output.indexOf("\nCited by ")));
+      const head = `snapshot ${snapshot.id}\nCite these blocks with snapshotId "${snapshot.id}".`;
+      return {
+        output: `${head}\n${blocks.join("\n").slice(0, 10_000)}${output.includes("\nCited by ") ? citing : ""}`,
+      };
+    },
+  });
+
+  return [{ ...search, name: "search_library" }, read];
+}
+
+function paragraphsOf({ id, text, applies }: Passage) {
+  return [`${id}: ${text}`, ...(applies ? [`It ${applies}`] : [])];
+}

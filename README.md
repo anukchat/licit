@@ -30,6 +30,7 @@ pnpm check             # lint, types, tests
 pnpm eval              # scores the model in .env against evals/cases.json
 pnpm check:readers f   # reads files and reports any text or numbering lost
 pnpm extract f id      # facts from one section or paragraph of a file, using the model in .env
+pnpm library load f...   # store files as provisions; search, read and ask them (LECIT_LIBRARY=true for the app)
 ```
 
 ## Layout

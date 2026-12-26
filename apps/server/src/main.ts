@@ -4,6 +4,7 @@ import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import {
   dockerComputer,
+  openPostgresLibrary,
   openPostgresRecords,
   pgBossScheduler,
   webConnector,
@@ -23,7 +24,10 @@ const image = config.LECIT_COMPUTER_IMAGE;
 const computer = image ? dockerComputer({ image, name: "lecit-computer" }) : undefined;
 await computer?.start();
 
+const library = config.LECIT_LIBRARY ? await openPostgresLibrary(config.DATABASE_URL) : undefined;
+
 const { research, watch, host } = wire({
+  library,
   computer: computer?.env,
   records,
   connector: webConnector(),
@@ -53,6 +57,7 @@ for (const signal of ["SIGINT", "SIGTERM"]) {
     await scheduler.close();
     await host.close();
     await records.close();
+    await library?.close();
     await computer?.stop();
     process.exit(0);
   });
