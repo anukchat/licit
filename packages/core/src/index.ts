@@ -1,5 +1,6 @@
 export * from "./agent.ts";
 export * from "./catalogue.ts";
+export * from "./expand.ts";
 export * from "./extract.ts";
 export * from "./funnel.ts";
 export * from "./library.ts";

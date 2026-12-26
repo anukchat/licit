@@ -15,7 +15,8 @@ const model = decider({ retries: 5 });
 const library = model ? judged(words, model) : words;
 const search = config.LECIT_MEANING ? "Word and meaning search" : "Word search";
 const outline = model ? await words.sections() : [];
-console.log(model ? `${search}, ordered by ${model.name}` : `${search} alone`);
+const added = config.LECIT_EXPAND ? `, with terms added by ${config.LECIT_MODEL.modelId}` : "";
+console.log(model ? `${search}${added}, ordered by ${model.name}` : `${search}${added} alone`);
 
 for (const name of ["tune", "heldOut", "fresh"] as const) {
   let [found, reachable, outlined] = [0, 0, 0];

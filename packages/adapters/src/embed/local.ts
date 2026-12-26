@@ -1,22 +1,21 @@
 import type { Embedder } from "@lecit/ports";
 
-const MODEL = "Xenova/bge-small-en-v1.5";
-// The model was trained to have this before a question and nothing before a passage.
+// The models offered were trained to have this before a question and nothing before a passage.
 const ASKING = "Represent this sentence for searching relevant passages: ";
 
 /** An embedding model that runs on this machine; nothing read is sent anywhere. */
-export function localEmbedder(): Embedder {
+export function localEmbedder(model = "Xenova/bge-small-en-v1.5"): Embedder {
   const load = async () => {
     const { pipeline } = await import("@huggingface/transformers");
-    return pipeline("feature-extraction", MODEL, { dtype: "q8" });
+    return pipeline("feature-extraction", model, { dtype: "q8" });
   };
-  let model: ReturnType<typeof load> | undefined;
+  let loaded: ReturnType<typeof load> | undefined;
   return {
-    name: MODEL,
+    name: model,
     async embed(texts, as) {
       if (!texts.length) return [];
-      model ??= load();
-      const run = await model;
+      loaded ??= load();
+      const run = await loaded;
       const given = as === "query" ? texts.map((text) => ASKING + text) : texts;
       const out = await run(given, { pooling: "cls", normalize: true });
       const size = out.data.length / texts.length;

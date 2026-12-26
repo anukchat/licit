@@ -15,6 +15,15 @@ export const config = z
     LECIT_LIBRARY: z.stringbool().default(false),
     /** Search also by meaning, with a model that runs here (downloaded on first use). */
     LECIT_MEANING: z.stringbool().default(false),
+    LECIT_EMBED_MODEL: z
+      .enum([
+        "Xenova/bge-small-en-v1.5",
+        "Xenova/bge-base-en-v1.5",
+        "Snowflake/snowflake-arctic-embed-m-v1.5",
+      ])
+      .default("Xenova/bge-small-en-v1.5"),
+    /** Search also with the law's likely words for a question, asked of LECIT_MODEL. */
+    LECIT_EXPAND: z.stringbool().default(false),
     /** Lets Google's decision model order search results and check answers. */
     GEMINI_API_KEY: z.string().optional(),
     /** TypeSafe's Jev decision model; used before Gemini when both keys are set. */

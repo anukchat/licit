@@ -12,4 +12,5 @@ export * from "./models/freeai.ts";
 export * from "./readers/read.ts";
 export * from "./records/memory.ts";
 export * from "./records/postgres.ts";
+export * from "./rewrite/llm.ts";
 export * from "./sessions/pi.ts";
