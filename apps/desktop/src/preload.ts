@@ -9,6 +9,7 @@ contextBridge.exposeInMainWorld("lecit", {
   importEnv: () => call("import"),
   checkNow: () => call("check"),
   restart: () => call("restart"),
+  download: () => call("download"),
   openLog: () => call("log"),
   openData: () => call("data"),
   setLogin: (open: boolean) => call("login", open),

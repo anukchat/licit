@@ -10,7 +10,7 @@ const base = { LECIT_MODEL: "anthropic/a", ANTHROPIC_API_KEY: "from-env" };
 
 describe("desktop settings", () => {
   it("uses the environment until something is saved", () => {
-    expect(serverEnv(base, empty, cipher)).toEqual(base);
+    expect(serverEnv(base, empty, cipher)).toEqual({ ...base, LECIT_COMPUTER_IMAGE: "" });
     expect(view(base, empty, true)).toMatchObject({
       model: "anthropic/a",
       keys: { ANTHROPIC_API_KEY: "env" },
@@ -35,6 +35,15 @@ describe("desktop settings", () => {
       LECIT_COMPUTER_IMAGE: "lecit-computer",
       LECIT_WATCH_CRON: "0 3 * * *",
     });
+  });
+
+  it("gives a microVM the published image in place of a local Docker one", () => {
+    const env = { LECIT_COMPUTER_IMAGE: "lecit-computer" };
+    expect(serverEnv(env, empty, cipher, "/msb")).toMatchObject({
+      LECIT_MSB: "/msb",
+      LECIT_COMPUTER_IMAGE: "ghcr.io/anukchat/licit-computer:latest",
+    });
+    expect(serverEnv(env, empty, cipher).LECIT_COMPUTER_IMAGE).toBe("lecit-computer");
   });
 
   it("never shows a key and removes one saved as empty", () => {

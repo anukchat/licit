@@ -14,7 +14,14 @@ export const PROVIDERS = [
 ];
 
 export const BROWSER_KEY = "CLOAKBROWSER_LICENSE_KEY";
-export const COMPUTER_IMAGE = "lecit-computer";
+export const DOCKER_IMAGE = "lecit-computer";
+export const PUBLISHED_IMAGE = "ghcr.io/anukchat/licit-computer:latest";
+
+/** A microVM cannot see images built with Docker, so it uses the published one. */
+export function computerImage(wanted: string | undefined, msb: string | undefined) {
+  if (!msb) return wanted || DOCKER_IMAGE;
+  return !wanted || wanted === DOCKER_IMAGE ? PUBLISHED_IMAGE : wanted;
+}
 const SECRETS = [...PROVIDERS.map((provider) => provider.key), BROWSER_KEY];
 
 export type Env = Record<string, string | undefined>;
@@ -90,13 +97,12 @@ export function changeFromEnv(env: Env, current: View): Change {
 }
 
 /** Saved settings win over the environment the app started with. */
-export function serverEnv(base: Env, saved: Saved, cipher: Cipher): Env {
-  const env = { ...base };
+export function serverEnv(base: Env, saved: Saved, cipher: Cipher, msb?: string): Env {
+  const env: Env = { ...base, ...(msb && { LECIT_MSB: msb }) };
   if (saved.model) env.LECIT_MODEL = saved.model;
   if (saved.watch) env.LECIT_WATCH_CRON = saved.watch;
-  if (saved.computer !== undefined) {
-    env.LECIT_COMPUTER_IMAGE = saved.computer ? env.LECIT_COMPUTER_IMAGE || COMPUTER_IMAGE : "";
-  }
+  const computer = saved.computer ?? Boolean(env.LECIT_COMPUTER_IMAGE);
+  env.LECIT_COMPUTER_IMAGE = computer ? computerImage(env.LECIT_COMPUTER_IMAGE, env.LECIT_MSB) : "";
   for (const [name, stored] of Object.entries(saved.secrets)) env[name] = cipher.decrypt(stored);
   return env;
 }

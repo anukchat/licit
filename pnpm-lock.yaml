@@ -32,6 +32,9 @@ importers:
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
+      microsandbox:
+        specifier: 0.8.7
+        version: 0.8.7
 
   apps/server:
     dependencies:
@@ -1374,6 +1377,13 @@ packages:
   '@mermaid-js/parser@1.2.1':
     resolution: {integrity: sha512-n12NohV3mrUyUL2o93IgG/ifeW9FTyeJn3zDxkhwa8MJ9Fxg3HQMlA3RiGmD/3UnJvheztkjjQAjA2T4LmUcpw==}
 
+  '@microsandbox/core@0.8.7':
+    resolution: {integrity: sha512-vGLE6QFrRMfXhGrTq8VOzXq0iB+gIGi+ZjRgoDJm07ZeevHhUxiTI+6L/lTA2Tlg3jn2OH0KU/lvBYg1Hv8fYg==}
+    engines: {node: '>= 22'}
+
+  '@microsandbox/types@0.8.7':
+    resolution: {integrity: sha512-77TsPfYdFsykIQlgHOeWbbWCpM/qrNAqQzH1lsYtnKuCom05qC5eqeQu9Ivknz0iUWtRZ5bk2wzpc4HOsAz3pQ==}
+
   '@modelcontextprotocol/ext-apps@1.7.5':
     resolution: {integrity: sha512-TjPH2S2y5UEGKhmI6+XGFuqfqOV4ppe1x6DA3txnUaEWkgtA4G5vo14jGKFZmegdkZ1H4QMLyujLvoU1BEdnAg==}
     engines: {node: '>=20'}
@@ -1990,6 +2000,36 @@ packages:
 
   '@standard-schema/utils@0.3.0':
     resolution: {integrity: sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==}
+
+  '@superradcompany/microsandbox-darwin-arm64@0.8.7':
+    resolution: {integrity: sha512-tsbVCIAavAnK61krHx5Ayc27n1GarkvB8kU/MSNuDj/ZpXNtwxHq+65aGP2QZP2BhuX7arX037j7rD43UB358w==}
+    engines: {node: '>= 22'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@superradcompany/microsandbox-linux-arm64-gnu@0.8.7':
+    resolution: {integrity: sha512-CqY5RzgTj0MoPYcTiXIXnOTgoJznK5sxZfmpVN12FDLIgqva2gcsy9Weg+AWVNXm7dr1cjKSN65q2v96e5zqJg==}
+    engines: {node: '>= 22'}
+    cpu: [arm64]
+    os: [linux]
+
+  '@superradcompany/microsandbox-linux-x64-gnu@0.8.7':
+    resolution: {integrity: sha512-WI8Qii0IhimMJ0Dj3BZnr77XbsSRpkekGFxTOsqTBmhvN/OPTpaXqDcCix3TVrMa9UxzWGSbjkS29V1ROl7O+g==}
+    engines: {node: '>= 22'}
+    cpu: [x64]
+    os: [linux]
+
+  '@superradcompany/microsandbox-win32-arm64-msvc@0.8.7':
+    resolution: {integrity: sha512-jd3Z7UGrUeXxhjBANiC01JUkGHvresI9Jly1C/Qpm3FWrMgudb5CgV9ne8jJnDvwB7WPpXRXwJYFslTQKXhegg==}
+    engines: {node: '>= 22'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@superradcompany/microsandbox-win32-x64-msvc@0.8.7':
+    resolution: {integrity: sha512-pnu6CwMkp/NBDsLK2W+BesRGTjvnO+q8IPwntYM63BcpgjdJmXK35AYbl7Se4Mltx3b/QNV4PXrOJYvT3vmMWQ==}
+    engines: {node: '>= 22'}
+    cpu: [x64]
+    os: [win32]
 
   '@szmarczak/http-timer@4.0.6':
     resolution: {integrity: sha512-4BAffykYOgO+5nzBWYwE3W90sBgLJoUPRWWcL8wlyiM8IB8ipJz3UMJ9KXQd1RKQXpKp8Tutn80HZtWsu2u76w==}
@@ -4359,6 +4399,11 @@ packages:
   micromark@4.0.3:
     resolution: {integrity: sha512-oGYfQzHSG5dOMovQcJ3fyTmZlWAWpi0XA0sJwJs+i6OT88o1+Jtw/8z0CmdowSLxGhhFK89rQ/oXph/wN02PNw==}
 
+  microsandbox@0.8.7:
+    resolution: {integrity: sha512-05HUsrUW4nLOFtqNV6p4wAqqqQPFrqdFQJ8uvU6ziMUdE5HBQlxo64FnqIZF2FqmcZDuqzslSr4e4dT7b6tpOg==}
+    engines: {node: '>= 22'}
+    hasBin: true
+
   mime-db@1.52.0:
     resolution: {integrity: sha512-sPU4uV7dYlvtWJxwwxHD0PuihVNiE7TyAbQ5SWxDCB9mUYvOgroQOwYQQOKPJ8CIbE+1ETVlOoK1UC2nU3gYvg==}
     engines: {node: '>= 0.6'}
@@ -5832,7 +5877,7 @@ snapshots:
       '@ag-ui/proto': 1.0.5(zod@4.6.7)
       zod: 4.6.7
 
-  '@ag-ui/langgraph@0.0.46(@ag-ui/client@1.0.5(zod@4.6.7))(@ag-ui/core@1.0.5(zod@3.25.76))(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.2.0)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.59.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(undici@7.30.5)(ws@8.23.4)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.4)':
+  '@ag-ui/langgraph@0.0.46(@ag-ui/client@1.0.5(zod@4.6.7))(@ag-ui/core@1.0.5(zod@3.25.76))(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.2.0)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.59.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(undici@7.30.5)(ws@8.23.4)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.4)':
     dependencies:
       '@ag-ui/a2ui-toolkit': 0.0.5
       '@ag-ui/client': 1.0.5(zod@4.6.7)
@@ -6437,7 +6482,7 @@ snapshots:
       '@ag-ui/client': 1.0.5(zod@3.25.76)
       '@ag-ui/core': 1.0.5(zod@3.25.76)
       '@ag-ui/encoder': 1.0.5(zod@3.25.76)
-      '@ag-ui/langgraph': 0.0.46(@ag-ui/client@1.0.5(zod@4.6.7))(@ag-ui/core@1.0.5(zod@3.25.76))(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.2.0)(zod@4.6.7))(@opentelemetry/api@1.10.0)(openai@7.59.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(undici@7.30.5)(ws@8.23.4)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.4)
+      '@ag-ui/langgraph': 0.0.46(@ag-ui/client@1.0.5(zod@4.6.7))(@ag-ui/core@1.0.5(zod@3.25.76))(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.2.0)(zod@3.25.76))(@opentelemetry/api@1.10.0)(openai@7.59.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1)(undici@7.30.5)(ws@8.23.4)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.4)
       '@ag-ui/mcp-apps-middleware': 0.1.1(@ag-ui/client@1.0.5(zod@4.6.7))(@cfworker/json-schema@4.2.0)(rxjs@7.8.1)(zod@3.25.76)
       '@ag-ui/mcp-middleware': 0.0.2(@ag-ui/client@1.0.5(zod@4.6.7))(@cfworker/json-schema@4.2.0)(rxjs@7.8.1)(zod@3.25.76)
       '@ai-sdk/anthropic': 3.0.150(zod@3.25.76)
@@ -7263,6 +7308,12 @@ snapshots:
     dependencies:
       '@chevrotain/types': 11.1.2
 
+  '@microsandbox/core@0.8.7':
+    dependencies:
+      '@microsandbox/types': 0.8.7
+
+  '@microsandbox/types@0.8.7': {}
+
   '@modelcontextprotocol/ext-apps@1.7.5(@modelcontextprotocol/sdk@1.32.3(@cfworker/json-schema@4.2.0)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)':
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.3(@cfworker/json-schema@4.2.0)(zod@4.6.7)
@@ -7314,7 +7365,7 @@ snapshots:
       pkce-challenge: 5.0.2
       raw-body: 3.0.2
       zod: 4.6.7
-      zod-to-json-schema: 3.25.2(zod@3.25.76)
+      zod-to-json-schema: 3.25.2(zod@4.6.7)
     optionalDependencies:
       '@cfworker/json-schema': 4.2.0
     transitivePeerDependencies:
@@ -7941,6 +7992,21 @@ snapshots:
   '@standard-schema/spec@1.1.0': {}
 
   '@standard-schema/utils@0.3.0': {}
+
+  '@superradcompany/microsandbox-darwin-arm64@0.8.7':
+    optional: true
+
+  '@superradcompany/microsandbox-linux-arm64-gnu@0.8.7':
+    optional: true
+
+  '@superradcompany/microsandbox-linux-x64-gnu@0.8.7':
+    optional: true
+
+  '@superradcompany/microsandbox-win32-arm64-msvc@0.8.7':
+    optional: true
+
+  '@superradcompany/microsandbox-win32-x64-msvc@0.8.7':
+    optional: true
 
   '@szmarczak/http-timer@4.0.6':
     dependencies:
@@ -10794,6 +10860,16 @@ snapshots:
       micromark-util-types: 2.0.3
     transitivePeerDependencies:
       - supports-color
+
+  microsandbox@0.8.7:
+    dependencies:
+      '@microsandbox/core': 0.8.7
+    optionalDependencies:
+      '@superradcompany/microsandbox-darwin-arm64': 0.8.7
+      '@superradcompany/microsandbox-linux-arm64-gnu': 0.8.7
+      '@superradcompany/microsandbox-linux-x64-gnu': 0.8.7
+      '@superradcompany/microsandbox-win32-arm64-msvc': 0.8.7
+      '@superradcompany/microsandbox-win32-x64-msvc': 0.8.7
 
   mime-db@1.52.0: {}
 

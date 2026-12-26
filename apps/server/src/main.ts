@@ -4,6 +4,7 @@ import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import {
   dockerComputer,
+  microsandboxComputer,
   openDatabase,
   openPostgresRecords,
   pgBossScheduler,
@@ -21,9 +22,15 @@ const models = modelsFor(model);
 
 const database = await openDatabase(config.DATABASE_URL);
 const records = await openPostgresRecords(database, config.LECIT_MIGRATIONS);
-// The agent can answer without its computer, so a missing Docker or image must not stop Lecit.
+// The agent can answer without its computer, so failing to start it must not stop Lecit.
 async function startComputer(image: string) {
-  const machine = dockerComputer({ image, name: "lecit-computer" });
+  const name = "lecit-computer";
+  const key = config.CLOAKBROWSER_LICENSE_KEY;
+  const env: Record<string, string> = key ? { CLOAKBROWSER_LICENSE_KEY: key } : {};
+  const msb = config.LECIT_MSB;
+  const machine = msb
+    ? microsandboxComputer({ msb, image, name, env })
+    : dockerComputer({ image, name });
   try {
     await machine.start();
     return machine;

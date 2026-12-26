@@ -25,7 +25,11 @@ pnpm desktop:dist      # installer for this OS in apps/desktop/release
 
 ## The agent's computer
 
-The agent can have a machine of its own: a container with a shell, files, a browser (agent-browser on Chromium, or CloakBrowser when `CLOAKBROWSER_LICENSE_KEY` is set) and the LiteParse document parser. It needs Docker on the machine that runs Lecit, so it works with `pnpm start`, not inside `docker compose up`.
+The agent can have a machine of its own with a shell, files, a browser (agent-browser on Chromium, or CloakBrowser when `CLOAKBROWSER_LICENSE_KEY` is set) and the LiteParse document parser. Lecit works without it.
+
+The desktop app runs it as a microVM with [microsandbox](https://github.com/superradcompany/microsandbox) on Apple Silicon Macs and on Linux with KVM, so Docker is not needed. Turn it on in Settings and download it there. The download comes from `ghcr.io/anukchat/licit-computer`, which the `computer` workflow publishes from `main`. Elsewhere it uses Docker.
+
+With `pnpm start` it runs in Docker, or as a microVM when `LECIT_MSB` names the msb program. It does not work inside `docker compose up`.
 
 ```sh
 docker build -t lecit-computer computer

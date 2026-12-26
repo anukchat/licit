@@ -7,11 +7,16 @@ files:
   - "!node_modules/**"
 directories:
   output: release
+extraResources:
+  - from: vendor/microsandbox
+    to: microsandbox
 mac:
   category: public.app-category.business
   target: dmg
   # Ad-hoc signature: runs on the machine that built it. Releases need a Developer ID.
   identity: "-"
+  # msb ships signed with the hypervisor entitlement; signing it again would drop that.
+  signIgnore: ["Contents/Resources/microsandbox/"]
 win:
   target: nsis
 linux:

@@ -17,6 +17,11 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm desktop:dist
+      - name: Check the microVM program kept its hypervisor entitlement
+        run: |
+          msb=apps/desktop/release/mac-arm64/Lecit.app/Contents/Resources/microsandbox/bin/msb
+          "$msb" --version
+          codesign -d --entitlements - "$msb" 2>&1 | grep com.apple.security.hypervisor
       - uses: actions/upload-artifact@v4
         with:
           name: Lecit-macos

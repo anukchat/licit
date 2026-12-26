@@ -1,5 +1,5 @@
 import { once } from "node:events";
-import { createWriteStream } from "node:fs";
+import { accessSync, constants, createWriteStream } from "node:fs";
 import { createServer } from "node:net";
 import { delimiter, join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
@@ -19,8 +19,8 @@ import {
   applyChange,
   type Change,
   type Cipher,
-  COMPUTER_IMAGE,
   changeFromEnv,
+  computerImage,
   type Env,
   loadSaved,
   readEnvFile,
@@ -29,7 +29,7 @@ import {
   view,
   writeSaved,
 } from "./settings.ts";
-import { readStatus } from "./status.ts";
+import { downloadImage, readStatus } from "./status.ts";
 
 let server: UtilityProcess | undefined;
 let window: BrowserWindow | undefined;
@@ -62,6 +62,26 @@ function baseEnv(): Env {
 // Apps opened from the dock miss the shell's PATH, which is where Docker lives.
 const searchPath = () => [process.env.PATH, "/usr/local/bin", "/opt/homebrew/bin"].join(delimiter);
 
+/** The bundled microVM program, where this machine can run it. Otherwise Docker is used. */
+function microVm() {
+  const root = app.isPackaged ? process.resourcesPath : bundled("../vendor");
+  const msb = join(root, "microsandbox/bin/msb");
+  try {
+    accessSync(msb, constants.X_OK);
+    if (process.platform === "linux") accessSync("/dev/kvm", constants.R_OK | constants.W_OK);
+    return msb;
+  } catch {
+    return undefined;
+  }
+}
+
+function machine() {
+  const msb = microVm();
+  const wanted = serverEnv(baseEnv(), loadSaved(settingsFile()), cipher, msb).LECIT_COMPUTER_IMAGE;
+  const image = wanted || computerImage(baseEnv().LECIT_COMPUTER_IMAGE, msb);
+  return { image, msb, path: searchPath() };
+}
+
 const loginSupported = () => app.isPackaged && process.platform !== "linux";
 
 const currentView = (): View => ({
@@ -86,7 +106,7 @@ async function startServer() {
   const base = baseEnv();
   const env = {
     DATABASE_URL: `pglite:${join(data, "database")}`,
-    ...serverEnv(base, loadSaved(settingsFile()), cipher),
+    ...serverEnv(base, loadSaved(settingsFile()), cipher, microVm()),
     PATH: searchPath(),
     LECIT_DATA: data,
     LECIT_WEB: bundled("web"),
@@ -261,9 +281,10 @@ async function start() {
   await app.whenReady();
   setMenu();
   handle("read", currentView);
-  handle("status", () => {
-    const env = serverEnv(baseEnv(), loadSaved(settingsFile()), cipher);
-    return readStatus(url, env.LECIT_COMPUTER_IMAGE || COMPUTER_IMAGE, searchPath());
+  handle("status", () => readStatus(url, machine()));
+  handle("download", async () => {
+    await downloadImage(machine());
+    return restart();
   });
   handle("save", save);
   handle("import", importEnv);

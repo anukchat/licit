@@ -1,4 +1,4 @@
-import { cp, rm } from "node:fs/promises";
+import { cp, mkdir, rm } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { build } from "esbuild";
@@ -52,3 +52,18 @@ for (const file of ["pglite.wasm", "pglite.data", "initdb.wasm"]) {
 }
 await cp(join(root, "apps/web/dist"), join(out, "web"), { recursive: true });
 await cp(join(root, "packages/adapters/migrations"), join(out, "migrations"), { recursive: true });
+
+// The microVM program ships beside the app. Platforms without one keep using Docker.
+const vendor = join(import.meta.dirname, "vendor/microsandbox");
+await rm(vendor, { recursive: true, force: true });
+await mkdir(vendor, { recursive: true });
+const platform = `${process.platform}-${process.arch}`;
+if (["darwin-arm64", "linux-x64", "linux-arm64"].includes(platform)) {
+  const abi = process.platform === "linux" ? "-gnu" : "";
+  const sdk = createRequire(createRequire(import.meta.url).resolve("microsandbox"));
+  const manifest = sdk.resolve(`@superradcompany/microsandbox-${platform}${abi}/package.json`);
+  for (const folder of ["bin", "lib"]) {
+    const options = { recursive: true, verbatimSymlinks: true };
+    await cp(join(dirname(manifest), folder), join(vendor, folder), options);
+  }
+}

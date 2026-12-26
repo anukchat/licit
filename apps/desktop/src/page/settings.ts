@@ -8,6 +8,7 @@ declare const lecit: {
   importEnv(): Promise<View | undefined>;
   checkNow(): Promise<boolean>;
   restart(): Promise<View>;
+  download(): Promise<View>;
   openLog(): Promise<void>;
   openData(): Promise<void>;
   setLogin(open: boolean): Promise<void>;
@@ -27,9 +28,9 @@ const remove = find<HTMLButtonElement>("remove");
 const tabs = document.querySelectorAll<HTMLButtonElement>("nav button");
 const EDITABLE = ["model", "computer", "monitoring"];
 const MACHINE: Record<Computer, string> = {
-  ready: "Docker and the computer image are ready.",
+  ready: "Ready.",
   "no-docker": "Unavailable: Docker is not running. Lecit works without it.",
-  "no-image": "Unavailable: the lecit-computer image is not built. Lecit works without it.",
+  "no-image": "Unavailable: the computer is not downloaded or built. Lecit works without it.",
 };
 
 let current: View;
@@ -68,7 +69,9 @@ async function showStatus() {
   find("sources").textContent = status.lastRead
     ? `${status.sources}, last new version ${new Date(status.lastRead).toLocaleString()}`
     : String(status.sources);
-  find("machine-hint").textContent = MACHINE[status.computer];
+  const how = status.microVm ? "Runs in its own small virtual machine. " : "Runs in Docker. ";
+  find("machine-hint").textContent = how + MACHINE[status.computer];
+  find("download").hidden = !status.microVm || status.computer !== "no-image";
   find("machine").textContent = current.computer ? MACHINE[status.computer] : "Turned off";
 }
 
@@ -163,6 +166,10 @@ remove.addEventListener("click", () => {
 
 find("import").addEventListener("click", () => void busy(() => lecit.importEnv()));
 find("restart").addEventListener("click", () => void busy(() => lecit.restart()));
+find("download").addEventListener("click", () => {
+  find("machine-hint").textContent = "Downloading. This can take several minutes.";
+  void busy(() => lecit.download());
+});
 find("open-log").addEventListener("click", () => void lecit.openLog());
 find("open-data").addEventListener("click", () => void lecit.openData());
 login.addEventListener("change", () => void lecit.setLogin(login.checked));
