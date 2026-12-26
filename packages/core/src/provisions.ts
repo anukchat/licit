@@ -1,4 +1,4 @@
-import type { Layer, Passage, Source } from "@lecit/domain";
+import type { Amendment, Layer, Passage, Source } from "@lecit/domain";
 import {
   type DocumentParser,
   defineTool,
@@ -89,4 +89,15 @@ export function provisionTools({ library, records, parser }: Provisions): Tool[]
 
 function paragraphsOf({ id, text, applies }: Passage) {
   return [`${id}: ${text}`, ...(applies ? [`It ${applies}`] : [])];
+}
+
+/** Enacted passages that change this amount. */
+export function libraryAmendments(library: Library) {
+  return async (amount: string): Promise<Amendment[]> => {
+    const found = await library.search(amount, { tag: "amends", limit: 50 });
+    const exact = new RegExp(`\\${amount}(?![\\d,])`);
+    return found
+      .filter((item) => !item.tags.includes("proposed") && exact.test(item.text))
+      .map(({ text, applies }) => ({ text, ...(applies && { applies }) }));
+  };
 }

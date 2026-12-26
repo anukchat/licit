@@ -1,7 +1,7 @@
 import type { Passage } from "@lecit/domain";
 import type { DocumentParser, Library } from "@lecit/ports";
 import { describe, expect, it } from "vitest";
-import { provisionTools } from "./provisions.ts";
+import { libraryAmendments, provisionTools } from "./provisions.ts";
 import { mapRecords } from "./testing.ts";
 
 const passage = (id: string, text: string, more: Partial<Passage> = {}): Passage => ({
@@ -77,5 +77,23 @@ describe("read_provision", () => {
     const output = await read("hr1#a");
     expect(output).toContain("cannot be cited");
     expect(output).not.toContain("snapshotId");
+  });
+});
+
+describe("libraryAmendments", () => {
+  it("gives the enacted passages that amend an amount, not proposals", async () => {
+    const asked: unknown[] = [];
+    const amending = (text: string, tags: string[]) => passage("/us/pl/1/1/s1", text, { tags });
+    const search: Library["search"] = async (...args) => {
+      asked.push(args);
+      return [
+        amending("by striking $600 and inserting $2,000", ["amends"]),
+        amending("by striking $600 and inserting $900", ["amends", "proposed"]),
+        amending("by striking $6,000 and inserting $9,000", ["amends"]),
+      ];
+    };
+    const found = await libraryAmendments({ ...library, search })("$600");
+    expect(found.map((item) => item.text)).toEqual(["by striking $600 and inserting $2,000"]);
+    expect(asked).toEqual([["$600", { tag: "amends", limit: 50 }]]);
   });
 });

@@ -8,4 +8,5 @@ export * from "./library.ts";
 export * from "./matter.ts";
 export * from "./numbering.ts";
 export * from "./pieces.ts";
+export * from "./replaced.ts";
 export * from "./source.ts";
