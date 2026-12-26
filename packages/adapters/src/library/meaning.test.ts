@@ -5,10 +5,15 @@ import { openPostgresLibrary } from "./postgres.ts";
 
 // Stands in for the model: words that mean the same land on the same axis.
 const MEANINGS = [/landlord|lessor/i, /gift|donation/i, /ship|vessel/i];
+const read: string[] = [];
 const embedder: Embedder = {
   name: "fake",
-  embed: async (texts) =>
-    texts.map((text) => Float32Array.from(MEANINGS, (meaning) => (meaning.test(text) ? 1 : 0))),
+  embed: async (texts) => {
+    read.push(...texts);
+    return texts.map((text) =>
+      Float32Array.from(MEANINGS, (meaning) => (meaning.test(text) ? 1 : 0)),
+    );
+  },
 };
 
 const url = process.env.DATABASE_URL;
@@ -58,12 +63,14 @@ describe.skipIf(!url)("search by meaning", () => {
 
   it("indexes what was loaded without a model, and sees what another process stored", async () => {
     const plain = await library();
-    await plain.put(`late-${run}`, [passage("late", "/s3", "Each vessel pays.")]);
+    await plain.put(`late-${run}`, [passage("late", "/s3", `Each vessel pays ${run}.`)]);
     expect((await ids(meaning, "ship"))[0]).not.toBe("/s3");
     const indexer = await library({ embedder });
     expect(await indexer.index()).toBeGreaterThan(0);
     expect((await ids(meaning, "ship"))[0]).toBe("/s3");
-    expect(await indexer.index()).toBe(0);
+    // Other suites share the database, so only this run's passage is counted.
+    await indexer.index();
+    expect(read.filter((text) => text.includes(`vessel pays ${run}`))).toHaveLength(1);
   });
 
   it("drops the meanings of a document put again", async () => {
