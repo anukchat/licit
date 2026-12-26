@@ -4,6 +4,7 @@ export * from "./computer/docker.ts";
 export * from "./decide/http.ts";
 export * from "./documents/html.ts";
 export * from "./documents/web.ts";
+export * from "./embed/local.ts";
 export * from "./extract/llm.ts";
 export * from "./jobs/pgboss.ts";
 export * from "./library/postgres.ts";

@@ -1,9 +1,10 @@
-import type { Passage } from "@lecit/domain";
-import type { Library } from "@lecit/ports";
+import { chunks, interleave, type Passage } from "@lecit/domain";
+import type { Embedder, Library, Search } from "@lecit/ports";
 import { and, asc, eq, like, or, type SQL, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrateAlone } from "../records/migrate.ts";
-import { citations, passages } from "../records/schema.ts";
+import { citations, passages, vectors } from "../records/schema.ts";
+import { meanings } from "./meanings.ts";
 
 const BATCH = 1000;
 const CITED_BY = 40;
@@ -21,11 +22,47 @@ function within(column: typeof passages.id | typeof citations.target, id: string
   return or(eq(column, id), like(column, below)) as SQL;
 }
 
+export type PostgresLibrary = Library & {
+  /** Reads for meaning what was stored without a model; says how many documents. */
+  index(): Promise<number>;
+  close(): Promise<void>;
+};
+
 export async function openPostgresLibrary(
   url: string,
-): Promise<Library & { close(): Promise<void> }> {
+  { embedder }: { embedder?: Embedder } = {},
+): Promise<PostgresLibrary> {
   const db = drizzle(url);
   await migrateAlone(db);
+  const near = embedder && meanings(db, embedder);
+  const key = (row: { id: string; doc: string }) => `${row.doc} ${row.id}`;
+
+  const filtered = ({ tag, under }: Search) =>
+    and(
+      tag ? sql`${tag} = any(${passages.tags})` : undefined,
+      under ? within(passages.id, under) : undefined,
+    );
+
+  async function byMeaning(query: string, options: Search & { limit: number }) {
+    if (!near) return [];
+    // A tag is rare enough that the nearest few may all lack it.
+    const found = await near.search(query, options.under, options.limit * (options.tag ? 50 : 1));
+    if (!found.length) return [];
+    const rows = await db
+      .select()
+      .from(passages)
+      .where(
+        and(
+          sql`(${passages.id}, ${passages.doc}) in (${sql.join(
+            found.map(({ id, doc }) => sql`(${id}, ${doc})`),
+            sql`, `,
+          )})`,
+          filtered(options),
+        ),
+      );
+    const byKey = new Map(rows.map((row) => [key(row), row]));
+    return found.flatMap((item) => byKey.get(key(item)) ?? []).slice(0, options.limit);
+  }
 
   async function complete(rows: (typeof passages.$inferSelect)[]): Promise<Passage[]> {
     if (!rows.length) return [];
@@ -41,6 +78,7 @@ export async function openPostgresLibrary(
 
   return {
     async put(doc, found) {
+      const read = await near?.read(doc, found);
       await db.transaction(async (tx) => {
         await tx.delete(passages).where(eq(passages.doc, doc));
         await tx.delete(citations).where(eq(citations.doc, doc));
@@ -56,10 +94,29 @@ export async function openPostgresLibrary(
           p.cites.map((target) => ({ source: p.id, doc, target })),
         );
         for (const batch of batches(links)) await tx.insert(citations).values(batch);
+        await tx.delete(vectors).where(eq(vectors.doc, doc));
+        for (const batch of batches(read ?? [])) await tx.insert(vectors).values(batch);
       });
     },
 
-    async search(query, { tag, under, limit = 10 } = {}) {
+    async index() {
+      if (!near) return 0;
+      const unread = await near.unread();
+      for (const doc of unread) {
+        const rows = await db
+          .select()
+          .from(passages)
+          .where(eq(passages.doc, doc))
+          .orderBy(asc(passages.seq));
+        for (const batch of batches(await near.read(doc, rows))) {
+          await db.insert(vectors).values(batch);
+        }
+      }
+      return unread.length;
+    },
+
+    async search(query, options = {}) {
+      const { limit = 10 } = options;
       const all = sql`plainto_tsquery('english', ${query})`;
       const some = sql`replace(plainto_tsquery('english', ${query})::text, '&', '|')::tsquery`;
       // How many of the words asked for a passage holds.
@@ -69,13 +126,7 @@ export async function openPostgresLibrary(
         db
           .select()
           .from(passages)
-          .where(
-            and(
-              sql`${passages.words} @@ ${terms}`,
-              tag ? sql`${tag} = any(${passages.tags})` : undefined,
-              under ? within(passages.id, under) : undefined,
-            ),
-          )
+          .where(and(sql`${passages.words} @@ ${terms}`, filtered(options)))
           .orderBy(
             sql`${matched} desc`,
             sql`'proposed' = any(${passages.tags})`,
@@ -85,11 +136,13 @@ export async function openPostgresLibrary(
           .limit(limit);
       // Passages with every word come first; the rest of the places go to those with some.
       const exact = await match(all);
-      if (exact.length >= limit) return complete(exact);
-      const key = (row: { id: string; doc: string }) => `${row.doc} ${row.id}`;
-      const taken = new Set(exact.map(key));
-      const partial = (await match(some)).filter((row) => !taken.has(key(row)));
-      return complete([...exact, ...partial].slice(0, limit));
+      let words = exact;
+      if (exact.length < limit) {
+        const taken = new Set(exact.map(key));
+        words = [...exact, ...(await match(some)).filter((row) => !taken.has(key(row)))];
+      }
+      const meant = await byMeaning(query, { ...options, limit });
+      return complete(interleave([words, meant], key).slice(0, limit));
     },
 
     async get(id) {

@@ -1,19 +1,22 @@
 import { readFile } from "node:fs/promises";
-import { openPostgresLibrary } from "@lecit/adapters";
 import { judged } from "@lecit/core";
 import { within } from "@lecit/domain";
 import { config } from "./config.ts";
 import { decider } from "./decider.ts";
+import { openLibrary } from "./open-library.ts";
 
 type Case = [query: string, section: string];
 const file = new URL("../../../evals/search.json", import.meta.url);
-const sets: { tune: Case[]; heldOut: Case[] } = JSON.parse(await readFile(file, "utf8"));
-const words = await openPostgresLibrary(config.DATABASE_URL);
+const sets: { tune: Case[]; heldOut: Case[]; fresh: Case[] } = JSON.parse(
+  await readFile(file, "utf8"),
+);
+const words = await openLibrary();
 const model = decider({ retries: 5 });
 const library = model ? judged(words, model) : words;
-console.log(model ? `Word search, ordered by ${model.name}` : "Word search alone");
+const search = config.LECIT_MEANING ? "Word and meaning search" : "Word search";
+console.log(model ? `${search}, ordered by ${model.name}` : `${search} alone`);
 
-for (const name of ["tune", "heldOut"] as const) {
+for (const name of ["tune", "heldOut", "fresh"] as const) {
   let [found, reachable] = [0, 0];
   for (const [query, section] of sets[name]) {
     const ids = (await library.search(query)).map((passage) => passage.id);

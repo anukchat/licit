@@ -50,6 +50,18 @@ export const citations = pgTable(
   ],
 );
 
+export const vectors = pgTable(
+  "vectors",
+  {
+    seq: serial().primaryKey(),
+    model: text().notNull(),
+    doc: text().notNull(),
+    id: text().notNull(),
+    vector: bytea().notNull(),
+  },
+  (table) => [index().on(table.doc), index().on(table.model, table.seq)],
+);
+
 export const snapshots = pgTable(
   "snapshots",
   {

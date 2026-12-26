@@ -1,5 +1,5 @@
 {
-  "note": "Everyday wording and the section that should come up. Written by Claude, not checked by a tax professional. Change ranking using only tune; report heldOut.",
+  "note": "Everyday wording and the section that should come up. Written by Claude, not checked by a tax professional. tune guided changes; heldOut has been compared against several versions, so quote fresh, written before meaning search was built.",
   "tune": [
     ["information return for rent paid to a landlord", "/us/usc/t26/s6041"],
     ["when do I have to report payments to a contractor", "/us/usc/t26/s6041"],
@@ -27,5 +27,19 @@
     ["like kind exchange of real estate", "/us/usc/t26/s1031"],
     ["medical expense deduction", "/us/usc/t26/s213"],
     ["withholding tax from employee wages", "/us/usc/t26/s3402"]
+  ],
+  "fresh": [
+    ["can I deduct interest paid on student loans", "/us/usc/t26/s221"],
+    ["money my employer puts toward my health insurance is it taxed", "/us/usc/t26/s106"],
+    ["is money I inherit counted as income", "/us/usc/t26/s102"],
+    ["limit on putting pretax pay into a 401k", "/us/usc/t26/s402"],
+    ["writing off the cost of starting a new business", "/us/usc/t26/s195"],
+    ["debt the bank forgave do I owe tax on it", "/us/usc/t26/s108"],
+    ["tax on hiring a nanny or household help", "/us/usc/t26/s3510"],
+    ["losses from a rental property offsetting my salary", "/us/usc/t26/s469"],
+    ["extra tax on high earners investment income", "/us/usc/t26/s1411"],
+    ["keeping records and books the tax office can ask for", "/us/usc/t26/s6001"],
+    ["deducting what I paid in state and local taxes", "/us/usc/t26/s164"],
+    ["scholarship money for tuition taxable", "/us/usc/t26/s117"]
   ]
 }

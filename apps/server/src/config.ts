@@ -13,6 +13,8 @@ export const config = z
     LECIT_MODEL: modelRef,
     /** Lets the research agent read the library that `pnpm library load` filled. */
     LECIT_LIBRARY: z.stringbool().default(false),
+    /** Search also by meaning, with a model that runs here (downloaded on first use). */
+    LECIT_MEANING: z.stringbool().default(false),
     /** Lets Google's decision model order search results and check answers. */
     GEMINI_API_KEY: z.string().optional(),
     /** TypeSafe's Jev decision model; used before Gemini when both keys are set. */

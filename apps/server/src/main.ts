@@ -4,7 +4,6 @@ import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import {
   dockerComputer,
-  openPostgresLibrary,
   openPostgresRecords,
   pgBossScheduler,
   webConnector,
@@ -14,6 +13,7 @@ import { createApp } from "./app.ts";
 import { config } from "./config.ts";
 import { decider } from "./decider.ts";
 import { modelsFor } from "./models.ts";
+import { openLibrary } from "./open-library.ts";
 import { wire } from "./wire.ts";
 
 const root = fileURLToPath(new URL("../../..", import.meta.url));
@@ -25,7 +25,7 @@ const image = config.LECIT_COMPUTER_IMAGE;
 const computer = image ? dockerComputer({ image, name: "lecit-computer" }) : undefined;
 await computer?.start();
 
-const library = config.LECIT_LIBRARY ? await openPostgresLibrary(config.DATABASE_URL) : undefined;
+const library = config.LECIT_LIBRARY ? await openLibrary() : undefined;
 
 const { research, watch, host } = wire({
   library,
