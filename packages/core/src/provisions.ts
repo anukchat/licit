@@ -1,4 +1,4 @@
-import type { Amendment, Layer, Passage, Source } from "@lecit/domain";
+import type { Amendment, Citation, Layer, Passage, Source } from "@lecit/domain";
 import {
   type DocumentParser,
   defineTool,
@@ -95,6 +95,30 @@ export function provisionTools({ library, records, parser }: Provisions): Tool[]
 
 function paragraphsOf({ id, text, applies }: Passage) {
   return [`${id}: ${text}`, ...(applies ? [`It ${applies}`] : [])];
+}
+
+const asAddress = (id: string) => (/^\/?us\//.test(id) ? `/${id.replace(/^\//, "")}` : undefined);
+
+/** A model often cites the address it read instead of the snapshot and block ids. */
+export async function byAddress(records: Records, citation: Citation): Promise<Citation> {
+  const base = asAddress(citation.snapshotId);
+  if (!base) return citation;
+  for (const id of citation.blockIds) {
+    const address = asAddress(id) ?? (/^B\d+$/.test(id) ? base : `${base}/${id}`);
+    // What was read may have been the address itself or something above it.
+    for (let read = address; read.lastIndexOf("/") > 0; read = read.replace(/\/[^/]*$/, "")) {
+      const snapshot = await records.latestSnapshot(`library:${read}`);
+      if (!snapshot) continue;
+      const blocks = snapshot.blocks.filter(
+        (block) =>
+          block.id === id || [":", "/"].some((end) => block.text.startsWith(`${address}${end}`)),
+      );
+      if (blocks.length) {
+        return { snapshotId: snapshot.id, blockIds: blocks.map((block) => block.id) };
+      }
+    }
+  }
+  return citation;
 }
 
 /** Enacted passages that change this amount. */

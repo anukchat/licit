@@ -11,7 +11,7 @@ import {
 import { type Agent, defineTool, type Library, type SupportChecker } from "@lecit/ports";
 import { z } from "zod";
 import { updateMatter } from "./matters.ts";
-import { libraryAmendments, provisionTools } from "./provisions.ts";
+import { byAddress, libraryAmendments, provisionTools } from "./provisions.ts";
 import { searchBlocks } from "./search.ts";
 import { type Reading, refresh } from "./snapshots.ts";
 
@@ -54,14 +54,20 @@ export function researchAgent(options: ResearchAgentOptions): Agent {
   async function check(claim: CheckedClaim, asked: string): Promise<CheckedClaim> {
     if (claim.status === "unsupported") return claim;
     const quotes = claim.quotes.map((quote) => quote.text);
-    const problem = (await checker.supports(claim.text, quotes))
+    const problem = (await checker.supports(claim.text, quotes, asked))
       ? await outdated(claim.text, asked)
       : "The cited text does not support this statement.";
     return problem ? { ...claim, status: "unsupported", problems: [problem] } : claim;
   }
 
   /** Only the latest version of a source may be cited, by its snapshot id or the source's. */
-  async function resolve(claims: Claim[]) {
+  async function resolve(given: Claim[]) {
+    const claims = await Promise.all(
+      given.map(async (claim) => ({
+        ...claim,
+        citations: await Promise.all(claim.citations.map((x) => byAddress(records, x))),
+      })),
+    );
     const ids = [...new Set(claims.flatMap((c) => c.citations.map((x) => x.snapshotId)))];
     const latest = new Map<string, Snapshot>();
     for (const id of ids) {

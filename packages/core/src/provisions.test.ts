@@ -1,7 +1,7 @@
 import type { Passage } from "@lecit/domain";
 import type { DocumentParser, Library } from "@lecit/ports";
 import { describe, expect, it } from "vitest";
-import { libraryAmendments, provisionTools } from "./provisions.ts";
+import { byAddress, libraryAmendments, provisionTools } from "./provisions.ts";
 import { mapRecords } from "./testing.ts";
 
 const passage = (id: string, text: string, more: Partial<Passage> = {}): Passage => ({
@@ -78,6 +78,26 @@ describe("read_provision", () => {
     const output = await read("hr1#a");
     expect(output).toContain("cannot be cited");
     expect(output).not.toContain("snapshotId");
+  });
+});
+
+describe("byAddress", () => {
+  it("finds the saved block for a citation that gives the address instead of the ids", async () => {
+    const output = await read("/us/usc/t26/s6041");
+    const snapshotId = /snapshotId "([^"]+)"/.exec(output)?.[1] ?? "";
+    const cited = { snapshotId, blockIds: ["B2"] };
+    for (const given of [
+      { snapshotId: "us/usc/t26", blockIds: ["s6041"] },
+      { snapshotId: "us/usc/t26", blockIds: ["/us/usc/t26/s6041"] },
+      { snapshotId: "/us/usc/t26/s6041", blockIds: ["B2"] },
+    ]) {
+      expect(await byAddress(records, given)).toEqual(cited);
+    }
+  });
+
+  it("leaves a citation alone when nothing read holds that address", async () => {
+    const given = { snapshotId: "us/usc/t26", blockIds: ["s9999/k"] };
+    expect(await byAddress(records, given)).toEqual(given);
   });
 });
 

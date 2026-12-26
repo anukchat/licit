@@ -21,6 +21,12 @@ describe("decisionChecker", () => {
     expect(await sure(0.9).checker.supports("It is $1.", ["Pay $1."])).toBe(true);
   });
 
+  it("judges a statement as the answer to what was asked", async () => {
+    const { checker, asked } = sure(0.9);
+    await checker.supports("No.", ["File from $2,000."], "I paid $1,500. Must I file?");
+    expect(asked[0]).toContain("I paid $1,500. Must I file?");
+  });
+
   it("raises a possible replacement on an even chance, so that it is looked at", async () => {
     expect(await sure(0.6).checker.replaces("s", "a")).toBe(true);
     expect(await sure(0.3).checker.replaces("s", "a")).toBe(false);
