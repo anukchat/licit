@@ -22,7 +22,23 @@ const AMOUNT_OR_YEAR = /\$\d[\d,]*(?:\.\d+)?|\b(?:19|20)\d{2}\b/g;
 const figures = (text: string) =>
   new Set((text.match(AMOUNT_OR_YEAR) ?? []).map((figure) => figure.replace(/,+$/, "")));
 
-export function verifyAnswer(claims: Claim[], snapshots: Snapshot[]): CheckedClaim[] {
+const APPLIES_AFTER = /\b(?:after December 31,|beginning after) ((?:19|20)\d{2})\b/g;
+
+function missingFigures(claim: string, quoted: string, asked: string): string[] {
+  const stated = figures(quoted);
+  const users = figures(asked);
+  const after = Math.min(...[...quoted.matchAll(APPLIES_AFTER)].map((match) => Number(match[1])));
+  const claimed = [...figures(claim)];
+  // The user's own amount is only a fact to compare when an amount from the source is beside it.
+  const compares = claimed.some((figure) => figure.startsWith("$") && stated.has(figure));
+  return claimed.filter((figure) => {
+    if (stated.has(figure)) return false;
+    if (figure.startsWith("$")) return !(compares && users.has(figure));
+    return !(Number(figure) > after);
+  });
+}
+
+export function verifyAnswer(claims: Claim[], snapshots: Snapshot[], asked = ""): CheckedClaim[] {
   const byId = new Map(snapshots.map((snapshot) => [snapshot.id, snapshot]));
   return claims.map((claim) => {
     const quotes: Quote[] = [];
@@ -36,9 +52,9 @@ export function verifyAnswer(claims: Claim[], snapshots: Snapshot[]): CheckedCla
       }
     }
     if (problems.length === 0) {
-      const quoted = figures(quotes.map((quote) => quote.text).join(" "));
-      for (const figure of figures(claim.text)) {
-        if (!quoted.has(figure)) problems.push(`${figure} is not in the cited text.`);
+      const quoted = quotes.map((quote) => quote.text).join(" ");
+      for (const figure of missingFigures(claim.text, quoted, asked)) {
+        problems.push(`${figure} is not in the cited text.`);
       }
     }
     return {
