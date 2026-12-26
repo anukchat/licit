@@ -79,6 +79,8 @@ pnpm desktop:dist      # installer for this OS in apps/desktop/release
 
 It reads the repository's `.env`. Its built-in database (PGlite) starts empty, so to use the law library keep the Postgres above running: `DATABASE_URL=postgres://lecit:lecit@127.0.0.1:5432/lecit` and `LECIT_LIBRARY=true`, or set both under **Settings > Law library**.
 
+Answer cards and the side panel that shows a cited page need `LECIT_LIBRARY=true`; eCFR pages and public-law PDFs are fetched live for it.
+
 **Settings** (in the sidebar, or Cmd or Ctrl + `,`) changes the model, keys, the agent's computer and how often sources are checked; saved keys are encrypted with the system keychain and override the environment. The server log is `server.log` in the app's data folder. On macOS the app keeps checking sources after the window closes, until you quit.
 
 ## The agent's computer
