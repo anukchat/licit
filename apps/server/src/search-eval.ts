@@ -1,16 +1,17 @@
 import { readFile } from "node:fs/promises";
-import { geminiDecider, openPostgresLibrary } from "@lecit/adapters";
+import { openPostgresLibrary } from "@lecit/adapters";
 import { judged } from "@lecit/core";
 import { within } from "@lecit/domain";
 import { config } from "./config.ts";
+import { decider } from "./decider.ts";
 
 type Case = [query: string, section: string];
 const file = new URL("../../../evals/search.json", import.meta.url);
 const sets: { tune: Case[]; heldOut: Case[] } = JSON.parse(await readFile(file, "utf8"));
 const words = await openPostgresLibrary(config.DATABASE_URL);
-const key = config.GEMINI_API_KEY;
-const library = key ? judged(words, geminiDecider({ apiKey: key, retries: 5 })) : words;
-console.log(key ? "Word search, ordered by the decision model" : "Word search alone");
+const model = decider({ retries: 5 });
+const library = model ? judged(words, model) : words;
+console.log(model ? `Word search, ordered by ${model.name}` : "Word search alone");
 
 for (const name of ["tune", "heldOut"] as const) {
   let [found, reachable] = [0, 0];
