@@ -9,11 +9,12 @@ type Call = (name: string, args: unknown) => Promise<string>;
 function host(plan: (call: Call, input: string) => Promise<void>, tools: Tool[]): SessionHost {
   return {
     harness: "scripted",
-    async send({ sessionId, input }) {
+    async send({ sessionId, input }, onProgress) {
       const context = { sessionId, signal: new AbortController().signal };
       await plan(async (name, args) => {
         const tool = tools.find((item) => item.name === name);
         if (!tool) throw new Error(name);
+        onProgress?.({ type: "tool", name, args });
         return (await tool.execute(tool.parameters.parse(args), context)).output;
       }, input);
       return { status: "done", text: "" };
@@ -126,5 +127,35 @@ describe("research", () => {
     });
     await research.resume();
     expect(await store.matter("m1")).toMatchObject({ status: "answered" });
+  });
+
+  it("keeps what was asked and done, in order, and tells listeners", async () => {
+    const { store, research } = setup(async (call) => {
+      await answerWith(call, "The threshold is $2,000.");
+    });
+    const seen: string[] = [];
+    research.listen("m1", (change) => seen.push(change === "settled" ? change : change.type));
+    await (await research.ask("Threshold?", { matterId: "m1", entryId: "u1" })).settled;
+    const entries = await store.entries("m1");
+    expect(entries[0]).toEqual({ type: "user", id: "u1", text: "Threshold?" });
+    expect(entries.map((e) => (e.type === "tool" ? e.name : e.type))).toEqual([
+      "user",
+      "search_source",
+      "submit_answer",
+    ]);
+    expect(seen).toEqual(["user", "tool", "tool", "settled"]);
+  });
+
+  it("marks a turn started by a source change apart from the user's words", async () => {
+    const { store, research } = setup(async (call) => {
+      await answerWith(call, "The threshold is $2,000.");
+    });
+    const { matter, settled } = await research.ask("Threshold?");
+    await settled;
+    await (await research.reply(matter.id, "A source changed.", { from: "watch" })).settled;
+    expect((await store.entries(matter.id)).filter((e) => e.type !== "tool")).toMatchObject([
+      { type: "user" },
+      { type: "recheck", text: "A source changed." },
+    ]);
   });
 });

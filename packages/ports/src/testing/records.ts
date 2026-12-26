@@ -59,6 +59,17 @@ export function describeRecords(name: string, open: () => Promise<Records>) {
       });
     });
 
+    it("keeps a matter's entries in the order they were added", async () => {
+      const records = await open();
+      const matterId = id();
+      const asked = { type: "user" as const, id: id(), text: "Do I file?" };
+      const looked = { type: "tool" as const, id: id(), name: "search_source", args: { q: "x" } };
+      await records.addEntry(matterId, asked);
+      await records.addEntry(id(), { ...asked, id: id() });
+      await records.addEntry(matterId, looked);
+      expect(await records.entries(matterId)).toEqual([asked, looked]);
+    });
+
     it("lists only unfinished sessions", async () => {
       const records = await open();
       const session = {

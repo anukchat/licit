@@ -42,7 +42,9 @@ export function piHost(options: PiHostOptions): SessionHost {
         parameters: z.toJSONSchema(tool.parameters),
         replay: tool.repeatable ? "safe" : "unsafe",
         async execute(args, _api, { abortSignal }) {
-          for (const listener of session().listeners) listener({ type: "tool", name: tool.name });
+          for (const listener of session().listeners) {
+            listener({ type: "tool", name: tool.name, args });
+          }
           const result = await tool.execute(tool.parameters.parse(args), {
             sessionId,
             signal: abortSignal ?? new AbortController().signal,

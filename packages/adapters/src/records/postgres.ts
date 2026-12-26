@@ -1,10 +1,10 @@
 import { fileURLToPath } from "node:url";
-import { Answer, Matter, SessionRecord, Snapshot } from "@lecit/domain";
+import { Answer, Entry, Matter, SessionRecord, Snapshot } from "@lecit/domain";
 import type { Records } from "@lecit/ports";
-import { desc, eq } from "drizzle-orm";
+import { asc, desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
-import { answers, matters, sessions, snapshots } from "./schema.ts";
+import { answers, entries, matters, sessions, snapshots } from "./schema.ts";
 
 const migrationsFolder = fileURLToPath(new URL("../../migrations", import.meta.url));
 
@@ -52,6 +52,17 @@ export async function openPostgresRecords(
     },
     answer: async (matterId) =>
       first(await db.select().from(answers).where(eq(answers.matterId, matterId)), Answer),
+    async addEntry(matterId, data) {
+      await db.insert(entries).values({ matterId, data });
+    },
+    entries: async (matterId) =>
+      (
+        await db
+          .select()
+          .from(entries)
+          .where(eq(entries.matterId, matterId))
+          .orderBy(asc(entries.seq))
+      ).map((row) => Entry.parse(row.data)),
     async saveSession(data) {
       await db
         .insert(sessions)

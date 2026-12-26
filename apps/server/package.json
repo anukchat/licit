@@ -7,6 +7,8 @@
     "eval": "node --env-file-if-exists=../../.env src/eval.ts"
   },
   "dependencies": {
+    "@ag-ui/client": "1.0.5",
+    "@copilotkit/runtime": "1.93.2",
     "@earendil-works/pi-ai": "1.11.0",
     "@earendil-works/pi-durable": "1.11.0",
     "@hono/node-server": "^2.2.0",
@@ -15,6 +17,7 @@
     "@lecit/domain": "workspace:*",
     "@lecit/ports": "workspace:*",
     "hono": "^5.0.6",
+    "rxjs": "^7.8.1",
     "zod": "^4.6.7"
   }
 }

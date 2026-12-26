@@ -1,4 +1,4 @@
-import { boolean, index, jsonb, pgTable, text } from "drizzle-orm/pg-core";
+import { boolean, index, jsonb, pgTable, serial, text } from "drizzle-orm/pg-core";
 
 export const snapshots = pgTable(
   "snapshots",
@@ -27,3 +27,13 @@ export const sessions = pgTable("sessions", {
   done: boolean().notNull(),
   data: jsonb().notNull(),
 });
+
+export const entries = pgTable(
+  "entries",
+  {
+    seq: serial().primaryKey(),
+    matterId: text("matter_id").notNull(),
+    data: jsonb().notNull(),
+  },
+  (table) => [index().on(table.matterId, table.seq)],
+);

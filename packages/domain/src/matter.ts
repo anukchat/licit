@@ -17,6 +17,13 @@ export const Answer = z.object({
 });
 export type Answer = z.infer<typeof Answer>;
 
+/** One thing said or done in a matter, in the order it happened. */
+export const Entry = z.discriminatedUnion("type", [
+  z.object({ type: z.enum(["user", "recheck"]), id: z.string(), text: z.string() }),
+  z.object({ type: z.literal("tool"), id: z.string(), name: z.string(), args: z.unknown() }),
+]);
+export type Entry = z.infer<typeof Entry>;
+
 /** The session map: which harness holds each agent conversation under a matter. */
 export const SessionRecord = z.object({
   id: z.string(),

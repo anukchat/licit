@@ -8,6 +8,7 @@ import {
   pgBossScheduler,
   webConnector,
 } from "@lecit/adapters";
+import { catalogue } from "@lecit/core";
 import { createApp } from "./app.ts";
 import { config } from "./config.ts";
 import { modelsFor } from "./models.ts";
@@ -22,7 +23,7 @@ const image = config.LECIT_COMPUTER_IMAGE;
 const computer = image ? dockerComputer({ image, name: "lecit-computer" }) : undefined;
 await computer?.start();
 
-const { research, watch, steps, host } = wire({
+const { research, watch, host } = wire({
   computer: computer?.env,
   records,
   connector: webConnector(),
@@ -34,7 +35,12 @@ const { research, watch, steps, host } = wire({
 const scheduler = await pgBossScheduler(config.DATABASE_URL, (error) => console.error(error));
 await scheduler.every("watch", config.LECIT_WATCH_CRON, watch);
 
-const app = createApp({ records, research, steps, checkNow: () => scheduler.trigger("watch") });
+const app = createApp({
+  records,
+  research,
+  catalogue,
+  checkNow: () => scheduler.trigger("watch"),
+});
 app.use("*", serveStatic({ root: resolve(root, "apps/web/dist") }));
 serve({ fetch: app.fetch, hostname: config.HOST, port: config.PORT }, ({ port }) => {
   console.log(`Lecit is on http://${config.HOST}:${port}`);

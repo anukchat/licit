@@ -25,7 +25,7 @@ export type Turn = { sessionId: string; agent: string; input: string; requestId:
 
 export type Outcome = { status: "done"; text: string } | { status: "failed"; reason: string };
 
-export type Progress = { type: "tool"; name: string };
+export type Progress = { type: "tool"; name: string; args: unknown };
 
 export interface SessionHost {
   readonly harness: string;

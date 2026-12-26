@@ -1,4 +1,4 @@
-import type { Answer, Matter, SessionRecord, Snapshot } from "@lecit/domain";
+import type { Answer, Entry, Matter, SessionRecord, Snapshot } from "@lecit/domain";
 import type { Records } from "@lecit/ports";
 
 /** A plain map store keeps core tests free of adapter imports. */
@@ -7,6 +7,7 @@ export function mapRecords(): Records {
   const matters = new Map<string, Matter>();
   const answers = new Map<string, Answer>();
   const sessions = new Map<string, SessionRecord>();
+  const logs = new Map<string, Entry[]>();
   return {
     saveSnapshot: async (item) => void snapshots.set(item.id, item),
     snapshot: async (id) => snapshots.get(id),
@@ -17,6 +18,9 @@ export function mapRecords(): Records {
     matters: async () => [...matters.values()],
     saveAnswer: async (item) => void answers.set(item.matterId, item),
     answer: async (id) => answers.get(id),
+    addEntry: async (matterId, entry) =>
+      void logs.set(matterId, [...(logs.get(matterId) ?? []), entry]),
+    entries: async (matterId) => logs.get(matterId) ?? [],
     saveSession: async (item) => void sessions.set(item.id, item),
     session: async (id) => sessions.get(id),
     openSessions: async () => [...sessions.values()].filter((item) => !item.done),

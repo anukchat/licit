@@ -1,4 +1,4 @@
-import type { Answer, Matter, SessionRecord, Snapshot } from "@lecit/domain";
+import type { Answer, Entry, Matter, SessionRecord, Snapshot } from "@lecit/domain";
 
 export interface Records {
   saveSnapshot(snapshot: Snapshot): Promise<void>;
@@ -9,6 +9,8 @@ export interface Records {
   matters(): Promise<Matter[]>;
   saveAnswer(answer: Answer): Promise<void>;
   answer(matterId: string): Promise<Answer | undefined>;
+  addEntry(matterId: string, entry: Entry): Promise<void>;
+  entries(matterId: string): Promise<Entry[]>;
   saveSession(session: SessionRecord): Promise<void>;
   session(id: string): Promise<SessionRecord | undefined>;
   openSessions(): Promise<SessionRecord[]>;

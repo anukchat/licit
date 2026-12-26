@@ -16,7 +16,6 @@ export type Parts = {
 
 /** The one place that picks adapters. */
 export function wire({ records, connector, models, model, directory, computer }: Parts) {
-  const steps = new Map<string, string>();
   const reading = { records, connector, parser: htmlParser() };
   const agent = researchAgent({
     ...reading,
@@ -29,14 +28,14 @@ export function wire({ records, connector, models, model, directory, computer }:
   const research = createResearch({
     records,
     host,
-    onStep: (matterId, tool) => steps.set(matterId, tool),
     onError: (error) => console.error(error),
   });
   const watch = createWatch({
     ...reading,
     catalogue,
-    recheck: async (matterId, prompt) => (await research.reply(matterId, prompt)).settled,
+    recheck: async (matterId, prompt) =>
+      (await research.reply(matterId, prompt, { from: "watch" })).settled,
     onError: (error) => console.error(error),
   });
-  return { records, research, watch, steps, host };
+  return { records, research, watch, host };
 }

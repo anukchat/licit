@@ -1,49 +1,61 @@
 import { memoryRecords } from "@lecit/adapters";
 import type { Research } from "@lecit/core";
-import type { Matter } from "@lecit/domain";
+import type { Source } from "@lecit/domain";
 import { describe, expect, it } from "vitest";
 import { createApp } from "./app.ts";
 
-const matter: Matter = {
-  id: "m1",
-  question: "Threshold?",
-  status: "researching",
-  createdAt: "2026-01-01T00:00:00.000Z",
-};
+const law: Source = { id: "law", title: "Law", url: "https://example.test", layer: "statute" };
+const createdAt = "2026-01-01T00:00:00.000Z";
 
-function app() {
+async function app() {
   const records = memoryRecords();
-  const research: Research = {
-    ask: async (question) => {
-      await records.saveMatter({ ...matter, question });
-      return { matter: { ...matter, question }, settled: Promise.resolve() };
-    },
-    reply: async () => ({ matter, settled: Promise.resolve() }),
-    resume: async () => {},
-  };
-  return createApp({ records, research, steps: new Map(), checkNow: async () => {} });
+  await records.saveMatter({ id: "m1", question: "Threshold?", status: "answered", createdAt });
+  await records.saveSnapshot({
+    ...law,
+    id: "law@1",
+    sourceId: "law",
+    fetchedAt: createdAt,
+    hash: "1",
+    blocks: [{ id: "B1", text: "A rule." }],
+  });
+  await records.saveAnswer({
+    matterId: "m1",
+    createdAt,
+    claims: [
+      {
+        text: "A rule.",
+        status: "supported",
+        problems: [],
+        citations: [{ snapshotId: "law@1", blockIds: ["B1"] }],
+        quotes: [{ snapshotId: "law@1", blockId: "B1", text: "A rule." }],
+      },
+    ],
+  });
+  const research = {} as Research;
+  return createApp({ records, research, catalogue: [law], checkNow: async () => {} });
 }
 
-const post = (body: unknown) => ({
-  method: "POST",
-  headers: { "content-type": "application/json" },
-  body: JSON.stringify(body),
-});
-
 describe("api", () => {
-  it("accepts a question and returns the matter", async () => {
-    const api = app();
-    const created = await api.request("/api/matters", post({ question: "Do I file?" }));
-    expect(created.status).toBe(202);
+  it("shows a matter with the sources its answer cites", async () => {
+    const api = await app();
     const shown = await api.request("/api/matters/m1");
-    expect(await shown.json()).toMatchObject({ matter: { question: "Do I file?" }, snapshots: [] });
+    expect(await shown.json()).toMatchObject({
+      matter: { question: "Threshold?" },
+      snapshots: [{ id: "law@1" }],
+    });
+    expect((await api.request("/api/matters/nope")).status).toBe(404);
   });
 
-  it("rejects an empty question, another site's form and unknown matters", async () => {
-    const api = app();
-    expect((await api.request("/api/matters", post({ question: " " }))).status).toBe(400);
-    const form = { method: "POST", body: JSON.stringify({ question: "x" }) };
-    expect((await api.request("/api/matters", form)).status).toBe(415);
-    expect((await api.request("/api/matters/nope")).status).toBe(404);
+  it("lists each watched source with the matters that rely on it", async () => {
+    const api = await app();
+    expect(await (await api.request("/api/sources")).json()).toEqual([
+      { ...law, savedAt: createdAt, matterIds: ["m1"] },
+    ]);
+  });
+
+  it("rejects another site's form", async () => {
+    const api = await app();
+    const form = { method: "POST", body: "{}" };
+    expect((await api.request("/api/watch", form)).status).toBe(415);
   });
 });
