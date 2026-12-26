@@ -3,7 +3,12 @@ import { fileURLToPath } from "node:url";
 import { builtinModels } from "@earendil-works/pi-ai/providers/all";
 import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
-import { openPostgresRecords, pgBossScheduler, webConnector } from "@lecit/adapters";
+import {
+  dockerComputer,
+  openPostgresRecords,
+  pgBossScheduler,
+  webConnector,
+} from "@lecit/adapters";
 import { createApp } from "./app.ts";
 import { config } from "./config.ts";
 import { wire } from "./wire.ts";
@@ -16,7 +21,12 @@ if (!models.getModel(model.provider, model.modelId)) {
 }
 
 const records = await openPostgresRecords(config.DATABASE_URL);
+const image = config.LECIT_COMPUTER_IMAGE;
+const computer = image ? dockerComputer({ image, name: "lecit-computer" }) : undefined;
+await computer?.start();
+
 const { research, watch, steps, host } = wire({
+  computer: computer?.env,
   records,
   connector: webConnector(),
   models,
@@ -40,6 +50,7 @@ for (const signal of ["SIGINT", "SIGTERM"]) {
     await scheduler.close();
     await host.close();
     await records.close();
+    await computer?.stop();
     process.exit(0);
   });
 }

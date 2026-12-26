@@ -11,6 +11,15 @@ docker compose up
 
 Open http://127.0.0.1:8787. Cited sources are checked every hour (`LECIT_WATCH_CRON`); an answer is redone only when a passage it cites is gone. There is no sign-in yet, so keep it on your own machine.
 
+## The agent's computer
+
+The agent can have a machine of its own: a container with a shell, files, a browser (agent-browser on Chromium, or CloakBrowser when `CLOAKBROWSER_LICENSE_KEY` is set) and the LiteParse document parser. It needs Docker on the machine that runs Lecit, so it works with `pnpm start`, not inside `docker compose up`.
+
+```sh
+docker build -t lecit-computer computer
+LECIT_COMPUTER_IMAGE=lecit-computer pnpm start
+```
+
 ## Develop
 
 ```sh
@@ -22,11 +31,12 @@ pnpm check             # lint, types, tests
 
 ## Layout
 
-| Path                | Holds                                         |
-| ------------------- | --------------------------------------------- |
-| `apps/web`          | Screens                                       |
-| `apps/server`       | API and the wiring that picks adapters        |
-| `packages/domain`   | Legal data shapes and rules                   |
-| `packages/ports`    | Interfaces and their contract tests           |
-| `packages/core`     | Research over the source catalogue            |
-| `packages/adapters` | Sessions, documents, sources, storage, checks |
+| Path                | Holds                                                         |
+| ------------------- | ------------------------------------------------------------- |
+| `apps/web`          | Screens                                                       |
+| `apps/server`       | API and the wiring that picks adapters                        |
+| `computer`          | Image of the agent's computer                                 |
+| `packages/domain`   | Legal data shapes and rules                                   |
+| `packages/ports`    | Interfaces and their contract tests                           |
+| `packages/core`     | Research over the source catalogue                            |
+| `packages/adapters` | Sessions, documents, sources, storage, jobs, checks, computer |

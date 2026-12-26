@@ -1,5 +1,6 @@
 import type { Models } from "@earendil-works/pi-ai/models";
 import type { ModelRef } from "@earendil-works/pi-durable";
+import type { ExecutionEnv } from "@earendil-works/pi-durable/env";
 import { htmlParser, llmChecker, piHost } from "@lecit/adapters";
 import { catalogue, createResearch, createWatch, RESEARCH_AGENT, researchAgent } from "@lecit/core";
 import type { Records, SourceConnector } from "@lecit/ports";
@@ -10,14 +11,21 @@ export type Parts = {
   models: Models;
   model: ModelRef;
   directory: string;
+  computer?: ExecutionEnv | undefined;
 };
 
 /** The one place that picks adapters. */
-export function wire({ records, connector, models, model, directory }: Parts) {
+export function wire({ records, connector, models, model, directory, computer }: Parts) {
   const steps = new Map<string, string>();
   const reading = { records, connector, parser: htmlParser() };
-  const agent = researchAgent({ ...reading, catalogue, checker: llmChecker(models, model) });
-  const host = piHost({ directory, agents: { [RESEARCH_AGENT]: agent }, models, model });
+  const agent = researchAgent({
+    ...reading,
+    catalogue,
+    checker: llmChecker(models, model),
+    computer: computer !== undefined,
+  });
+  const agents = { [RESEARCH_AGENT]: agent };
+  const host = piHost({ directory, agents, models, model, ...(computer && { computer }) });
   const research = createResearch({
     records,
     host,

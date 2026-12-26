@@ -87,6 +87,9 @@ importers:
       '@earendil-works/pi-durable':
         specifier: 1.11.0
         version: 1.11.0(@smithy/signature-v4@5.7.6)(esbuild@0.28.2)(google-auth-library@10.9.1)(react@19.3.1)(undici@7.30.5)(ws@8.23.4)(zod@4.6.7)
+      '@earendil-works/pi-env':
+        specifier: 1.11.0
+        version: 1.11.0(@smithy/signature-v4@5.7.6)(esbuild@0.28.2)(google-auth-library@10.9.1)(react@19.3.1)(undici@7.30.5)(ws@8.23.4)(zod@4.6.7)
       '@lecit/domain':
         specifier: workspace:*
         version: link:../domain
@@ -339,6 +342,10 @@ packages:
 
   '@earendil-works/pi-durable@1.11.0':
     resolution: {integrity: sha512-QlHKmPuH4u2ck9/aXcYO8uzJK8MSNGPWPzahTT6arBjNqS/HoZAkxiE9OlhRdLz22/AwvuNKwzDI0rQbx8LVKw==}
+    engines: {node: '>=22.19.0'}
+
+  '@earendil-works/pi-env@1.11.0':
+    resolution: {integrity: sha512-ti0A3TBF1Ihuay76Lz1RXu9r0Cx/D+hXUlM39VQg7Jq/TXbjQo7mf/PrVIcsKtqTGBBcGhMg0I2q3L+rUpofRw==}
     engines: {node: '>=22.19.0'}
 
   '@earendil-works/pi-images@0.1.1':
@@ -2247,6 +2254,25 @@ snapshots:
       '@earendil-works/pi-telemetry': 1.11.0
       '@silvia-odwyer/photon': 0.3.3
       diff: 8.0.4
+    transitivePeerDependencies:
+      - '@modelcontextprotocol/sdk'
+      - '@smithy/hash-node'
+      - '@smithy/signature-v4'
+      - bufferutil
+      - esbuild
+      - google-auth-library
+      - kerberos
+      - react
+      - supports-color
+      - undici
+      - utf-8-validate
+      - ws
+      - zod
+
+  '@earendil-works/pi-env@1.11.0(@smithy/signature-v4@5.7.6)(esbuild@0.28.2)(google-auth-library@10.9.1)(react@19.3.1)(undici@7.30.5)(ws@8.23.4)(zod@4.6.7)':
+    dependencies:
+      '@earendil-works/chord': 1.11.0(esbuild@0.28.2)(react@19.3.1)(ws@8.23.4)
+      '@earendil-works/pi-durable': 1.11.0(@smithy/signature-v4@5.7.6)(esbuild@0.28.2)(google-auth-library@10.9.1)(react@19.3.1)(undici@7.30.5)(ws@8.23.4)(zod@4.6.7)
     transitivePeerDependencies:
       - '@modelcontextprotocol/sdk'
       - '@smithy/hash-node'

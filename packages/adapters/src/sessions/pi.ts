@@ -10,7 +10,9 @@ import {
   Harness,
   type ModelRef,
 } from "@earendil-works/pi-durable";
+import type { ExecutionEnv } from "@earendil-works/pi-durable/env";
 import { openNodeSqliteStorage } from "@earendil-works/pi-durable/storage/sqlite/node";
+import { CodingTools } from "@earendil-works/pi-durable/tools";
 import type { Agent, Outcome, Progress, SessionHost, Turn } from "@lecit/ports";
 import { z } from "zod";
 
@@ -21,6 +23,8 @@ export type PiHostOptions = {
   model: ModelRef;
   /** Tool rounds one turn may take before it fails. */
   maxTurns?: number;
+  /** Where shell and file tools run, for agents that ask for a computer. */
+  computer?: ExecutionEnv;
 };
 
 type Session = { harness: Promise<Harness>; users: number; listeners: Set<(p: Progress) => void> };
@@ -51,9 +55,15 @@ export function piHost(options: PiHostOptions): SessionHost {
       }),
     );
     registry.install(defineExtension({ name: "lecit", tools }));
+    const computer = agent.computer ? options.computer : undefined;
+    if (computer) registry.install(CodingTools);
     await mkdir(options.directory, { recursive: true });
     const storage = await openNodeSqliteStorage(join(options.directory, `${sessionId}.sqlite`));
-    return Harness.open(storage, { models: options.models, registry }, context);
+    return Harness.open(
+      storage,
+      { models: options.models, registry, ...(computer && { env: () => computer }) },
+      context,
+    );
   }
 
   function acquire({ sessionId, agent: name }: Turn) {

@@ -15,6 +15,8 @@ export const config = z
     LECIT_DATA: z.string().default("data"),
     /** Heartbeat: how often cited sources are checked for change. */
     LECIT_WATCH_CRON: z.string().default("0 * * * *"),
+    /** Image of the agent's computer; unset runs without one. */
+    LECIT_COMPUTER_IMAGE: z.string().optional(),
     HOST: z.string().default("127.0.0.1"),
     PORT: z.coerce.number().default(8787),
   })

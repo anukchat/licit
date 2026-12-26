@@ -7,8 +7,9 @@ import {
   fauxProvider,
   fauxToolCall,
 } from "@earendil-works/pi-ai/providers/faux";
+import { NodeExecutionEnv } from "@earendil-works/pi-durable/env/node";
 import { describeSessionHost, type OpenHost, type Seen } from "@lecit/ports/testing";
-import { afterAll } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import { piHost } from "./pi.ts";
 
 const made: string[] = [];
@@ -45,3 +46,39 @@ const open: OpenHost = async (where, agents, script) => {
 };
 
 describeSessionHost("pi-durable", directory, open);
+
+describe("pi-durable with a computer", () => {
+  it.each([
+    ["gives the agent its shell", true, "from-the-shell"],
+    ["offers no shell to an agent without one", false, "not available"],
+  ])("%s", async (_, computer, expected) => {
+    const faux = fauxProvider();
+    let result = "";
+    faux.setResponses([
+      fauxAssistantMessage([fauxToolCall("bash", { command: "echo from-the-shell" })], {
+        stopReason: "toolUse",
+      }),
+      (context) => {
+        const messages = context.messages as Message[];
+        result = text(
+          messages.filter((message) => message.role === "toolResult").at(-1) as Message,
+        );
+        return fauxAssistantMessage("done");
+      },
+    ]);
+    const models = createModels();
+    models.setProvider(faux.provider);
+    const { provider, id } = faux.getModel();
+    const where = directory();
+    const host = piHost({
+      directory: where,
+      agents: { shell: { instructions: "Test.", tools: [], computer } },
+      models,
+      model: { provider, modelId: id },
+      computer: new NodeExecutionEnv({ cwd: where }),
+    });
+    await host.send({ sessionId: "s", agent: "shell", input: "go", requestId: "r" });
+    await host.close();
+    expect(result).toContain(expected);
+  });
+});

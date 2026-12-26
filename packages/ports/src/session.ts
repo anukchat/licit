@@ -14,7 +14,12 @@ export type Tool<Args = unknown> = {
 
 export const defineTool = <Args>(tool: Tool<Args>): Tool => tool as Tool;
 
-export type Agent = { instructions: string; tools: Tool[] };
+export type Agent = {
+  instructions: string;
+  tools: Tool[];
+  /** Also give the agent a shell and files on the host's computer, if it has one. */
+  computer?: boolean;
+};
 
 export type Turn = { sessionId: string; agent: string; input: string; requestId: string };
 
