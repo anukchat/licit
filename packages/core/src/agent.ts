@@ -1,4 +1,13 @@
-import { type CheckedClaim, Claim, type Snapshot, type Source, verifyAnswer } from "@lecit/domain";
+import {
+  type Amendment,
+  amounts,
+  type CheckedClaim,
+  Claim,
+  replacedFigures,
+  type Snapshot,
+  type Source,
+  verifyAnswer,
+} from "@lecit/domain";
 import { type Agent, defineTool, type SupportChecker } from "@lecit/ports";
 import { z } from "zod";
 import { updateMatter } from "./matters.ts";
@@ -18,17 +27,31 @@ export type ResearchAgentOptions = Reading & {
   catalogue: Source[];
   checker: SupportChecker;
   computer?: boolean;
+  /** Passages of enacted law that change an amount. */
+  amendments?: (amount: string) => Promise<Amendment[]>;
 };
 
 export function researchAgent(options: ResearchAgentOptions): Agent {
   const { records, catalogue, checker } = options;
 
-  async function check(claim: CheckedClaim): Promise<CheckedClaim> {
+  async function outdated(text: string, asked: string): Promise<string | undefined> {
+    for (const amount of amounts(text)) {
+      const found = (await options.amendments?.(amount)) ?? [];
+      for (const change of replacedFigures(text, found, asked)) {
+        if (await checker.replaces(text, change.wording)) {
+          return `A newer law changed ${change.old} to ${change.new} for payments after ${change.after}.`;
+        }
+      }
+    }
+  }
+
+  async function check(claim: CheckedClaim, asked: string): Promise<CheckedClaim> {
     if (claim.status === "unsupported") return claim;
     const quotes = claim.quotes.map((quote) => quote.text);
-    if (await checker.supports(claim.text, quotes)) return claim;
-    const problems = ["The cited text does not support this statement."];
-    return { ...claim, status: "unsupported", problems };
+    const problem = (await checker.supports(claim.text, quotes))
+      ? await outdated(claim.text, asked)
+      : "The cited text does not support this statement.";
+    return problem ? { ...claim, status: "unsupported", problems: [problem] } : claim;
   }
 
   /** Only the latest version of a source may be cited, by its snapshot id or the source's. */
@@ -119,7 +142,7 @@ export function researchAgent(options: ResearchAgentOptions): Agent {
         .flatMap((entry) => (entry.type === "user" ? [entry.text] : []))
         .join("\n");
       const verified = verifyAnswer(cited, snapshots, asked);
-      const checked = await Promise.all(verified.map(check));
+      const checked = await Promise.all(verified.map((claim) => check(claim, asked)));
       const createdAt = new Date().toISOString();
       await records.saveAnswer({ matterId: sessionId, claims: checked, createdAt });
       const failed = checked.filter((claim) => claim.status === "unsupported");

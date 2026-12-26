@@ -4,6 +4,8 @@ import { researchAgent } from "./agent.ts";
 import { createResearch } from "./research.ts";
 import { mapRecords } from "./testing.ts";
 
+const REPLACING = [true, undefined, true] as const;
+
 type Call = (name: string, args: unknown) => Promise<string>;
 
 function host(
@@ -32,18 +34,36 @@ function setup(
   plan: (call: Call, input: string) => Promise<void>,
   supported = true,
   stopped?: string,
+  replacing = false,
 ) {
   const store = mapRecords();
-  const checker: SupportChecker = { supports: async () => supported };
+  const checker: SupportChecker = {
+    supports: async () => supported,
+    replaces: async () => true,
+  };
   const agent = researchAgent({
     records: store,
     catalogue: [{ id: "law", title: "Law", url: "https://example.test", layer: "statute" }],
     connector: { fetch: async () => ({ bytes: new Uint8Array(), contentType: "text/html" }) },
     parser: {
-      parse: async () => [{ id: "B1", text: "The threshold is $2,000." }],
+      parse: async () => [
+        {
+          id: "B1",
+          text: replacing ? "The threshold is $2,000 in 2026." : "The threshold is $2,000.",
+        },
+      ],
       annotate: async () => "",
     },
     checker,
+    amendments: async (figure) =>
+      replacing && figure === "$2,000"
+        ? [
+            {
+              text: "Section 1 is amended by striking ``$2,000'' and inserting ``$3,000''.",
+              applies: "shall apply to payments made after December 31, 2025.",
+            },
+          ]
+        : [],
   });
   const research = createResearch({ records: store, host: host(plan, agent.tools, stopped) });
   return { store, research };
@@ -111,6 +131,20 @@ describe("research", () => {
       status: "failed",
       note: "It took too long and was stopped.",
     });
+  });
+
+  it("rejects an amount a later law replaced, when the model agrees it governs", async () => {
+    const { store, research } = setup(
+      async (call) => {
+        await answerWith(call, "The threshold is $2,000 in 2026.");
+      },
+      ...REPLACING,
+    );
+    const first = await research.ask("What is the threshold?");
+    await first.settled;
+    expect((await store.answer(first.matter.id))?.claims[0]?.problems).toEqual([
+      "A newer law changed $2,000 to $3,000 for payments after 2025.",
+    ]);
   });
 
   it("waits for the user, then continues in the same session", async () => {

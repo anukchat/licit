@@ -5,7 +5,7 @@ import { llmChecker } from "./llm.ts";
 
 function checker(reply: string) {
   const faux = fauxProvider();
-  faux.setResponses([fauxAssistantMessage(reply)]);
+  faux.setResponses([fauxAssistantMessage(reply), fauxAssistantMessage(reply)]);
   const models = createModels();
   models.setProvider(faux.provider);
   const { provider, id } = faux.getModel();
@@ -20,5 +20,10 @@ describe("llmChecker", () => {
     ["I cannot tell", false],
   ])("reads %s", async (reply, supported) => {
     expect(await checker(reply).supports("A.", ["B."])).toBe(supported);
+  });
+
+  it("asks whether a later law replaces what the statement relies on", async () => {
+    expect(await checker("YES").replaces("A.", "B.")).toBe(true);
+    expect(await checker("NO").replaces("A.", "B.")).toBe(false);
   });
 });
