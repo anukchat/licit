@@ -32,8 +32,10 @@ export function microsandboxComputer({ msb, image, name, env }: MicrosandboxComp
       const file = join(directory, "sandbox.yaml");
       const sandbox = {
         image,
-        resources: { cpus: 2, memory: "2G" },
-        runtime: { workdir: "/workspace", env: env ?? {} },
+        cpus: 2,
+        memory: "2G",
+        workdir: "/workspace",
+        env: env ?? {},
         network: "public",
         mounts: [
           { named: volume, target: "/workspace", create: "ensure-exists", uid: 1000, gid: 1000 },
