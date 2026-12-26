@@ -1,0 +1,2448 @@
+{
+ "note": "Everyday US federal tax questions, each with every section a full answer needs. Drafted by Claude from official text without looking at how search ranks results. Not checked by a tax professional: checkedBy stays null until one has. Do not tune search on these.",
+ "statute": "26 U.S.C., uscode.house.gov release through Pub. L. 119-162 except 119-155",
+ "regulations": "26 CFR, eCFR as of 2026-12-22",
+ "drafted": "2026-12-26",
+ "irsCheck": "Draft answers were compared on 2026-12-26 with the IRS publications and instructions listed per question, including some of their worked examples. Many are 2025 editions, so their yearly figures differ; the law in force on the question date governs. This is not a professional review.",
+ "questions": [
+  {
+   "id": "nanny",
+   "topic": "Household employer",
+   "set": "core",
+   "question": "I'm hiring a nanny for our kids. What taxes do I have to take care of?",
+   "appliesTo": "wages paid in 2026",
+   "draftAnswer": "Once cash wages to one household employee reach $3,000 in 2026, both sides owe Social Security (6.2% each) and Medicare (1.45% each) tax on them. Federal unemployment tax applies if household wages reach $1,000 in any quarter of 2025 or 2026. The employer gives a W-2 and pays through their own Form 1040 (Schedule H). Withholding income tax is only by agreement. A nanny who is the employer's child under 21, spouse, parent (with exceptions) or under 18 is treated differently.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s3121",
+     "quote": "the term “wages” means all remuneration for employment"
+    },
+    {
+     "id": "/us/usc/t26/s3101",
+     "quote": "equal to 1.45 percent of the wages"
+    },
+    {
+     "id": "/us/usc/t26/s3111",
+     "quote": "equal to 6.2 percent of the wages"
+    },
+    {
+     "id": "/us/usc/t26/s3306",
+     "quote": "cash remuneration of $1,000 or more"
+    },
+    {
+     "id": "/us/usc/t26/s3301",
+     "quote": "equal to 6 percent of the total wages"
+    },
+    {
+     "id": "/us/usc/t26/s3510",
+     "quote": "returns with respect to domestic service employment taxes shall be made on a calendar year basis"
+    },
+    {
+     "id": "/us/usc/t26/s3401",
+     "quote": "domestic service in a private home"
+    },
+    {
+     "id": "/us/usc/t26/s6051",
+     "quote": "Every person required to deduct and withhold from an employee"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s3102",
+    "/us/usc/t26/s3402",
+    "/us/usc/t26/s6654"
+   ],
+   "otherSources": [
+    "IRS Publication 926 (2026)"
+   ],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 926 (2026)"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "child-credit",
+   "topic": "Family",
+   "set": "core",
+   "question": "How much is the tax credit for my two kids, and can I lose it for earning too much?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "$2,200 per qualifying child under 17 (inflation-indexed after 2025), reduced by $50 for each $1,000 of modified AGI over $400,000 on a joint return or $200,000 otherwise. Part is refundable. Social Security numbers are required for the child and at least one spouse.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s24",
+     "quote": "substituting “$2,200” for “$1,000”"
+    },
+    {
+     "id": "/us/usc/t26/s152",
+     "quote": "The term “qualifying child” means"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s32"
+   ],
+   "otherSources": [
+    "Rev. Proc. 2025-32"
+   ],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 505",
+     "Instructions for 1040S8",
+     "Pub. 501"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "daycare",
+   "topic": "Family",
+   "set": "core",
+   "question": "We both work and pay for daycare. Is there any tax break?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "A dependent care credit on up to $3,000 of expenses for one child or $6,000 for two or more, at 50% phasing down with income; or up to $7,500 excluded through an employer plan ($3,750 married filing separately). The same dollar cannot count twice.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s21",
+     "quote": "50 percent"
+    },
+    {
+     "id": "/us/usc/t26/s129",
+     "quote": "shall not exceed $7,500"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s152"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 503",
+     "Pub. 15b",
+     "Instructions for 2441",
+     "Pub. 505"
+    ],
+    "note": "Pub. 503 (2025) shows the $5,000 exclusion and the old rates; the law for 2026 is $7,500 and up to 50%."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "support-parent",
+   "topic": "Family",
+   "set": "core",
+   "question": "My mom lives with me and I pay most of her bills. Can I claim her on my taxes?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Yes, as a qualifying relative if her gross income is under $5,300, you provide over half her support and she is not anyone's qualifying child. That gives a $500 credit for other dependents, and head of household status if you are unmarried and maintain the household. Social Security is usually not counted in gross income for this test.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s152",
+     "quote": "provides over one-half of the individual’s support"
+    },
+    {
+     "id": "/us/usc/t26/s24",
+     "quote": "increased by $500 for each dependent"
+    },
+    {
+     "id": "/us/usc/t26/s2",
+     "quote": "considered a head of a household if, and only if"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s213",
+    "/us/usc/t26/s151"
+   ],
+   "otherSources": [
+    "Rev. Proc. 2025-32"
+   ],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 501"
+    ],
+    "note": "Pub. 501 (2025) gives $5,200; the 2026 figure is $5,300."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "college-credit",
+   "topic": "Education",
+   "set": "core",
+   "question": "My daughter started college this year and I'm paying. What can I claim?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "The American Opportunity credit of up to $2,500 per student for the first four years, or the Lifetime Learning credit of up to $2,000 per return, not both for one student. Both phase out above $80,000 of modified AGI ($160,000 joint). Expenses paid with tax-free scholarships or 529 money cannot be reused.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s25A",
+     "quote": "4 taxable years"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s529",
+    "/us/usc/t26/s117",
+    "/us/usc/t26/s6050S"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 970"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "student-loan",
+   "topic": "Education",
+   "set": "core",
+   "question": "Can I write off the interest on my student loans?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Yes, up to $2,500 a year as an above-the-line deduction, phased out at higher income. Not allowed for a person who can be claimed as another's dependent or who files married filing separately.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s221",
+     "quote": "shall not exceed $2,500"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s62",
+    "/us/usc/t26/s6050S"
+   ],
+   "otherSources": [
+    "Rev. Proc. 2025-32"
+   ],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 970"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "529",
+   "topic": "Education",
+   "set": "core",
+   "question": "Can I use my kid's college savings account to pay private high school tuition?",
+   "appliesTo": "distributions in 2026",
+   "draftAnswer": "Yes. A 529 account covers elementary and secondary school tuition and listed related costs, up to $20,000 per student per year from all 529 accounts for tax years beginning after 2025.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s529",
+     "quote": "elementary or secondary public, private, or religious school"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s530"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 970"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "contractor-1099",
+   "topic": "Information returns",
+   "set": "core",
+   "question": "I paid a freelance designer $1,800 for my business this year. Do I need to send a 1099?",
+   "appliesTo": "payments made in 2026",
+   "draftAnswer": "No. For payments made after 2025 the threshold is $2,000 (indexed after 2026). It was $600 for 2025 and earlier. Payments by card or a payment platform are reported by the processor instead.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s6041",
+     "quote": "of $2,000 or more in any calendar year"
+    },
+    {
+     "id": "/us/usc/t26/s6041A",
+     "quote": "the dollar amount in effect for such calendar year under section 6041(a)"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s6050W",
+    "/us/cfr/t26/s1.6041-1"
+   ],
+   "otherSources": [
+    "Pub. L. 119-21 section 70433"
+   ],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for 1099MEC"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "landlord-1099",
+   "topic": "Information returns",
+   "set": "core",
+   "question": "My business paid $14,000 rent to the person who owns our office. Is there a form I have to file?",
+   "appliesTo": "payments made in 2026",
+   "draftAnswer": "Yes, rent of $2,000 or more paid in the course of a business to a person must be reported (Form 1099-MISC). Regulations except most payments to corporations and payments to real estate agents collecting rent.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s6041",
+     "quote": "of rent, salaries, wages"
+    },
+    {
+     "id": "/us/cfr/t26/s1.6041-3",
+     "quote": "corporation"
+    }
+   ],
+   "related": [
+    "/us/cfr/t26/s1.6041-1",
+    "/us/usc/t26/s6722"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for 1099MEC"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "payment-app",
+   "topic": "Information returns",
+   "set": "core",
+   "question": "I sell stuff online and get paid through a payment app. Will I get a 1099-K, and is it all taxable?",
+   "appliesTo": "transactions in 2026",
+   "draftAnswer": "A platform must issue Form 1099-K only above $20,000 and 200 transactions for third party network payments (card payments have no floor). Income is taxable whether or not a form arrives; selling personal items for less than they cost produces no taxable gain and a loss that is not deductible.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s6050W",
+     "quote": "exceeds $20,000"
+    },
+    {
+     "id": "/us/usc/t26/s61",
+     "quote": "gross income means all income from whatever source derived"
+    },
+    {
+     "id": "/us/usc/t26/s165",
+     "quote": "losses incurred in a trade or business"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s183",
+    "/us/usc/t26/s1001"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for 1099K",
+     "Instructions for Form 1040"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "employee-or-contractor",
+   "topic": "Worker status",
+   "set": "core",
+   "question": "The company calls me a contractor but sets my hours and tells me how to do the work. Am I really one?",
+   "appliesTo": "current rules",
+   "draftAnswer": "Status follows the common law test of control, not the label: the right to direct how the work is done points to employee. Some groups are set by statute. A worker can ask the IRS for a determination and report only the employee share of tax on Form 8919.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s3121",
+     "quote": "under the usual common law rules"
+    },
+    {
+     "id": "/us/cfr/t26/s31.3121(d)-1",
+     "quote": "the person for whom services are performed has the right to control and direct the individual who performs the services"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s3401",
+    "/us/usc/t26/s3508",
+    "/us/usc/t26/s7436",
+    "/us/cfr/t26/s31.3401(c)-1"
+   ],
+   "otherSources": [
+    "Section 530 of the Revenue Act of 1978 (employer relief, not codified in title 26)"
+   ],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 15a",
+     "Instructions for Form SS-8",
+     "Instructions for Form 1040"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "self-employment-tax",
+   "topic": "Self-employment",
+   "set": "core",
+   "question": "I started freelancing. Besides income tax, what else do I owe?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Self-employment tax of 15.3% (12.4% Social Security up to the wage base of $184,500 less any wages, 2.9% Medicare, plus 0.9% above the threshold), on net earnings of $400 or more; half is deductible. Estimated payments are due quarterly.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s1401",
+     "quote": "equal to 12.4 percent"
+    },
+    {
+     "id": "/us/usc/t26/s1402",
+     "quote": "are less than $400"
+    },
+    {
+     "id": "/us/usc/t26/s164",
+     "quote": "one-half of the taxes imposed by section 1401"
+    },
+    {
+     "id": "/us/usc/t26/s6017",
+     "quote": "net earnings from self-employment of $400 or more"
+    },
+    {
+     "id": "/us/usc/t26/s6654",
+     "quote": "April 15"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s199A"
+   ],
+   "otherSources": [
+    "Social Security wage base: IRS Publication 926 (2026)"
+   ],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 334",
+     "Pub. 505"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "estimated-payments",
+   "topic": "Payments",
+   "set": "core",
+   "question": "I didn't pay any estimated tax and I'm going to owe. Will there be a penalty, and how do I avoid it next year?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "An addition to tax, figured like interest, applies unless the amount owed after withholding is under $1,000, there was no liability last year, or payments reached the lesser of 90% of this year's tax or 100% of last year's (110% if prior AGI was over $150,000). Installments are due 15 April, June, September and 15 January.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s6654",
+     "quote": "90 percent of the tax shown on the return"
+    },
+    {
+     "id": "/us/usc/t26/s6621",
+     "quote": "3 percentage points"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s31",
+    "/us/usc/t26/s6315"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 505"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "home-office",
+   "topic": "Business expenses",
+   "set": "core",
+   "question": "I work from a spare bedroom. Can I deduct it? I'm a regular W-2 employee.",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "No for an employee: unreimbursed employee expenses are miscellaneous itemized deductions, disallowed for years after 2017. A self-employed person can deduct space used regularly and exclusively as the principal place of business or for meeting clients.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s280A",
+     "quote": "exclusively used on a regular basis"
+    },
+    {
+     "id": "/us/usc/t26/s67",
+     "quote": "no miscellaneous itemized deduction shall be allowed"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s62",
+    "/us/usc/t26/s162"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 587",
+     "Pub. 529"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "commuting",
+   "topic": "Business expenses",
+   "set": "core",
+   "question": "Can I deduct the gas for driving to my job every day?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "No. Commuting is a personal expense. Travel between work sites or away from home for business can be deductible by the self-employed; employees cannot deduct unreimbursed expenses.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s262",
+     "quote": "no deduction shall be allowed for personal, living, or family expenses"
+    },
+    {
+     "id": "/us/cfr/t26/s1.262-1",
+     "quote": "commuting"
+    },
+    {
+     "id": "/us/usc/t26/s67",
+     "quote": "no miscellaneous itemized deduction shall be allowed"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s162",
+    "/us/usc/t26/s274"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 463"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "new-business-costs",
+   "topic": "Business expenses",
+   "set": "core",
+   "question": "I spent $12,000 getting my business ready before opening. Can I write it off this year?",
+   "appliesTo": "business starting in 2026",
+   "draftAnswer": "Up to $5,000 in the year business begins (reduced once start-up costs pass $50,000), the rest over 180 months. Equipment is not start-up cost and is recovered under the depreciation rules.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s195",
+     "quote": "the 180-month period"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s248",
+    "/us/usc/t26/s709",
+    "/us/usc/t26/s179"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 583",
+     "Pub. 334"
+    ],
+    "note": "The 180 month period comes from the statute; the publications read do not state it."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "equipment",
+   "topic": "Business expenses",
+   "set": "core",
+   "question": "I bought a $40,000 machine for my business. Can I deduct the whole thing now?",
+   "appliesTo": "property bought and placed in service in 2026",
+   "draftAnswer": "Generally yes, either by electing to expense it (limit $2,560,000 for 2026, reduced once purchases pass $4,090,000, and capped at business taxable income) or through 100% bonus depreciation for property acquired after 19 January 2025.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s179",
+     "quote": "shall not exceed $2,500,000"
+    },
+    {
+     "id": "/us/usc/t26/s168",
+     "quote": "100 percent of the adjusted basis of the qualified property"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s280F",
+    "/us/usc/t26/s1245"
+   ],
+   "otherSources": [
+    "Rev. Proc. 2025-32"
+   ],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 946"
+    ],
+    "changed": "Now gives the 2026 limits."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "hobby",
+   "topic": "Business or hobby",
+   "set": "core",
+   "question": "I lose money on my pottery every year. Can I deduct the losses?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Only if the activity is run for profit, judged on all facts; profit in 3 of 5 years creates a presumption. For a hobby the income is taxable, net of cost of goods sold. Items deductible anyway (such as some taxes) stay deductible, but the other hobby expenses are not, since miscellaneous itemized deductions are disallowed.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s183",
+     "quote": "3 or more of the taxable years"
+    },
+    {
+     "id": "/us/cfr/t26/s1.183-2",
+     "quote": "Manner in which the taxpayer carries on the activity"
+    },
+    {
+     "id": "/us/usc/t26/s67",
+     "quote": "no miscellaneous itemized deduction shall be allowed"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s61",
+    "/us/usc/t26/s162",
+    "/us/cfr/t26/s1.183-1"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 525",
+     "Pub. 334"
+    ],
+    "changed": "Added cost of goods sold and items deductible anyway.",
+    "note": "Pub. 525 (2025) does not say that miscellaneous hobby deductions are disallowed."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "tips",
+   "topic": "New deductions",
+   "set": "core",
+   "question": "I wait tables. Is it true tips aren't taxed any more?",
+   "appliesTo": "tax years 2025 through 2028",
+   "draftAnswer": "Not quite. There is an income tax deduction of up to $25,000 for qualified tips in listed occupations, reported on a statement or Form 4137, phased out above $150,000 of modified AGI ($300,000 joint). Social Security and Medicare tax still apply. A Social Security number is required and married people must file jointly.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s224",
+     "quote": "qualified tips received during the taxable year"
+    },
+    {
+     "id": "/us/usc/t26/s3121",
+     "quote": "tips"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s6053",
+    "/us/usc/t26/s3401"
+   ],
+   "otherSources": [
+    "IRS list of occupations that customarily receive tips"
+   ],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for Form 1040"
+    ],
+    "changed": "Added the Social Security number condition."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "overtime",
+   "topic": "New deductions",
+   "set": "core",
+   "question": "I worked a lot of overtime. How much of it is tax free?",
+   "appliesTo": "tax years 2025 through 2028",
+   "draftAnswer": "A deduction for the premium part of overtime required by the Fair Labor Standards Act (the half in time and a half), up to $12,500 ($25,000 joint), reduced above $150,000 of modified AGI ($300,000 joint). A Social Security number is required and married people must file jointly. Payroll taxes still apply.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s225",
+     "quote": "shall not exceed $12,500"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s6051"
+   ],
+   "otherSources": [
+    "29 U.S.C. 207 (Fair Labor Standards Act)"
+   ],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for Form 1040"
+    ],
+    "changed": "Added the Social Security number and joint return conditions."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "car-loan",
+   "topic": "New deductions",
+   "set": "core",
+   "question": "I bought a new car with a loan. Is the interest deductible?",
+   "appliesTo": "tax years 2025 through 2028",
+   "draftAnswer": "Up to $10,000 a year for a loan taken after 2024 secured by a first lien on a new personal-use vehicle with final assembly in the United States, phased out above $100,000 of modified AGI ($200,000 joint). The VIN must be reported. Used cars and leases do not qualify.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s163",
+     "quote": "qualified passenger vehicle loan interest"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s6050AA"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for Form 1040"
+    ],
+    "changed": "Added that the loan must be secured by a first lien."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "over-65",
+   "topic": "New deductions",
+   "set": "core",
+   "question": "I turned 65. Do I get anything extra on my taxes?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "An additional standard deduction of $1,650 (married) or $2,050 (unmarried), plus a separate $6,000 deduction per person 65 or over for 2025 through 2028, reduced by 6% of modified AGI over $75,000 ($150,000 joint), available whether or not you itemize. It requires the person's Social Security number, and married people must file jointly.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s63",
+     "quote": "additional standard deduction"
+    },
+    {
+     "id": "/us/usc/t26/s151",
+     "quote": "equal to $6,000 for each qualified individual"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s22",
+    "/us/usc/t26/s6012"
+   ],
+   "otherSources": [
+    "Rev. Proc. 2025-32"
+   ],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 501",
+     "Pub. 505",
+     "Instructions for Form 1040"
+    ],
+    "changed": "Added the Social Security number and joint return conditions."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "home-sale",
+   "topic": "Home",
+   "set": "core",
+   "question": "We're selling our house for much more than we paid. Do we owe tax?",
+   "appliesTo": "sales in 2026",
+   "draftAnswer": "Up to $250,000 of gain ($500,000 joint) is excluded if owned and used as the main home for 2 of the past 5 years, and not used for another excluded sale in the past 2. Excess is capital gain; gain from depreciation after May 1997 or non-qualified use is not excluded.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s121",
+     "quote": "shall not exceed $250,000"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s1",
+    "/us/usc/t26/s1011",
+    "/us/usc/t26/s1016",
+    "/us/usc/t26/s1411"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 523"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "mortgage",
+   "topic": "Home",
+   "set": "core",
+   "question": "Can I deduct the interest on my home loan?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Only if itemizing: interest on up to $750,000 ($375,000 separate) of debt used to buy, build or substantially improve a first or second home and secured by it; loans from on or before 15 December 2017 keep the $1,000,000 limit. Home equity interest for other purposes is not deductible. Mortgage insurance premiums count as interest from 2026, subject to an income phase-out.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s163",
+     "quote": "acquisition indebtedness"
+    },
+    {
+     "id": "/us/usc/t26/s63",
+     "quote": "itemized deductions"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s68",
+    "/us/usc/t26/s6050H"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 936"
+    ],
+    "note": "Pub. 936 (2025) says the mortgage insurance premium deduction has expired; the statute allows it again for 2026."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "solar",
+   "topic": "Home",
+   "set": "core",
+   "question": "I'm putting solar panels on my roof next spring. What's the tax credit?",
+   "appliesTo": "installations in 2027",
+   "draftAnswer": "None for a homeowner's own purchase: the residential clean energy credit does not apply to expenditures made after 31 December 2025.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s25D",
+     "quote": "expenditures made after December 31, 2025"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s25C",
+    "/us/usc/t26/s48E"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for 5695"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "short-rental",
+   "topic": "Rental property",
+   "set": "core",
+   "question": "I rented my house out for 10 days during a festival. Do I have to report the money?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "No. A home used as a residence and rented for fewer than 15 days in the year: the rent is excluded and rental expenses are not deductible.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s280A",
+     "quote": "rented for less than 15 days"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s61"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 527"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "rental-loss",
+   "topic": "Rental property",
+   "set": "core",
+   "question": "My rental apartment lost money. Can that reduce the tax on my salary?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Rental losses are passive. With active participation up to $25,000 can offset other income, phased out between $100,000 and $150,000 of modified AGI; a real estate professional who materially participates is outside the rule. Unused losses carry forward and are released on a full sale. Personal use of the unit can limit deductions.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s469",
+     "quote": "$25,000"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s280A",
+    "/us/usc/t26/s465",
+    "/us/usc/t26/s461",
+    "/us/usc/t26/s1411"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 527"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "salt",
+   "topic": "Itemized deductions",
+   "set": "core",
+   "question": "How much of my state income tax and property tax can I deduct?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "If itemizing, up to $40,400 ($20,200 separate), reduced by 30% of modified AGI over $505,000 but not below $10,000. Business taxes are not capped.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s164",
+     "quote": "$40,400"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s63",
+    "/us/usc/t26/s68"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 505"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "stock-loss",
+   "topic": "Investing",
+   "set": "core",
+   "question": "I sold shares at a loss and bought them again a couple of weeks later. Can I claim the loss?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "No, it is a wash sale if substantially identical stock is bought within 30 days before or after. The disallowed loss is added to the basis of the new shares.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s1091",
+     "quote": "beginning 30 days before the date of such sale"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s1223",
+    "/us/usc/t26/s165"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 550"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "hold-a-year",
+   "topic": "Investing",
+   "set": "core",
+   "question": "Is it worth waiting until I've held the stock for a year before selling?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Gain on stock held more than one year is long term and taxed at 0, 15 or 20%; held a year or less it is taxed as ordinary income. High earners may also owe 3.8% net investment income tax either way.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s1222",
+     "quote": "more than 1 year"
+    },
+    {
+     "id": "/us/usc/t26/s1",
+     "quote": "adjusted net capital gain"
+    },
+    {
+     "id": "/us/usc/t26/s1411",
+     "quote": "equal to 3.8 percent"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s1221",
+    "/us/usc/t26/s1223"
+   ],
+   "otherSources": [
+    "Rev. Proc. 2025-32"
+   ],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 550",
+     "Pub. 505",
+     "Pub. 544"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "crypto",
+   "topic": "Digital assets",
+   "set": "core",
+   "question": "I traded one cryptocurrency for another and never cashed out. Is that taxable?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Yes. Digital assets are property, so exchanging one for another realizes gain or loss measured against basis. Like-kind treatment is limited to real property. The IRS treatment as property is set out in guidance.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s1001",
+     "quote": "The gain from the sale or other disposition of property"
+    },
+    {
+     "id": "/us/usc/t26/s1221",
+     "quote": "the term “capital asset” means property held by the taxpayer"
+    },
+    {
+     "id": "/us/usc/t26/s1031",
+     "quote": "real property held for productive use"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s1012",
+    "/us/usc/t26/s6045",
+    "/us/cfr/t26/s1.1001-7"
+   ],
+   "otherSources": [
+    "Notice 2014-21"
+   ],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for Form 1040"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "early-401k",
+   "topic": "Retirement",
+   "set": "core",
+   "question": "I want to take money out of my 401(k) before I'm 59 and a half. What does it cost me?",
+   "appliesTo": "distributions in 2026",
+   "draftAnswer": "The taxable amount is ordinary income plus a 10% additional tax unless an exception applies, such as leaving the employer in or after the year of reaching 55, disability, or certain emergencies. Plan rules may bar the withdrawal while employed; the first home exception is for IRAs only.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s72",
+     "quote": "attains age 59½"
+    },
+    {
+     "id": "/us/usc/t26/s402",
+     "quote": "shall be taxable to the distributee"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s401",
+    "/us/usc/t26/s4974",
+    "/us/usc/t26/s3405"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 575"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "401k-limit",
+   "topic": "Retirement",
+   "set": "core",
+   "question": "What's the most I can put into my work retirement plan? I'm 61.",
+   "appliesTo": "contributions in 2026",
+   "draftAnswer": "$24,500 of elective deferrals plus an $11,250 catch-up for ages 60 to 63. Higher paid employees must make catch-ups as Roth.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s402",
+     "quote": "applicable dollar amount"
+    },
+    {
+     "id": "/us/usc/t26/s414",
+     "quote": "would attain age 60 but would not attain age 64"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s415",
+    "/us/usc/t26/s401"
+   ],
+   "otherSources": [
+    "Notice 2025-67"
+   ],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 560",
+     "Pub. 525"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "rollover",
+   "topic": "Retirement",
+   "set": "core",
+   "question": "I took money out of my IRA to cover something for a few weeks. Can I put it back without tax?",
+   "appliesTo": "distributions in 2026",
+   "draftAnswer": "Yes if the same amount goes back within 60 days, only one such IRA rollover in any 12 months. Otherwise it is income, and possibly subject to the 10% additional tax. The IRS can waive the 60 days in cases such as casualty or disaster.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s408",
+     "quote": "not later than the 60th day"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s72",
+    "/us/usc/t26/s402"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 590a"
+    ],
+    "changed": "Added that the IRS can waive the 60 days."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "rmd",
+   "topic": "Retirement",
+   "set": "core",
+   "question": "Do I have to start taking money out of my retirement accounts at some age?",
+   "appliesTo": "2026",
+   "draftAnswer": "Yes, from age 73 (75 for those born 1960 or later), by 1 April of the following year for the first one. Missing it costs 25% of the shortfall, 10% if corrected in time. Roth IRAs have no lifetime requirement.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s401",
+     "quote": "applicable age"
+    },
+    {
+     "id": "/us/usc/t26/s408",
+     "quote": "rules similar to the rules of section 401(a)(9)"
+    },
+    {
+     "id": "/us/usc/t26/s4974",
+     "quote": "equal to 25 percent"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s408A",
+    "/us/usc/t26/s402A"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 590b"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "inherited-ira",
+   "topic": "Retirement",
+   "set": "core",
+   "question": "My father died and left me his IRA. Do I have to cash it out right away?",
+   "appliesTo": "death in 2026",
+   "draftAnswer": "No. Most non-spouse beneficiaries must empty it within 10 years, with yearly distributions too if the owner had already started them. A spouse, disabled or chronically ill person, minor child or someone close in age has other options. Distributions are income; inheriting is not.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s401",
+     "quote": "within 10 years"
+    },
+    {
+     "id": "/us/usc/t26/s408",
+     "quote": "rules similar to the rules of section 401(a)(9)"
+    },
+    {
+     "id": "/us/usc/t26/s102",
+     "quote": "Gross income does not include the value of property acquired by gift, bequest, devise, or inheritance"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s691",
+    "/us/usc/t26/s4974",
+    "/us/usc/t26/s72",
+    "/us/cfr/t26/s1.401(a)(9)-5"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 590b"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "social-security",
+   "topic": "Income",
+   "set": "core",
+   "question": "Are my Social Security checks taxed if I still work part time?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Depending on modified AGI plus half the benefits: none below $25,000 ($32,000 joint), up to 50% above that and up to 85% above $34,000 ($44,000 joint). The thresholds are not indexed.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s86",
+     "quote": "$32,000 in the case of a joint return"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s151"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 915"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "gambling",
+   "topic": "Income",
+   "set": "core",
+   "question": "I won and lost about the same amount betting this year. Do they cancel out?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "No. All winnings are income. Losses are deductible only when itemizing, limited to 90% of losses and no more than winnings, so tax can be due on a break-even year.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s165",
+     "quote": "90 percent of the amount of such losses"
+    },
+    {
+     "id": "/us/usc/t26/s61",
+     "quote": "gross income means all income from whatever source derived"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s63",
+    "/us/usc/t26/s3402"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 505"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "forgiven-debt",
+   "topic": "Income",
+   "set": "core",
+   "question": "The bank wrote off $8,000 of my credit card balance. Do I owe tax on that?",
+   "appliesTo": "discharge in 2026",
+   "draftAnswer": "Generally yes, cancelled debt is income, unless an exclusion applies such as bankruptcy or insolvency (to the extent insolvent), claimed with a reduction of tax attributes. A lender reports $600 or more on Form 1099-C.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s61",
+     "quote": "discharge of indebtedness"
+    },
+    {
+     "id": "/us/usc/t26/s108",
+     "quote": "when the taxpayer is insolvent"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s6050P",
+    "/us/usc/t26/s1017"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 4681"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "gift-to-child",
+   "topic": "Gifts and estates",
+   "set": "core",
+   "question": "I want to give my son $50,000 for a house deposit. Does either of us pay tax?",
+   "appliesTo": "gifts in 2026",
+   "draftAnswer": "The son pays no income tax. The parent files a gift tax return for the amount above the $19,000 annual exclusion, but no tax is due until lifetime taxable gifts exceed $15,000,000. Spouses can split the gift.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s102",
+     "quote": "Gross income does not include the value of property acquired by gift"
+    },
+    {
+     "id": "/us/usc/t26/s2503",
+     "quote": "the first $10,000 of such gifts"
+    },
+    {
+     "id": "/us/usc/t26/s6019",
+     "quote": "shall make a return for such year"
+    },
+    {
+     "id": "/us/usc/t26/s2505",
+     "quote": "credit against the tax imposed by section 2501"
+    },
+    {
+     "id": "/us/usc/t26/s2010",
+     "quote": "basic exclusion amount is $15,000,000"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s2501",
+    "/us/usc/t26/s2513",
+    "/us/usc/t26/s1015",
+    "/us/usc/t26/s7872"
+   ],
+   "otherSources": [
+    "Rev. Proc. 2025-32"
+   ],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for 709"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "donate",
+   "topic": "Charity",
+   "set": "core",
+   "question": "I don't itemize. Do I get anything for giving to charity?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Yes from 2026: up to $1,000 ($2,000 joint) of cash gifts to qualifying charities, not to donor advised funds or supporting organizations. Gifts of $250 or more need a written acknowledgment.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s170",
+     "quote": "$1,000 ($2,000 in the case of a joint return)"
+    },
+    {
+     "id": "/us/usc/t26/s63",
+     "quote": "section 170(p)"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s62"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 505",
+     "Pub. 526"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "medical",
+   "topic": "Deductions",
+   "set": "core",
+   "question": "I had big dental and hospital bills this year. Can I deduct them?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "If itemizing, the unreimbursed part above 7.5% of AGI, for the taxpayer, spouse and dependents. Cosmetic surgery is generally excluded.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s213",
+     "quote": "7.5 percent of adjusted gross income"
+    },
+    {
+     "id": "/us/usc/t26/s63",
+     "quote": "itemized deductions"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s105",
+    "/us/usc/t26/s223"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 502"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "standard-or-itemize",
+   "topic": "Deductions",
+   "set": "core",
+   "question": "Should I take the standard deduction or list everything out?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Take whichever is larger. 2026 standard deduction: $16,100 single or separate, $32,200 joint, $24,150 head of household, plus amounts for age 65 or blindness. A separate filer whose spouse itemizes gets none.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s63",
+     "quote": "basic standard deduction"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s68",
+    "/us/usc/t26/s164",
+    "/us/usc/t26/s170",
+    "/us/usc/t26/s213"
+   ],
+   "otherSources": [
+    "Rev. Proc. 2025-32"
+   ],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 505",
+     "Pub. 501"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "must-file",
+   "topic": "Filing",
+   "set": "core",
+   "question": "I only made $9,000 this year. Do I even have to file?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Not for income tax if gross income is below the standard deduction for the filing status (the exemption amount added in the statute is zero for years after 2017). Self-employment net earnings of $400 or more require a return, dependents have lower limits for unearned income, and filing is needed to get back withholding or refundable credits. Some situations require a return at any income, such as advance premium tax credit payments, household employment taxes or additional tax on a retirement distribution.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s6012",
+     "quote": "gross income"
+    },
+    {
+     "id": "/us/usc/t26/s63",
+     "quote": "basic standard deduction"
+    },
+    {
+     "id": "/us/usc/t26/s6017",
+     "quote": "net earnings from self-employment of $400 or more"
+    },
+    {
+     "id": "/us/usc/t26/s151",
+     "quote": "exemption amount"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s6511",
+    "/us/usc/t26/s32",
+    "/us/usc/t26/s36B",
+    "/us/cfr/t26/s1.6011-8"
+   ],
+   "otherSources": [
+    "Rev. Proc. 2025-32"
+   ],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 501"
+    ],
+    "changed": "Added situations that require a return at any income."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "extension",
+   "topic": "Filing",
+   "set": "core",
+   "question": "I can't finish my return by April. If I get an extension, can I pay later too?",
+   "appliesTo": "returns for 2026",
+   "draftAnswer": "No. Individual returns are due 15 April with an automatic extension of up to six months to file, but payment is still due on 15 April. Unpaid amounts draw interest and a failure to pay penalty.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s6072",
+     "quote": "15th day of April"
+    },
+    {
+     "id": "/us/usc/t26/s6081",
+     "quote": "6 months"
+    },
+    {
+     "id": "/us/usc/t26/s6151",
+     "quote": "without regard to any extension of time for filing"
+    },
+    {
+     "id": "/us/usc/t26/s6651",
+     "quote": "on or before the date prescribed for payment"
+    },
+    {
+     "id": "/us/usc/t26/s6601",
+     "quote": "Extensions of time disregarded"
+    },
+    {
+     "id": "/us/cfr/t26/s1.6081-4",
+     "quote": "automatic"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s6621",
+    "/us/usc/t26/s7503"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for Form 1040"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "late",
+   "topic": "Penalties",
+   "set": "core",
+   "question": "I never filed last year and I owe money. What happens now?",
+   "appliesTo": "return for 2025",
+   "draftAnswer": "Failure to file costs 5% of the unpaid tax a month up to 25%, failure to pay 0.5% a month up to 25% (the first is reduced by the second in overlapping months), with a minimum after 60 days late of the smaller of $525 or the tax due (returns due in 2026), plus interest. Reasonable cause can remove penalties. File as soon as possible.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s6651",
+     "quote": "5 percent of the amount of such tax"
+    },
+    {
+     "id": "/us/usc/t26/s6601",
+     "quote": "underpayment rate"
+    },
+    {
+     "id": "/us/usc/t26/s6621",
+     "quote": "3 percentage points"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s6020",
+    "/us/usc/t26/s6501",
+    "/us/usc/t26/s6654"
+   ],
+   "otherSources": [
+    "Instructions for Form 1040 (2025): minimum failure to file penalty"
+   ],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for Form 1040",
+     "Pub. 17"
+    ],
+    "changed": "Added the minimum penalty amount."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "payment-plan",
+   "topic": "Collection",
+   "set": "core",
+   "question": "I can't pay my tax bill all at once. Can I pay monthly?",
+   "appliesTo": "current rules",
+   "draftAnswer": "The IRS may agree to installments, and must accept one if the income tax owed (before interest and penalties) is $10,000 or less, the person cannot pay it in full, will pay within three years, and in the past five years filed and paid on time and had no installment agreement. Interest and a reduced failure to pay penalty continue.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s6159",
+     "quote": "does not exceed $10,000"
+    },
+    {
+     "id": "/us/usc/t26/s6651",
+     "quote": "installment agreement"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s6601",
+    "/us/usc/t26/s7122"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for 9465"
+    ],
+    "changed": "Added that the person cannot pay in full and had no installment agreement in five years."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "audit-window",
+   "topic": "Records",
+   "set": "core",
+   "question": "How long should I keep my tax papers in case they audit me?",
+   "appliesTo": "returns already filed",
+   "draftAnswer": "At least three years from filing; six years if more than 25% of gross income was omitted; indefinitely if no return or a fraudulent one; seven years for a claim about a worthless security or bad debt. Keep property basis records until the period closes after disposal.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s6501",
+     "quote": "within 3 years after the return was filed"
+    },
+    {
+     "id": "/us/usc/t26/s6001",
+     "quote": "shall keep such records"
+    },
+    {
+     "id": "/us/cfr/t26/s1.6001-1",
+     "quote": "permanent books of account or records"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s6511"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 583"
+    ],
+    "changed": "Added the seven year period for worthless securities and bad debts."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "work-abroad",
+   "topic": "International",
+   "set": "core",
+   "question": "I moved to Portugal and work there. Do I still pay US tax?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Citizens are taxed on worldwide income. Up to $132,900 of foreign earned income can be excluded with a foreign tax home and either bona fide residence or 330 days abroad in 12 months, plus a housing amount; foreign tax credits are the alternative. Pay as a US government employee does not qualify. A return is still required and self-employment tax can still apply.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s61",
+     "quote": "gross income means all income from whatever source derived"
+    },
+    {
+     "id": "/us/usc/t26/s911",
+     "quote": "330 full days"
+    },
+    {
+     "id": "/us/usc/t26/s901",
+     "quote": "income, war profits, and excess profits taxes"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s6012",
+    "/us/usc/t26/s1401",
+    "/us/usc/t26/s904",
+    "/us/cfr/t26/s1.1-1"
+   ],
+   "otherSources": [
+    "Rev. Proc. 2025-32"
+   ],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for 2555",
+     "Pub. 54"
+    ],
+    "changed": "Added that US government pay does not qualify."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "foreign-account",
+   "topic": "International",
+   "set": "core",
+   "question": "I have a bank account back in India with about $70,000 in it. Do I need to tell the IRS?",
+   "appliesTo": "tax year 2026, single filer in the US",
+   "draftAnswer": "Interest is taxable. Form 8938 is required when specified foreign assets exceed the regulatory threshold (for a single US resident, $50,000 at year end or $75,000 at any time). A separate FBAR (FinCEN 114) is required above $10,000 in aggregate.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s6038D",
+     "quote": "exceeds $50,000"
+    },
+    {
+     "id": "/us/usc/t26/s61",
+     "quote": "gross income means all income from whatever source derived"
+    },
+    {
+     "id": "/us/cfr/t26/s1.6038D-2",
+     "quote": "$75,000"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s901",
+    "/us/usc/t26/s1298"
+   ],
+   "otherSources": [
+    "31 U.S.C. 5314 and 31 CFR 1010.350 (FBAR)"
+   ],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for 8938"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "paying-my-child",
+   "topic": "Household employer",
+   "set": "extra",
+   "question": "I pay my 17-year-old to help out in my own shop. Do payroll taxes apply?",
+   "appliesTo": "wages paid in 2026",
+   "draftAnswer": "For a sole proprietor (or a partnership of only the child's parents), a child under 18 working in the business is exempt from Social Security and Medicare tax, and under 21 from federal unemployment tax. A corporation gets no exemption. The child's wages are still income and subject to income tax withholding rules.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s3121",
+     "quote": "under the age of 18 in the employ of his father or mother"
+    },
+    {
+     "id": "/us/usc/t26/s3306",
+     "quote": "child under the age of 21 in the employ of his father or mother"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s3401",
+    "/us/usc/t26/s73"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 15",
+     "Pub. 334"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "head-of-household",
+   "topic": "Filing status",
+   "set": "extra",
+   "question": "I'm separated but not divorced and my kid lives with me. Can I file as head of household?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "A married person can be treated as unmarried if filing separately, the spouse did not live in the home during the last six months of the year, the person paid over half the cost of a home that was the child's main home for over half the year, and the person can claim the child as a dependent (or could but for releasing that claim to the other parent). A decree of legal separation also ends married status.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s2",
+     "quote": "considered a head of a household if, and only if"
+    },
+    {
+     "id": "/us/usc/t26/s7703",
+     "quote": "shall not be considered as married"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s152",
+    "/us/usc/t26/s63"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 501"
+    ],
+    "changed": "Added that the person must be able to claim the child as a dependent."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "adoption",
+   "topic": "Family",
+   "set": "extra",
+   "question": "We're adopting. Can we get any of the costs back on our taxes?",
+   "appliesTo": "adoptions in tax year 2026",
+   "draftAnswer": "A credit for qualified adoption expenses up to $17,670 per child, phased out at higher income; a special needs adoption gets the full amount regardless of expenses. Up to $5,000 (indexed) is refundable. Employer adoption assistance can be excluded, but not for the same expenses.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s23",
+     "quote": "treated as having paid during such year qualified"
+    },
+    {
+     "id": "/us/usc/t26/s137",
+     "quote": "adoption assistance program"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s36C"
+   ],
+   "otherSources": [
+    "Rev. Proc. 2025-32"
+   ],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for 8839",
+     "Pub. 505"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "scholarship",
+   "topic": "Education",
+   "set": "extra",
+   "question": "My scholarship covers tuition and also my dorm. Do I owe tax on it?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Tax-free only for tuition, fees, books, supplies and required equipment for a degree candidate. Room and board is taxable, as is pay for required teaching or research, with listed exceptions.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s117",
+     "quote": "qualified tuition and related expenses"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s61"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 970"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "alimony",
+   "topic": "Divorce",
+   "set": "extra",
+   "question": "I'm paying alimony under my divorce. Can I deduct it?",
+   "appliesTo": "divorce instruments by date",
+   "draftAnswer": "Not for an instrument executed after 2018, and the recipient does not report it. For an instrument executed on or before 31 December 2018 the old deduction still applies unless a later modification adopts the new rule.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s215",
+     "quote": "Repealed. Pub. L. 115–97, title I, § 11051"
+    },
+    {
+     "id": "/us/usc/t26/s71",
+     "quote": "Repealed. Pub. L. 115–97, title I, § 11051"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s62"
+   ],
+   "otherSources": [
+    "Pub. L. 115-97 section 11051(c) (effective date, in the statutory notes)"
+   ],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 504"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "car-records",
+   "topic": "Business expenses",
+   "set": "extra",
+   "question": "I use my own car for my business. What do I need to keep to write it off?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Records of the amount, mileage or time and place, and business purpose of each use. Deduct the business share of actual costs or the standard mileage rate. Passenger cars have depreciation caps, and accelerated depreciation needs more than 50% business use.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s162",
+     "quote": "ordinary and necessary expenses paid or incurred during the taxable year in carrying on any trade or business"
+    },
+    {
+     "id": "/us/usc/t26/s274",
+     "quote": "adequate records"
+    },
+    {
+     "id": "/us/usc/t26/s280F",
+     "quote": "listed property"
+    },
+    {
+     "id": "/us/usc/t26/s262",
+     "quote": "no deduction shall be allowed for personal, living, or family expenses"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s168",
+    "/us/usc/t26/s179",
+    "/us/cfr/t26/s1.274-5T"
+   ],
+   "otherSources": [
+    "IRS standard mileage rate notice for 2026"
+   ],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 463"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "client-meals",
+   "topic": "Business expenses",
+   "set": "extra",
+   "question": "I took a client to dinner and a ball game. What can I deduct?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Half of the meal, if not lavish, the taxpayer or an employee is present and it is bought or stated separately from the entertainment. The game is not deductible.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s274",
+     "quote": "shall not exceed 50 percent"
+    },
+    {
+     "id": "/us/usc/t26/s162",
+     "quote": "ordinary and necessary expenses paid or incurred during the taxable year in carrying on any trade or business"
+    },
+    {
+     "id": "/us/cfr/t26/s1.274-11",
+     "quote": "the food or beverages are not considered entertainment if the food or beverages are purchased separately from the entertainment"
+    }
+   ],
+   "related": [
+    "/us/cfr/t26/s1.274-12"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 463"
+    ],
+    "changed": "Added 26 CFR 1.274-11 (food bought or priced separately), which Pub. 463 relies on."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "s-corp",
+   "topic": "Business structure",
+   "set": "extra",
+   "question": "Should I have my LLC taxed as an S corporation, and when do I have to file for it?",
+   "appliesTo": "elections for 2027",
+   "draftAnswer": "Eligibility: at most 100 shareholders, only allowed holders, one class of stock. Elect by two months and 15 days into the year it is to apply. An LLC must be classified as a corporation (the S election does both). The owner who works there must take a reasonable salary subject to payroll tax. Whether it pays off depends on facts.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s1361",
+     "quote": "have more than 100 shareholders"
+    },
+    {
+     "id": "/us/usc/t26/s1362",
+     "quote": "2 months and 15 days"
+    },
+    {
+     "id": "/us/cfr/t26/s301.7701-3",
+     "quote": "eligible entity"
+    },
+    {
+     "id": "/us/usc/t26/s1366",
+     "quote": "pro rata share"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s3121",
+    "/us/usc/t26/s199A"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for 2553"
+    ],
+    "note": "The reasonable salary point was not found in the documents read."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "child-account",
+   "topic": "New rules",
+   "set": "extra",
+   "question": "What is this new savings account for babies, and does the government put money in it?",
+   "appliesTo": "2026 onward",
+   "draftAnswer": "A Trump account is a type of IRA for a child under 18, with contributions from July 2026 capped at $5,000 a year. A one-time $1,000 federal contribution is available for eligible children born 2025 through 2028. An employer can contribute up to $2,500 tax free.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s530A",
+     "quote": "has not attained the age of 18"
+    },
+    {
+     "id": "/us/usc/t26/s6434",
+     "quote": "in an amount equal to $1,000"
+    },
+    {
+     "id": "/us/usc/t26/s128",
+     "quote": "shall not exceed $2,500"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s408"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for 4547"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "ev",
+   "topic": "Vehicles",
+   "set": "extra",
+   "question": "Is there still a tax credit if I buy an electric car?",
+   "appliesTo": "purchases in 2026",
+   "draftAnswer": "No. The clean vehicle credit does not apply to vehicles acquired after 30 September 2025. A loan on a new US-assembled car may still qualify for the car loan interest deduction.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s30D",
+     "quote": "acquired after September 30, 2025"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s25E",
+    "/us/usc/t26/s45W",
+    "/us/usc/t26/s163"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for 8936"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "property-swap",
+   "topic": "Real estate",
+   "set": "extra",
+   "question": "I want to swap my rental building for another one without paying tax now. How long do I have?",
+   "appliesTo": "exchanges in 2026",
+   "draftAnswer": "Real property held for business or investment can be exchanged for like kind. Identify the replacement within 45 days and receive it by the earlier of 180 days or the return due date. Cash or other property received is taxable to that extent, and basis carries over.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s1031",
+     "quote": "45 days"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s1245",
+    "/us/usc/t26/s1250",
+    "/us/cfr/t26/s1.1031(k)-1"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for 8824"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "big-loss",
+   "topic": "Investing",
+   "set": "extra",
+   "question": "I lost $20,000 on stocks this year. How much can I use?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "All of it against capital gains, plus $3,000 ($1,500 separate) against other income; the rest carries forward indefinitely, keeping its short or long term character.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s1211",
+     "quote": "$3,000 ($1,500 in the case of a married individual"
+    },
+    {
+     "id": "/us/usc/t26/s1212",
+     "quote": "succeeding taxable year"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s1222",
+    "/us/usc/t26/s165"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 550"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "401k-loan",
+   "topic": "Retirement",
+   "set": "extra",
+   "question": "Can I borrow from my 401(k) without it counting as income?",
+   "appliesTo": "loans in 2026",
+   "draftAnswer": "Yes within limits: up to the lesser of $50,000 (reduced by recent loan balances) or the greater of half the vested balance and $10,000, repaid within five years with level payments at least quarterly, longer for a main home. Otherwise it is treated as a distribution.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s72",
+     "quote": "treated as having been received by such individual"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s401",
+    "/us/usc/t26/s4975"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 575"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "roth-ira",
+   "topic": "Retirement",
+   "set": "extra",
+   "question": "Can I put money in a Roth IRA if I make $160,000 and I'm single?",
+   "appliesTo": "contributions for 2026",
+   "draftAnswer": "Only partly: for a single filer the Roth limit phases out from $153,000 to $168,000. The overall IRA limit is $7,500, plus $1,100 at age 50 or over, and needs compensation.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s408A",
+     "quote": "applicable dollar amount"
+    },
+    {
+     "id": "/us/usc/t26/s219",
+     "quote": "The deductible amount is $5,000"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s4973"
+   ],
+   "otherSources": [
+    "Notice 2025-67"
+   ],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 590a"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "hsa",
+   "topic": "Health",
+   "set": "extra",
+   "question": "How much can I put in a health savings account for my family?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "$8,750 for family coverage ($4,400 self only) plus $1,000 at 55 or over, only while covered by a qualifying high deductible plan and not on Medicare or claimable as a dependent.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s223",
+     "quote": "high deductible health plan"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s106",
+    "/us/usc/t26/s125",
+    "/us/usc/t26/s4973"
+   ],
+   "otherSources": [
+    "Rev. Proc. 2025-19"
+   ],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 969"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "unemployment",
+   "topic": "Income",
+   "set": "extra",
+   "question": "Do I pay tax on unemployment benefits?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Yes, unemployment compensation is fully included in federal gross income.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s85",
+     "quote": "gross income includes unemployment compensation"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s3402",
+    "/us/usc/t26/s6050B"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 525"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "lawsuit",
+   "topic": "Income",
+   "set": "extra",
+   "question": "I got a settlement after a car accident. Is it taxable?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Damages for personal physical injury or sickness, including related lost wages and emotional distress, are excluded. Punitive damages and interest are taxable, as is emotional distress alone beyond medical costs, and medical costs deducted earlier.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s104",
+     "quote": "personal physical injuries or physical sickness"
+    },
+    {
+     "id": "/us/usc/t26/s61",
+     "quote": "gross income means all income from whatever source derived"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s213",
+    "/us/usc/t26/s130"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 4345"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "inherited-house",
+   "topic": "Gifts and estates",
+   "set": "extra",
+   "question": "I inherited my mother's house and sold it. What do I pay tax on?",
+   "appliesTo": "death and sale in 2026",
+   "draftAnswer": "Inheriting is not income. Basis is generally the value at the date of death, so only later change is gain or loss, and it is treated as long term. The home sale exclusion applies only if the heir meets its tests.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s102",
+     "quote": "Gross income does not include the value of property acquired by gift, bequest, devise, or inheritance"
+    },
+    {
+     "id": "/us/usc/t26/s1014",
+     "quote": "fair market value of the property at the date of the decedent’s death"
+    },
+    {
+     "id": "/us/usc/t26/s1001",
+     "quote": "The gain from the sale or other disposition of property"
+    },
+    {
+     "id": "/us/usc/t26/s1223",
+     "quote": "within 1 year after the decedent’s death"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s121",
+    "/us/usc/t26/s2032",
+    "/us/usc/t26/s6035"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 551",
+     "Pub. 544"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "donate-goods",
+   "topic": "Charity",
+   "set": "extra",
+   "question": "I gave a $900 laptop and some cash to my church. What proof do I need?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "Cash of any amount needs a bank record or receipt; any single gift of $250 or more needs a contemporaneous written acknowledgment; noncash gifts over $500 need Form 8283. Used goods are deductible only at fair market value and clothing and household items must be in good condition.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s170",
+     "quote": "contemporaneous written acknowledgment"
+    },
+    {
+     "id": "/us/cfr/t26/s1.170A-15",
+     "quote": "bank record"
+    },
+    {
+     "id": "/us/cfr/t26/s1.170A-16",
+     "quote": "$500"
+    }
+   ],
+   "related": [
+    "/us/cfr/t26/s1.170A-1",
+    "/us/cfr/t26/s1.170A-13"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 526"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "teacher",
+   "topic": "Deductions",
+   "set": "extra",
+   "question": "I'm a teacher and buy supplies with my own money. Can I deduct any of it?",
+   "appliesTo": "tax year 2026",
+   "draftAnswer": "An eligible educator (early childhood through grade 12, at least 900 hours in the school year) can deduct up to $350 above the line. From 2026 amounts beyond that can also be an itemized deduction that is not subject to the miscellaneous deduction ban.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s62",
+     "quote": "eligible educator"
+    },
+    {
+     "id": "/us/usc/t26/s67",
+     "quote": "educator"
+    }
+   ],
+   "related": [],
+   "otherSources": [
+    "Rev. Proc. 2025-32"
+   ],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 529",
+     "Pub. 505"
+    ],
+    "changed": "Said K-12 only; early childhood educators count too, with a 900 hour test."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "old-refund",
+   "topic": "Refunds",
+   "set": "extra",
+   "question": "I forgot to claim something a few years ago. Is it too late to get the money back?",
+   "appliesTo": "claims made in 2026",
+   "draftAnswer": "A claim must be filed within three years of filing the return or two years of payment, whichever is later, and the refund is limited to amounts paid within the matching lookback period.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s6511",
+     "quote": "within 3 years from the time the return was filed"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s6402",
+    "/us/usc/t26/s6513",
+    "/us/usc/t26/s7422"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 556"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "accuracy-penalty",
+   "topic": "Penalties",
+   "set": "extra",
+   "question": "The IRS says I underreported and added 20%. Can they do that?",
+   "appliesTo": "current rules",
+   "draftAnswer": "A 20% penalty applies to underpayment from negligence or a substantial understatement (more than the greater of 10% of the correct tax, 5% if the section 199A deduction is claimed, or $5,000). Reasonable cause and good faith is a defence, and written supervisory approval is needed unless the penalty was computed automatically.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s6662",
+     "quote": "20 percent of the portion of the underpayment"
+    },
+    {
+     "id": "/us/usc/t26/s6664",
+     "quote": "reasonable cause"
+    },
+    {
+     "id": "/us/usc/t26/s6751",
+     "quote": "approved (in writing)"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s6663",
+    "/us/usc/t26/s6213"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 17",
+     "Pub. 556"
+    ],
+    "changed": "Added the 5% threshold when section 199A is claimed."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "cash-payment",
+   "topic": "Information returns",
+   "set": "extra",
+   "question": "A customer paid me $13,000 in cash for one job. Do I have to report that separately?",
+   "appliesTo": "payments received in 2026",
+   "draftAnswer": "Yes. A business receiving more than $10,000 in cash in one or related transactions files Form 8300 within 15 days and sends the payer a statement by 31 January. It is also income.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s6050I",
+     "quote": "more than $10,000 in cash"
+    },
+    {
+     "id": "/us/cfr/t26/s1.6050I-1",
+     "quote": "15th day"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s61",
+    "/us/usc/t26/s6721"
+   ],
+   "otherSources": [
+    "31 U.S.C. 5331"
+   ],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for 8300"
+    ]
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "nonprofit",
+   "topic": "Exempt organizations",
+   "set": "extra",
+   "question": "Our small charity takes in about $30,000 a year. Do we have to file anything?",
+   "appliesTo": "fiscal year 2026",
+   "draftAnswer": "Yes, at least the annual electronic notice (Form 990-N) for organizations normally at or under $50,000. Not filing for three years in a row automatically revokes exemption. Churches and some others are excepted.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s6033",
+     "quote": "fails to file an annual return or notice"
+    },
+    {
+     "id": "/us/cfr/t26/s1.6033-6",
+     "quote": "annual electronic notification"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s501",
+    "/us/usc/t26/s511"
+   ],
+   "otherSources": [
+    "Rev. Proc. 2011-15 (the $50,000 level)"
+   ],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for 990EZ"
+    ],
+    "note": "The text of 26 CFR 1.6033-6 gives $25,000; current IRS instructions use $50,000."
+   },
+   "checkedBy": null
+  },
+  {
+   "id": "moving",
+   "topic": "Work",
+   "set": "extra",
+   "question": "I moved across the country for a new job. Can I deduct the movers?",
+   "appliesTo": "moves in 2026",
+   "draftAnswer": "No, except for active duty members of the armed forces moving under orders and, from 2026, certain intelligence community employees. An employer's reimbursement is taxable wages for everyone else.",
+   "sections": [
+    {
+     "id": "/us/usc/t26/s217",
+     "quote": "shall not apply to any taxable year beginning after December 31, 2017"
+    },
+    {
+     "id": "/us/usc/t26/s132",
+     "quote": "qualified moving expense reimbursement"
+    }
+   ],
+   "related": [
+    "/us/usc/t26/s67",
+    "/us/usc/t26/s62"
+   ],
+   "otherSources": [],
+   "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 3",
+     "Instructions for 3903"
+    ],
+    "note": "Pub. 3 (2025) does not mention intelligence community employees; the Form 3903 instructions include them from 2026."
+   },
+   "checkedBy": null
+  }
+ ]
+}
