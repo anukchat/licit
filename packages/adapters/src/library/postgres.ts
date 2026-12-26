@@ -83,9 +83,13 @@ export async function openPostgresLibrary(
             asc(passages.id),
           )
           .limit(limit);
+      // Passages with every word come first; the rest of the places go to those with some.
       const exact = await match(all);
-      // Any of the words is worth more to a reader than nothing.
-      return complete(exact.length ? exact : await match(some));
+      if (exact.length >= limit) return complete(exact);
+      const key = (row: { id: string; doc: string }) => `${row.doc} ${row.id}`;
+      const taken = new Set(exact.map(key));
+      const partial = (await match(some)).filter((row) => !taken.has(key(row)));
+      return complete([...exact, ...partial].slice(0, limit));
     },
 
     async get(id) {

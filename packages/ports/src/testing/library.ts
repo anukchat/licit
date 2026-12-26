@@ -54,6 +54,14 @@ export function describeLibrary(name: string, open: () => Promise<Library>): voi
       expect((await ids("collections foreign persons zebra"))[0]).toBe("/s1/b");
     });
 
+    it("goes on to partial matches when few passages hold every word", async () => {
+      // Only the regulation holds all three words; the statute holds one.
+      const found = await ids("return required $600");
+      expect(found[0]).toBe("/r1");
+      expect(found).toContain("/s1/a");
+      expect(new Set(found).size).toBe(found.length);
+    });
+
     it("narrows by tag", async () => {
       expect(await ids("returns", { tag: "duty" })).toEqual(["/s1/a"]);
     });
