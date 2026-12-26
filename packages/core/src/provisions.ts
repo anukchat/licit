@@ -57,14 +57,13 @@ export function provisionTools({ library, records, parser }: Provisions): Tool[]
       const at = address.replace(/\/$/, "");
       const { passage, under } = await library.get(at);
       const all = [...(passage ? [passage] : []), ...under];
-      const { output, view } = await browse.execute({ address: at }, context);
+      const { output } = await browse.execute({ address: at }, context);
       const [first] = all;
       if (!first) return { output };
       const source = sourceOf(at, first.path.slice(-2).join(" > ") || at);
       if (!source || all.some((item) => item.tags.includes("proposed"))) {
         return {
           output: `${output}\nThis is not enacted or has no publisher page: it cannot be cited.`,
-          ...(view && { view }),
         };
       }
       const paragraphs = [first.path.join(" > "), ...all.slice(0, 80).map(paragraphOf)];
@@ -86,7 +85,6 @@ export function provisionTools({ library, records, parser }: Provisions): Tool[]
         : "";
       const head = `snapshot ${snapshot.id}\nCite these blocks with snapshotId "${snapshot.id}".`;
       return {
-        ...(view && { view }),
         output: `${warning}${head}\n${blocks.join("\n").slice(0, 10_000)}${output.includes("\nCited by ") ? citing : ""}`,
       };
     },
