@@ -32,7 +32,7 @@ for (const name of ["tune", "heldOut", "fresh"] as const) {
     console.log(at < 0 ? "MISS" : `#${at + 1}`.padEnd(4), name, query);
   }
   console.log(
-    `${name}: ${found} of ${sets[name].length} in the first ten, ${reachable} among the sixty word candidates, ${outlined} reached by the outline`,
+    `${name}: ${found} of ${sets[name].length} in the first ten, ${reachable} among the sixty search candidates, ${outlined} reached by the outline`,
   );
 }
 await words.close();
