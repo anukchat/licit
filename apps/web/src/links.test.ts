@@ -26,6 +26,13 @@ describe("links", () => {
     ]);
   });
 
+  it("says that a law changes a section instead of relying on it", () => {
+    const law = "/us/pl/119/21/s70433";
+    const amending = read(law, ["/us/usc/t26/s6041"]);
+    const found = links([...views, amending], ["/us/usc/t26/s6041", `${law}/a`]);
+    expect(found.at(-1)).toMatchObject({ cites: [], changes: ["/us/usc/t26/s6041"] });
+  });
+
   it("shows nothing when the sections are not connected", () => {
     expect(links(views, ["/us/usc/t26/s1"])).toEqual([]);
   });
