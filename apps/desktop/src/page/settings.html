@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'"
+    />
+    <title>Settings</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <nav aria-label="Settings sections">
+      <button type="button" data-section="overview" aria-current="page">Overview</button>
+      <button type="button" data-section="model">Model</button>
+      <button type="button" data-section="library">Law library</button>
+      <button type="button" data-section="computer">Agent's computer</button>
+      <button type="button" data-section="monitoring">Monitoring</button>
+      <button type="button" data-section="general">General</button>
+    </nav>
+
+    <form id="form" novalidate>
+      <p id="problem" role="alert" hidden></p>
+
+      <section id="overview">
+        <h1>Overview</h1>
+        <dl class="card">
+          <dt>Lecit</dt>
+          <dd id="state">Checking…</dd>
+          <dt>Model</dt>
+          <dd id="current-model"></dd>
+          <dt>Matters</dt>
+          <dd id="matters"></dd>
+          <dt>Watched sources</dt>
+          <dd id="sources"></dd>
+          <dt>Agent's computer</dt>
+          <dd id="machine"></dd>
+        </dl>
+        <div class="actions">
+          <button type="button" id="restart">Restart</button>
+          <button type="button" id="open-log">Open log</button>
+          <button type="button" id="open-data">Open data folder</button>
+        </div>
+      </section>
+
+      <section id="model" hidden>
+        <h1>Model</h1>
+        <div class="card">
+          <label>Provider<select id="provider"></select></label>
+          <label>Model<input id="model-id" spellcheck="false" placeholder="Model id" /></label>
+          <label>API key<input id="key" type="password" autocomplete="off" /></label>
+          <p class="hint">
+            <span id="key-hint"></span>
+            <button type="button" id="remove" class="link" hidden>Remove saved key</button>
+          </p>
+        </div>
+        <p class="hint" id="storage"></p>
+      </section>
+
+      <section id="library" hidden>
+        <h1>Law library</h1>
+        <div class="card">
+          <label class="check">
+            <input id="use-library" type="checkbox" />Let the agent search the law library
+          </label>
+          <label>Library database<input id="database-url" type="password" autocomplete="off" /></label>
+          <p class="hint">
+            <span id="database-hint"></span>
+            <button type="button" id="remove-database" class="link" hidden>Use the built-in one</button>
+          </p>
+          <label>Jev key<input id="jev-key" type="password" autocomplete="off" /></label>
+          <p class="hint" id="jev-hint"></p>
+        </div>
+        <p class="hint">
+          The built-in database starts with no law in it. Enter the address of a Postgres that holds
+          a loaded library. Your matters are then kept there too.
+        </p>
+      </section>
+
+      <section id="computer" hidden>
+        <h1>Agent's computer</h1>
+        <div class="card">
+          <label class="check">
+            <input id="use-computer" type="checkbox" />Give the agent its own browser and shell
+          </label>
+          <p class="hint" id="machine-hint">Checking…</p>
+          <button type="button" id="download" hidden>Download the computer</button>
+          <label>CloakBrowser key<input id="browser-key" type="password" autocomplete="off" /></label>
+          <p class="hint" id="browser-hint"></p>
+        </div>
+      </section>
+
+      <section id="monitoring" hidden>
+        <h1>Monitoring</h1>
+        <div class="card">
+          <label>Check sources<select id="watch"></select></label>
+          <p class="hint">Lecit rereads cited sources and rechecks an answer when a passage changes.</p>
+        </div>
+        <div class="actions">
+          <button type="button" id="check">Check now</button>
+          <span class="hint" id="check-result" role="status"></span>
+        </div>
+      </section>
+
+      <section id="general" hidden>
+        <h1>General</h1>
+        <div class="card">
+          <label class="check" id="login-row">
+            <input id="login" type="checkbox" />Open Lecit when you log in
+          </label>
+          <p class="hint">Database: <span id="database"></span></p>
+        </div>
+        <div class="actions">
+          <button type="button" id="import">Import from .env file…</button>
+        </div>
+      </section>
+
+      <footer id="footer" hidden>
+        <button type="submit" id="save">Save and restart</button>
+      </footer>
+    </form>
+    <script src="settings.js"></script>
+  </body>
+</html>

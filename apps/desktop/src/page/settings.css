@@ -1,0 +1,140 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f7f6f2, #0e1014);
+  --surface: light-dark(#ffffff, #171a21);
+  --ink: light-dark(#171b25, #e8e9ee);
+  --ink-soft: light-dark(#5f6675, #9aa1b1);
+  --line: light-dark(#e4e1d8, #282d37);
+  --brand: light-dark(#3540b5, #9aa4ff);
+  --on-brand: light-dark(#ffffff, #10122a);
+  --bad: light-dark(#b42332, #ff8a93);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    14px / 1.5 system-ui,
+    sans-serif;
+}
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 10px;
+  border-right: 1px solid var(--line);
+}
+nav button {
+  text-align: left;
+  background: none;
+  border: 0;
+}
+nav button[aria-current="page"] {
+  background: var(--surface);
+  font-weight: 600;
+}
+form {
+  overflow: auto;
+  padding: 24px;
+}
+[hidden] {
+  display: none !important;
+}
+h1 {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+.card {
+  margin: 0 0 12px;
+  padding: 8px 16px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+dl.card {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 8px;
+  padding-top: 16px;
+}
+dt {
+  color: var(--ink-soft);
+}
+dd {
+  margin: 0;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+label {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  align-items: center;
+  margin-top: 8px;
+}
+label.check {
+  display: flex;
+  gap: 8px;
+}
+input,
+select,
+button {
+  font: inherit;
+  color: inherit;
+}
+input:not([type="checkbox"]),
+select {
+  padding: 6px 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+button {
+  padding: 8px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+button[type="submit"] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+button:disabled {
+  opacity: 0.6;
+}
+button.link {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--brand);
+}
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.hint {
+  margin: 6px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+#problem {
+  margin: 0 0 16px;
+  color: var(--bad);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}

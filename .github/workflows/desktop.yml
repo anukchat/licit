@@ -1,0 +1,29 @@
+name: desktop
+on:
+  pull_request:
+    paths: [apps/**, packages/**, pnpm-lock.yaml, .github/workflows/desktop.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm desktop:dist
+      - name: Check the microVM program kept its hypervisor entitlement
+        run: |
+          msb=apps/desktop/release/mac-arm64/Lecit.app/Contents/Resources/microsandbox/bin/msb
+          "$msb" --version
+          codesign -d --entitlements - "$msb" 2>&1 | grep com.apple.security.hypervisor
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lecit-macos
+          path: apps/desktop/release/*.dmg
+          if-no-files-found: error

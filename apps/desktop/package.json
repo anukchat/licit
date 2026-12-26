@@ -1,0 +1,25 @@
+{
+  "name": "@lecit/desktop",
+  "productName": "Lecit",
+  "description": "Lecit as a desktop app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "pnpm --filter @lecit/web build && node build.ts",
+    "start": "pnpm build && electron .",
+    "dist": "pnpm build && electron-builder",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "@llamaindex/liteparse": "2.26.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "microsandbox": "0.8.7"
+  }
+}

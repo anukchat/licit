@@ -1,8 +1,8 @@
 import { interleave, type Passage } from "@lecit/domain";
 import type { Embedder, Library, Search } from "@lecit/ports";
 import { and, asc, eq, like, or, type SQL, sql } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/node-postgres";
-import { migrateAlone } from "../records/migrate.ts";
+import type { Database } from "../database.ts";
+import { openDrizzle } from "../records/connect.ts";
 import { citations, passages, vectors } from "../records/schema.ts";
 import { meanings } from "./meanings.ts";
 
@@ -29,11 +29,10 @@ export type PostgresLibrary = Library & {
 };
 
 export async function openPostgresLibrary(
-  url: string,
-  { embedder }: { embedder?: Embedder } = {},
+  database: Database,
+  { embedder, migrations }: { embedder?: Embedder; migrations?: string | undefined } = {},
 ): Promise<PostgresLibrary> {
-  const db = drizzle(url);
-  await migrateAlone(db);
+  const { db, close } = await openDrizzle(database, migrations);
   const near = embedder && meanings(db, embedder);
   const key = (row: { id: string; doc: string }) => `${row.doc} ${row.id}`;
 
@@ -203,6 +202,6 @@ export async function openPostgresLibrary(
       };
     },
 
-    close: () => db.$client.end(),
+    close,
   };
 }

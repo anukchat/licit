@@ -4,6 +4,8 @@ import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import {
   dockerComputer,
+  microsandboxComputer,
+  openDatabase,
   openPostgresRecords,
   pgBossScheduler,
   webConnector,
@@ -20,12 +22,29 @@ const root = fileURLToPath(new URL("../../..", import.meta.url));
 const model = config.LECIT_MODEL;
 const models = modelsFor(model);
 
-const records = await openPostgresRecords(config.DATABASE_URL);
-const image = config.LECIT_COMPUTER_IMAGE;
-const computer = image ? dockerComputer({ image, name: "lecit-computer" }) : undefined;
-await computer?.start();
+const database = await openDatabase(config.DATABASE_URL);
+const records = await openPostgresRecords(database, config.LECIT_MIGRATIONS);
+// The agent can answer without its computer, so failing to start it must not stop Lecit.
+async function startComputer(image: string) {
+  const name = "lecit-computer";
+  const key = config.CLOAKBROWSER_LICENSE_KEY;
+  const env: Record<string, string> = key ? { CLOAKBROWSER_LICENSE_KEY: key } : {};
+  const msb = config.LECIT_MSB;
+  const machine = msb
+    ? microsandboxComputer({ msb, image, name, env })
+    : dockerComputer({ image, name });
+  try {
+    await machine.start();
+    return machine;
+  } catch (error) {
+    console.warn("Running without the agent's computer:", error);
+  }
+}
 
-const library = config.LECIT_LIBRARY ? await openLibrary() : undefined;
+const image = config.LECIT_COMPUTER_IMAGE;
+const computer = image ? await startComputer(image) : undefined;
+
+const library = config.LECIT_LIBRARY ? await openLibrary(database) : undefined;
 
 const { research, watch, host } = wire({
   library,
@@ -38,7 +57,7 @@ const { research, watch, host } = wire({
   directory: resolve(root, config.LECIT_DATA, "sessions"),
 });
 
-const scheduler = await pgBossScheduler(config.DATABASE_URL, (error) => console.error(error));
+const scheduler = await pgBossScheduler(database, (error) => console.error(error));
 await scheduler.every("watch", config.LECIT_WATCH_CRON, watch);
 
 const app = createApp({
@@ -47,7 +66,7 @@ const app = createApp({
   catalogue,
   checkNow: () => scheduler.trigger("watch"),
 });
-app.use("*", serveStatic({ root: resolve(root, "apps/web/dist") }));
+app.use("*", serveStatic({ root: resolve(root, config.LECIT_WEB) }));
 serve({ fetch: app.fetch, hostname: config.HOST, port: config.PORT }, ({ port }) => {
   console.log(`Lecit is on http://${config.HOST}:${port}`);
 });
@@ -58,8 +77,8 @@ for (const signal of ["SIGINT", "SIGTERM"]) {
   process.once(signal, async () => {
     await scheduler.close();
     await host.close();
-    await records.close();
     await library?.close();
+    await records.close();
     await computer?.stop();
     process.exit(0);
   });

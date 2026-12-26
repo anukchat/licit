@@ -1,7 +1,7 @@
 import { chunks, within } from "@lecit/domain";
 import type { Embedder } from "@lecit/ports";
 import { eq, sql } from "drizzle-orm";
-import type { NodePgDatabase } from "drizzle-orm/node-postgres";
+import type { Db } from "../records/connect.ts";
 import { passages, vectors } from "../records/schema.ts";
 
 const BATCH = 16;
@@ -18,7 +18,7 @@ function dot(a: Float32Array, b: Float32Array): number {
 }
 
 /** Sections' meanings, kept in Postgres and compared one by one in memory. */
-export function meanings(db: NodePgDatabase, embedder: Embedder) {
+export function meanings(db: Db, embedder: Embedder) {
   const ours = eq(vectors.model, embedder.name);
   let held: Held = { stamp: "", rows: [] };
 

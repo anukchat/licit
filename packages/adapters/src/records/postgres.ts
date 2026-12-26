@@ -1,15 +1,15 @@
 import { Answer, Entry, Matter, SessionRecord, Snapshot } from "@lecit/domain";
 import type { Records } from "@lecit/ports";
 import { asc, desc, eq } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/node-postgres";
-import { migrateAlone } from "./migrate.ts";
+import type { Database } from "../database.ts";
+import { openDrizzle } from "./connect.ts";
 import { answers, entries, matters, originals, sessions, snapshots } from "./schema.ts";
 
 export async function openPostgresRecords(
-  url: string,
+  database: Database,
+  migrationsFolder?: string,
 ): Promise<Records & { close(): Promise<void> }> {
-  const db = drizzle(url);
-  await migrateAlone(db);
+  const { db, close } = await openDrizzle(database, migrationsFolder);
   const first = <T>(rows: { data: unknown }[], schema: { parse(data: unknown): T }) =>
     rows[0] && schema.parse(rows[0].data);
 
@@ -82,6 +82,6 @@ export async function openPostgresRecords(
       (await db.select().from(sessions).where(eq(sessions.done, false))).map((row) =>
         SessionRecord.parse(row.data),
       ),
-    close: () => db.$client.end(),
+    close,
   };
 }

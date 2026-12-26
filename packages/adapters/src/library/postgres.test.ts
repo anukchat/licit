@@ -1,7 +1,12 @@
 import { describeLibrary } from "@lecit/ports/testing";
 import pg from "pg";
 import { afterAll, describe, expect, it } from "vitest";
+import { openDatabase } from "../database.ts";
 import { openPostgresLibrary } from "./postgres.ts";
+
+const embedded = openDatabase("pglite:memory://").then((database) => openPostgresLibrary(database));
+describeLibrary("pglite", () => embedded);
+afterAll(async () => (await embedded).close());
 
 const url = process.env.DATABASE_URL;
 if (url) {

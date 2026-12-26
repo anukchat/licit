@@ -13,7 +13,8 @@
   background: var(--sunken);
   padding: 1rem 0.75rem;
 }
-.rail a {
+.rail a,
+.rail button.item {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -21,7 +22,13 @@
   padding: 0.45rem 0.6rem;
   text-decoration: none;
 }
+.rail button.item {
+  border: 0;
+  background: none;
+  text-align: left;
+}
 .rail a:hover,
+.rail button.item:hover,
 .rail a[aria-current="page"] {
   background: var(--surface);
 }
