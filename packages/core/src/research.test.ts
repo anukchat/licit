@@ -267,3 +267,30 @@ describe("research", () => {
     });
   });
 });
+
+describe("research agent instructions", () => {
+  const options = {
+    records: mapRecords(),
+    catalogue: [],
+    connector: { fetch: async () => ({ bytes: new Uint8Array(), contentType: "text/html" }) },
+    parser: { parse: async () => [], annotate: async () => "" },
+    checker: { supports: async () => true, replaces: async () => false },
+  };
+  const library = {
+    put: async () => {},
+    search: async () => [],
+    get: async () => ({ under: [], citedBy: [], citedByTotal: 0 }),
+    sections: async () => [],
+  };
+
+  it("are about any question the library covers, not only the listed sources' subject", () => {
+    const { instructions } = researchAgent({ ...options, library });
+    expect(instructions).toContain("search_library");
+    expect(instructions).not.toContain("Form 1099");
+    expect(instructions).toContain("first claim answers the question");
+  });
+
+  it("stay with information returns when there is no library", () => {
+    expect(researchAgent(options).instructions).toContain("Form 1099");
+  });
+});
