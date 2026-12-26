@@ -1,0 +1,105 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f7f6f2, #0e1014);
+  --surface: light-dark(#ffffff, #171a21);
+  --sunken: light-dark(#efede7, #12151a);
+  --ink: light-dark(#171b25, #e8e9ee);
+  --ink-soft: light-dark(#5f6675, #9aa1b1);
+  --line: light-dark(#e4e1d8, #282d37);
+  --brand: light-dark(#3540b5, #9aa4ff);
+  --on-brand: light-dark(#ffffff, #10122a);
+  --good: light-dark(#0f7350, #4fd1a0);
+  --warn: light-dark(#a44d07, #f5ab5c);
+  --bad: light-dark(#b42332, #ff8a93);
+  --mark: light-dark(#fdf0c4, #3d3413);
+  --mark-edge: light-dark(#d69e00, #e8b934);
+  --statute: light-dark(#6b3fa0, #c6a0f0);
+  --regulation: light-dark(#1d6292, #80c4ee);
+  --guidance: light-dark(#0f7350, #4fd1a0);
+  --court: light-dark(#8a4b12, #e5ab72);
+  --sans: "Inter Variable", system-ui, sans-serif;
+  --serif: "Source Serif 4 Variable", Georgia, serif;
+  --round: 12px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 8px 24px -16px rgb(0 0 0 / 0.25);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px / 1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.quiet {
+  color: var(--ink-soft);
+}
+.problem {
+  color: var(--bad);
+  font-size: 0.85rem;
+}
+.eyebrow {
+  color: var(--brand);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.spin {
+  animation: spin 1.2s linear infinite;
+}
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
+.statute {
+  --layer: var(--statute);
+}
+.regulation {
+  --layer: var(--regulation);
+}
+.guidance {
+  --layer: var(--guidance);
+}
+.court {
+  --layer: var(--court);
+}
+.badge,
+.layer {
+  color: var(--layer);
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge {
+  justify-self: start;
+  border: 1px solid color-mix(in srgb, var(--layer) 35%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--layer) 9%, transparent);
+  padding: 0.1rem 0.55rem;
+}

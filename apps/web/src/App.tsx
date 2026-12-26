@@ -1,47 +1,48 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "./api.ts";
-import { Composer } from "./Composer.tsx";
-import { MatterPanel } from "./MatterPanel.tsx";
+import { MatterView } from "./matter/MatterView.tsx";
+import { Rail } from "./Rail.tsx";
+import { useDarkClass } from "./useDarkClass.ts";
 import { usePoll } from "./usePoll.ts";
+import { href, useRoute } from "./useRoute.ts";
+import { Watches } from "./watches/Watches.tsx";
 
 export function App() {
-  const { data: matters = [], error } = usePoll(api.matters, "matters", 3000);
-  const [selected, setSelected] = useState<string>();
+  useDarkClass();
+  const { route, replace } = useRoute();
+  const matters = usePoll(api.matters, "matters", 3000);
+  const sources = usePoll(api.sources, "sources", 15000);
+  const [draft, setDraft] = useState(() => crypto.randomUUID());
+  const [menu, setMenu] = useState(false);
+  const id = route.page === "matter" ? route.id : draft;
+  const saved = matters.data?.some((matter) => matter.id === draft);
+
+  // Once a new question is saved it gets its own address, and the next one a fresh thread.
+  useEffect(() => {
+    if (!saved) return;
+    if (route.page === "new") replace(href.matter(draft));
+    else if (route.page === "matter" && route.id === draft) setDraft(crypto.randomUUID());
+  }, [saved, route, draft, replace]);
 
   return (
     <div className="app">
-      <nav>
-        <button type="button" className="new" onClick={() => setSelected(undefined)}>
-          New matter
-        </button>
-        <button type="button" onClick={() => void api.checkSources()}>
-          Check sources now
-        </button>
-        {error && <p className="error">{error}</p>}
-        {matters.map((matter) => (
-          <button
-            key={matter.id}
-            type="button"
-            className={matter.id === selected ? "active" : undefined}
-            onClick={() => setSelected(matter.id)}
-          >
-            {matter.question}
-            <small>{matter.status.replace("_", " ")}</small>
-          </button>
-        ))}
-      </nav>
-      {selected ? (
-        <MatterPanel key={selected} id={selected} />
+      <Rail
+        matters={matters.data}
+        error={matters.error}
+        route={route}
+        open={menu}
+        setOpen={setMenu}
+      />
+      {route.page === "watches" ? (
+        <Watches sources={sources.data} matters={matters.data ?? []} error={sources.error} />
       ) : (
-        <main>
-          <h1>Ask about Form 1099</h1>
-          <p className="note">Answers cite official US federal sources.</p>
-          <Composer
-            label="Your question"
-            action="Ask"
-            send={async (text) => setSelected((await api.ask(text)).id)}
-          />
-        </main>
+        <MatterView
+          key={id}
+          id={id}
+          isNew={route.page === "new"}
+          saved={matters.data?.some((matter) => matter.id === id) ?? false}
+          sources={sources.data ?? []}
+        />
       )}
     </div>
   );
