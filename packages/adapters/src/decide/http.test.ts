@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { geminiDecider } from "./gemini.ts";
+import { geminiDecider, jevDecider } from "./http.ts";
 
 const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 
@@ -45,5 +45,26 @@ describe("geminiDecider", () => {
   ])("fails when the service %s", async (_, response, message) => {
     const decider = geminiDecider({ apiKey: "k", fetch: async () => response });
     await expect(decider.yes("x", { a: "?" })).rejects.toThrow(message);
+  });
+});
+
+describe("jevDecider", () => {
+  it("sends the same questions in TypeSafe's shape", async () => {
+    let sent: { url: string; init: RequestInit } | undefined;
+    const decider = jevDecider({
+      apiKey: "k",
+      fetch: async (url, init) => {
+        sent = { url: String(url), init: init ?? {} };
+        return reply({ answers: { a: { type: "noul", noul: 0.2 } } });
+      },
+    });
+    expect(await decider.yes("Passage", { a: "Is it a rule?" })).toEqual({ a: 0.2 });
+    expect(sent?.url).toBe("https://api.typesafe.ai/v1/systemone");
+    expect(sent?.init.headers).toMatchObject({ authorization: "Bearer k" });
+    expect(JSON.parse(String(sent?.init.body))).toEqual({
+      model: "jev-latest",
+      state: "Passage",
+      questions: { a: { type: "noul", instructions: "Is it a rule?" } },
+    });
   });
 });

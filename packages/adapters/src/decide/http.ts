@@ -2,29 +2,53 @@ import { setTimeout } from "node:timers/promises";
 import type { Decider } from "@lecit/ports";
 import { z } from "zod";
 
-const URL = "https://generativelanguage.googleapis.com/v1beta/decisions";
-
 const Answers = z.object({ answers: z.record(z.string(), z.object({ noul: z.number() })) });
 
-export function geminiDecider(options: {
+type Options = {
   apiKey: string;
   model?: string;
   fetch?: typeof fetch;
   /** Times to wait and ask again when the quota is used up; a person waiting gets none. */
   retries?: number;
   wait?: (ms: number) => Promise<unknown>;
-}): Decider {
-  const { apiKey, model = "gemini-decision-2", retries = 0, wait = setTimeout } = options;
+};
+
+// Both services take named questions and answer with a probability; only the envelope differs.
+type Service = {
+  url: string;
+  headers: (apiKey: string) => Record<string, string>;
+  model: string;
+  content: "input" | "state";
+};
+
+export const geminiDecider = (options: Options) =>
+  decider(options, {
+    url: "https://generativelanguage.googleapis.com/v1beta/decisions",
+    headers: (apiKey) => ({ "x-goog-api-key": apiKey }),
+    model: "gemini-decision-2",
+    content: "input",
+  });
+
+export const jevDecider = (options: Options) =>
+  decider(options, {
+    url: "https://api.typesafe.ai/v1/systemone",
+    headers: (apiKey) => ({ authorization: `Bearer ${apiKey}` }),
+    model: "jev-latest",
+    content: "state",
+  });
+
+function decider(options: Options, service: Service): Decider {
+  const { apiKey, model = service.model, retries = 0, wait = setTimeout } = options;
   const send = options.fetch ?? fetch;
   return {
     async yes(input, questions) {
       const ask = () =>
-        send(URL, {
+        send(service.url, {
           method: "POST",
-          headers: { "x-goog-api-key": apiKey, "content-type": "application/json" },
+          headers: { ...service.headers(apiKey), "content-type": "application/json" },
           body: JSON.stringify({
             model,
-            input,
+            [service.content]: input,
             questions: Object.fromEntries(
               Object.entries(questions).map(([key, instructions]) => [
                 key,

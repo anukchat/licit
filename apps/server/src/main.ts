@@ -4,7 +4,6 @@ import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import {
   dockerComputer,
-  geminiDecider,
   openPostgresLibrary,
   openPostgresRecords,
   pgBossScheduler,
@@ -13,6 +12,7 @@ import {
 import { catalogue } from "@lecit/core";
 import { createApp } from "./app.ts";
 import { config } from "./config.ts";
+import { decider } from "./decider.ts";
 import { modelsFor } from "./models.ts";
 import { wire } from "./wire.ts";
 
@@ -27,10 +27,9 @@ await computer?.start();
 
 const library = config.LECIT_LIBRARY ? await openPostgresLibrary(config.DATABASE_URL) : undefined;
 
-const key = config.GEMINI_API_KEY;
 const { research, watch, host } = wire({
   library,
-  decider: key ? geminiDecider({ apiKey: key }) : undefined,
+  decider: decider(),
   computer: computer?.env,
   records,
   connector: webConnector(),
