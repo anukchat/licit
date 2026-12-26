@@ -8,6 +8,7 @@ export type AppOptions = {
   research: Research;
   /** The tool each matter's agent ran last. */
   steps: Map<string, string>;
+  checkNow(): Promise<void>;
 };
 
 const Question = z.object({ question: z.string().trim().min(1).max(4000) });
@@ -23,10 +24,14 @@ const jsonOnly: MiddlewareHandler = async (c, next) => {
 
 const body = async (request: Request) => request.json().catch(() => undefined);
 
-export function createApp({ records, research, steps }: AppOptions) {
+export function createApp({ records, research, steps, checkNow }: AppOptions) {
   return new Hono()
     .use("/api/*", jsonOnly)
     .get("/api/matters", async (c) => c.json(await records.matters()))
+    .post("/api/watch", async (c) => {
+      await checkNow();
+      return c.json({}, 202);
+    })
     .post("/api/matters", async (c) => {
       const input = Question.safeParse(await body(c.req.raw));
       if (!input.success) return c.json({ error: "Write a question." }, 400);

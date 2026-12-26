@@ -84,7 +84,14 @@ export function researchAgent(options: ResearchAgentOptions): Agent {
     repeatable: true,
     async execute({ claims }, { sessionId }) {
       const ids = [...new Set(claims.flatMap((c) => c.citations.map((x) => x.snapshotId)))];
-      const found = await Promise.all(ids.map((id) => records.snapshot(id)));
+      // Only the latest version of a source may be cited.
+      const found = await Promise.all(
+        ids.map(async (id) => {
+          const snapshot = await records.snapshot(id);
+          const latest = snapshot && (await records.latestSnapshot(snapshot.sourceId));
+          return latest?.id === id ? latest : undefined;
+        }),
+      );
       const verified = verifyAnswer(
         claims,
         found.filter((snapshot) => snapshot !== undefined),

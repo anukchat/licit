@@ -13,6 +13,8 @@ export const config = z
     LECIT_MODEL: modelRef,
     DATABASE_URL: z.string().default("postgres://lecit:lecit@127.0.0.1:5432/lecit"),
     LECIT_DATA: z.string().default("data"),
+    /** Heartbeat: how often cited sources are checked for change. */
+    LECIT_WATCH_CRON: z.string().default("0 * * * *"),
     HOST: z.string().default("127.0.0.1"),
     PORT: z.coerce.number().default(8787),
   })

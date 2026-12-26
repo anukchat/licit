@@ -1,7 +1,7 @@
 import type { Models } from "@earendil-works/pi-ai/models";
 import type { ModelRef } from "@earendil-works/pi-durable";
 import { htmlParser, llmChecker, piHost } from "@lecit/adapters";
-import { catalogue, createResearch, RESEARCH_AGENT, researchAgent } from "@lecit/core";
+import { catalogue, createResearch, createWatch, RESEARCH_AGENT, researchAgent } from "@lecit/core";
 import type { Records, SourceConnector } from "@lecit/ports";
 
 export type Parts = {
@@ -15,13 +15,8 @@ export type Parts = {
 /** The one place that picks adapters. */
 export function wire({ records, connector, models, model, directory }: Parts) {
   const steps = new Map<string, string>();
-  const agent = researchAgent({
-    records,
-    catalogue,
-    connector,
-    parser: htmlParser(),
-    checker: llmChecker(models, model),
-  });
+  const reading = { records, connector, parser: htmlParser() };
+  const agent = researchAgent({ ...reading, catalogue, checker: llmChecker(models, model) });
   const host = piHost({ directory, agents: { [RESEARCH_AGENT]: agent }, models, model });
   const research = createResearch({
     records,
@@ -29,5 +24,11 @@ export function wire({ records, connector, models, model, directory }: Parts) {
     onStep: (matterId, tool) => steps.set(matterId, tool),
     onError: (error) => console.error(error),
   });
-  return { records, research, steps, host };
+  const watch = createWatch({
+    ...reading,
+    catalogue,
+    recheck: async (matterId, prompt) => (await research.reply(matterId, prompt)).settled,
+    onError: (error) => console.error(error),
+  });
+  return { records, research, watch, steps, host };
 }

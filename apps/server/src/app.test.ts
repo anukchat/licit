@@ -21,7 +21,7 @@ function app() {
     reply: async () => ({ matter, settled: Promise.resolve() }),
     resume: async () => {},
   };
-  return createApp({ records, research, steps: new Map() });
+  return createApp({ records, research, steps: new Map(), checkNow: async () => {} });
 }
 
 const post = (body: unknown) => ({

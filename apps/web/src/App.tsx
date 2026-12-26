@@ -14,6 +14,9 @@ export function App() {
         <button type="button" className="new" onClick={() => setSelected(undefined)}>
           New matter
         </button>
+        <button type="button" onClick={() => void api.checkSources()}>
+          Check sources now
+        </button>
         {error && <p className="error">{error}</p>}
         {matters.map((matter) => (
           <button

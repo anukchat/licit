@@ -18,6 +18,7 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
 }
 
 export const api = {
+  checkSources: () => call("/api/watch", {}),
   matters: () => call<Matter[]>("/api/matters"),
   matter: (id: string) => call<MatterView>(`/api/matters/${id}`),
   ask: (question: string) => call<Matter>("/api/matters", { question }),

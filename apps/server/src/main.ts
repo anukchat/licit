@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { builtinModels } from "@earendil-works/pi-ai/providers/all";
 import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
-import { openPostgresRecords, webConnector } from "@lecit/adapters";
+import { openPostgresRecords, pgBossScheduler, webConnector } from "@lecit/adapters";
 import { createApp } from "./app.ts";
 import { config } from "./config.ts";
 import { wire } from "./wire.ts";
@@ -16,7 +16,7 @@ if (!models.getModel(model.provider, model.modelId)) {
 }
 
 const records = await openPostgresRecords(config.DATABASE_URL);
-const { research, steps, host } = wire({
+const { research, watch, steps, host } = wire({
   records,
   connector: webConnector(),
   models,
@@ -24,7 +24,10 @@ const { research, steps, host } = wire({
   directory: resolve(root, config.LECIT_DATA, "sessions"),
 });
 
-const app = createApp({ records, research, steps });
+const scheduler = await pgBossScheduler(config.DATABASE_URL, (error) => console.error(error));
+await scheduler.every("watch", config.LECIT_WATCH_CRON, watch);
+
+const app = createApp({ records, research, steps, checkNow: () => scheduler.trigger("watch") });
 app.use("*", serveStatic({ root: resolve(root, "apps/web/dist") }));
 serve({ fetch: app.fetch, hostname: config.HOST, port: config.PORT }, ({ port }) => {
   console.log(`Lecit is on http://${config.HOST}:${port}`);
@@ -34,6 +37,7 @@ void research.resume();
 
 for (const signal of ["SIGINT", "SIGTERM"]) {
   process.once(signal, async () => {
+    await scheduler.close();
     await host.close();
     await records.close();
     process.exit(0);

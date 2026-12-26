@@ -9,7 +9,7 @@ cp .env.example .env   # set the model and its key
 docker compose up
 ```
 
-Open http://127.0.0.1:8787. There is no sign-in yet, so keep it on your own machine.
+Open http://127.0.0.1:8787. Cited sources are checked every hour (`LECIT_WATCH_CRON`); an answer is redone only when a passage it cites is gone. There is no sign-in yet, so keep it on your own machine.
 
 ## Develop
 

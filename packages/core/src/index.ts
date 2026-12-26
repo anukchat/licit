@@ -3,3 +3,4 @@ export * from "./catalogue.ts";
 export * from "./research.ts";
 export * from "./search.ts";
 export * from "./snapshots.ts";
+export * from "./watch.ts";
