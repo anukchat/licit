@@ -33,4 +33,32 @@ describe("htmlParser", () => {
       "(a) In General.--Struck and added.",
     ]);
   });
+
+  const annotate = (html: string, marked: string[]) =>
+    htmlParser().annotate(
+      { bytes: new TextEncoder().encode(html), contentType: "text/html" },
+      { marked, url: "https://www.irs.gov/instructions/i1099mec" },
+    );
+
+  it("marks the cited passages on the page itself, with the ids parsing gave them", async () => {
+    const page = await annotate(
+      `<head><link rel="stylesheet" href="/site.css"><script>x()</script></head>
+      <body><nav><p>Menu</p></nav><main><h2>Threshold</h2><p onclick="x()">At least <b>$2,000</b>.</p>
+      </main></body>`,
+      ["B2"],
+    );
+    expect(page).toContain('<h2 id="lecit-B1">Threshold</h2>');
+    expect(page).toMatch(/<p id="lecit-B2" class="lecit-cited">At least <b>\$2,000<\/b>/);
+    expect(page).toContain('<base href="https://www.irs.gov/instructions/i1099mec">');
+    expect(page).toContain('href="/site.css"');
+    expect(page).not.toMatch(/<script|onclick|Menu/);
+  });
+
+  it("marks single paragraphs inside preformatted law text", async () => {
+    const page = await annotate("<pre>SEC. 1.\n\n  (a) Strike <a href='#x'>$600</a>.</pre>", [
+      "B2",
+    ]);
+    expect(page).toContain('<span id="lecit-B1">SEC. 1.</span>');
+    expect(page).toContain('<span id="lecit-B2" class="lecit-cited">  (a) Strike $600.</span>');
+  });
 });

@@ -38,7 +38,10 @@ async function setup(page: () => string[]) {
     records,
     catalogue: [source],
     connector: { fetch: async () => ({ bytes: new Uint8Array(), contentType: "text/html" }) },
-    parser: { parse: async () => page().map((text, i) => ({ id: `B${i + 1}`, text })) },
+    parser: {
+      parse: async () => page().map((text, i) => ({ id: `B${i + 1}`, text })),
+      annotate: async () => "",
+    },
     recheck: async (_, prompt) => void rechecked.push(prompt),
     onError: (error) => errors.push(error),
   });

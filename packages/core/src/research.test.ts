@@ -30,7 +30,10 @@ function setup(plan: (call: Call, input: string) => Promise<void>, supported = t
     records: store,
     catalogue: [{ id: "law", title: "Law", url: "https://example.test", layer: "statute" }],
     connector: { fetch: async () => ({ bytes: new Uint8Array(), contentType: "text/html" }) },
-    parser: { parse: async () => [{ id: "B1", text: "The threshold is $2,000." }] },
+    parser: {
+      parse: async () => [{ id: "B1", text: "The threshold is $2,000." }],
+      annotate: async () => "",
+    },
     checker,
   });
   const research = createResearch({ records: store, host: host(plan, agent.tools) });
@@ -157,5 +160,37 @@ describe("research", () => {
       { type: "user" },
       { type: "recheck", text: "A source changed." },
     ]);
+  });
+
+  it("accepts a citation that names the source but not the saved version", async () => {
+    const { store, research } = setup(async (call) => {
+      await call("search_source", { sourceId: "law", query: "threshold" });
+      await call("submit_answer", {
+        claims: [
+          {
+            text: "The threshold is $2,000.",
+            citations: [{ snapshotId: "law", blockIds: ["B1"] }],
+          },
+        ],
+      });
+    });
+    const { matter, settled } = await research.ask("What is the threshold?");
+    await settled;
+    const [claim] = (await store.answer(matter.id))?.claims ?? [];
+    expect(claim).toMatchObject({ status: "supported", problems: [] });
+    expect(claim?.quotes[0]?.snapshotId).toMatch(/^law@/);
+    expect(claim?.citations[0]?.snapshotId).toMatch(/^law@/);
+  });
+
+  it("keeps the page it read, so passages can be shown on it", async () => {
+    const { store, research } = setup(async (call) => {
+      await answerWith(call, "The threshold is $2,000.");
+    });
+    const { matter, settled } = await research.ask("What is the threshold?");
+    await settled;
+    const quote = (await store.answer(matter.id))?.claims[0]?.quotes[0];
+    expect(await store.original(quote?.snapshotId ?? "")).toMatchObject({
+      contentType: "text/html",
+    });
   });
 });

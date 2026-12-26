@@ -1,5 +1,5 @@
-import { useAgent, useCopilotKit } from "@copilotkit/react-core/v2";
 import { ArrowRight } from "lucide-react";
+import { useSend } from "./useSend.ts";
 
 const EXAMPLES = [
   {
@@ -18,13 +18,7 @@ const EXAMPLES = [
 ];
 
 export function Welcome() {
-  const { agent } = useAgent({ agentId: "research" });
-  const { copilotkit } = useCopilotKit();
-  const ask = (content: string) => {
-    agent.addMessage({ id: crypto.randomUUID(), role: "user", content });
-    // The hook and the core type the agent against different copies of zod.
-    void copilotkit.runAgent({ agent } as unknown as Parameters<typeof copilotkit.runAgent>[0]);
-  };
+  const send = useSend();
 
   return (
     <div className="welcome">
@@ -37,7 +31,7 @@ export function Welcome() {
       <ul>
         {EXAMPLES.map((example) => (
           <li key={example.title}>
-            <button type="button" onClick={() => ask(example.question)}>
+            <button type="button" onClick={() => send(example.question)}>
               <strong>
                 {example.title} <ArrowRight size={14} aria-hidden />
               </strong>

@@ -14,11 +14,15 @@ export async function refresh(
   { records, connector, parser }: Reading,
   { id: sourceId, ...source }: Source,
 ): Promise<{ snapshot: Snapshot; previous: Snapshot | undefined }> {
-  const blocks = await parser.parse(await connector.fetch({ id: sourceId, ...source }));
+  const document = await connector.fetch({ id: sourceId, ...source });
+  const blocks = await parser.parse(document);
   if (blocks.length === 0) throw new Error(`${source.url} has no readable text`);
   const hash = await hashOf(blocks);
   const previous = await records.latestSnapshot(sourceId);
-  if (previous?.hash === hash) return { snapshot: previous, previous };
+  if (previous?.hash === hash) {
+    await records.saveOriginal(previous.id, document);
+    return { snapshot: previous, previous };
+  }
   const snapshot: Snapshot = {
     ...source,
     id: `${sourceId}@${crypto.randomUUID().slice(0, 8)}`,
@@ -28,5 +32,6 @@ export async function refresh(
     blocks,
   };
   await records.saveSnapshot(snapshot);
+  await records.saveOriginal(snapshot.id, document);
   return { snapshot, previous };
 }

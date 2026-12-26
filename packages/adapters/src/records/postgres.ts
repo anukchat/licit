@@ -8,7 +8,7 @@ import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
 import { drizzle as embedded } from "drizzle-orm/pglite";
 import { migrate as migrateEmbedded } from "drizzle-orm/pglite/migrator";
 import type { Database } from "../database.ts";
-import { answers, entries, matters, sessions, snapshots } from "./schema.ts";
+import { answers, entries, matters, originals, sessions, snapshots } from "./schema.ts";
 
 const MIGRATIONS = fileURLToPath(new URL("../../migrations", import.meta.url));
 
@@ -50,6 +50,16 @@ export async function openPostgresRecords(
           .limit(1),
         Snapshot,
       ),
+    async saveOriginal(snapshotId, document) {
+      await db
+        .insert(originals)
+        .values({ snapshotId, ...document })
+        .onConflictDoNothing();
+    },
+    async original(snapshotId) {
+      const [row] = await db.select().from(originals).where(eq(originals.snapshotId, snapshotId));
+      return row && { bytes: row.bytes, contentType: row.contentType };
+    },
     async saveMatter(data) {
       await db
         .insert(matters)

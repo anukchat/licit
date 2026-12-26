@@ -1,52 +1,107 @@
 import type { Answer, Quote } from "@lecit/domain";
-import { ShieldAlert, ShieldCheck } from "lucide-react";
+import { Check, Copy, ShieldAlert, ShieldCheck } from "lucide-react";
+import { useState } from "react";
+import { asText, passageKey, passages } from "../citations.ts";
 import { layerLabel } from "../format.ts";
 import { useMatter } from "./context.ts";
 
-function Citation({ quote }: { quote: Quote }) {
+function useSource(quote: Quote) {
   const { view, open, show } = useMatter();
-  const snapshot = view?.snapshots.find((item) => item.id === quote.snapshotId);
-  const active = open?.snapshotId === quote.snapshotId && open.blockId === quote.blockId;
+  return {
+    snapshot: view?.snapshots.find((item) => item.id === quote.snapshotId),
+    active: open !== undefined && passageKey(open) === passageKey(quote),
+    show: () => show(quote),
+  };
+}
+
+function Mark({ number, quote }: { number: number; quote: Quote }) {
+  const { snapshot, active, show } = useSource(quote);
   return (
-    <button
-      type="button"
-      className={`cite ${snapshot?.layer ?? ""}`}
-      aria-pressed={active}
-      title={quote.text.slice(0, 400)}
-      onClick={() => show(quote)}
-    >
-      <span className="layer">{snapshot && layerLabel[snapshot.layer]}</span>
-      {snapshot?.title ?? quote.snapshotId} <span className="block">¶ {quote.blockId}</span>
-    </button>
+    <sup className="mark">
+      <button
+        type="button"
+        aria-pressed={active}
+        aria-label={`Source ${number}: ${snapshot?.title}`}
+        onClick={show}
+      >
+        {number}
+      </button>
+      <span className="preview" role="tooltip">
+        <strong>{snapshot?.title}</strong>
+        <span>“{quote.text.length > 220 ? `${quote.text.slice(0, 220)}…` : quote.text}”</span>
+      </span>
+    </sup>
+  );
+}
+
+function Reference({ number, quote }: { number: number; quote: Quote }) {
+  const { snapshot, active, show } = useSource(quote);
+  return (
+    <li>
+      <button type="button" className={snapshot?.layer} aria-pressed={active} onClick={show}>
+        <span className="number">{number}</span>
+        <span className="layer">{snapshot && layerLabel[snapshot.layer]}</span>
+        <span>{snapshot?.title}</span>
+        <span className="quiet excerpt">{quote.text}</span>
+      </button>
+    </li>
   );
 }
 
 export function AnswerCard({ answer }: { answer: Answer }) {
+  const { view } = useMatter();
+  const [copied, setCopied] = useState(false);
   const verified = answer.claims.filter((claim) => claim.status === "supported").length;
   const all = verified === answer.claims.length;
+  const list = passages(answer);
+  const numberOf = new Map(list.map((item) => [passageKey(item.quote), item.number]));
+  const copy = async () => {
+    await navigator.clipboard.writeText(asText(answer, view?.snapshots ?? []));
+    setCopied(true);
+  };
+
   return (
     <article className="answer">
       <header className={all ? "all" : "partial"}>
         {all ? <ShieldCheck size={16} aria-hidden /> : <ShieldAlert size={16} aria-hidden />}
-        {verified} of {answer.claims.length} statements verified against their sources
+        <span>
+          {all
+            ? "Every statement was checked against its source"
+            : `${verified} of ${answer.claims.length} statements confirmed. Check the others yourself.`}
+        </span>
+        <button type="button" onClick={copy}>
+          {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}
+          {copied ? "Copied" : "Copy"}
+        </button>
       </header>
-      <ol>
+      <div className="claims">
         {answer.claims.map((claim) => (
-          <li key={claim.text} className={claim.status}>
-            <p>{claim.text}</p>
-            {claim.problems.map((problem) => (
-              <p key={problem} className="problem">
-                Not verified: {problem}
-              </p>
-            ))}
-            <div className="cites">
+          <section key={claim.text} className={claim.status}>
+            <p>
+              {claim.text}
               {claim.quotes.map((quote) => (
-                <Citation key={`${quote.snapshotId}${quote.blockId}`} quote={quote} />
+                <Mark
+                  key={passageKey(quote)}
+                  number={numberOf.get(passageKey(quote)) ?? 0}
+                  quote={quote}
+                />
               ))}
-            </div>
-          </li>
+            </p>
+            {claim.status === "unsupported" && (
+              <p className="doubt">
+                <strong>Unconfirmed.</strong> {claim.problems.join(" ")}
+              </p>
+            )}
+          </section>
         ))}
-      </ol>
+      </div>
+      {list.length > 0 && (
+        <ol className="references">
+          {list.map((item) => (
+            <Reference key={item.number} {...item} />
+          ))}
+        </ol>
+      )}
     </article>
   );
 }

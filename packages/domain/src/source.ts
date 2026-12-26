@@ -10,6 +10,8 @@ export const Source = z.object({
   id: z.string(),
   title: z.string(),
   url: z.url(),
+  /** The page a person reads, when it differs from the one fetched. */
+  webUrl: z.url().optional(),
   layer: Layer,
 });
 export type Source = z.infer<typeof Source>;

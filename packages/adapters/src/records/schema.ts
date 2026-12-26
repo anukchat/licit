@@ -1,4 +1,10 @@
-import { boolean, index, jsonb, pgTable, serial, text } from "drizzle-orm/pg-core";
+import { boolean, customType, index, jsonb, pgTable, serial, text } from "drizzle-orm/pg-core";
+
+const bytea = customType<{ data: Uint8Array; driverData: Buffer }>({
+  dataType: () => "bytea",
+  toDriver: (value) => Buffer.from(value),
+  fromDriver: (value) => new Uint8Array(value),
+});
 
 export const snapshots = pgTable(
   "snapshots",
@@ -37,3 +43,9 @@ export const entries = pgTable(
   },
   (table) => [index().on(table.matterId, table.seq)],
 );
+
+export const originals = pgTable("originals", {
+  snapshotId: text("snapshot_id").primaryKey(),
+  contentType: text("content_type").notNull(),
+  bytes: bytea().notNull(),
+});
