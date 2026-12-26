@@ -29,3 +29,8 @@ export function pieces(part: Part, id = "", context: string[] = []): Piece[] {
   }
   return found;
 }
+
+/** Whether a passage is the asked for one or sits under it. */
+export function within(id: string, wanted: string): boolean {
+  return id === wanted || (id.startsWith(wanted) && /^[/(]/.test(id.slice(wanted.length)));
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Part } from "./document.ts";
-import { pieces } from "./pieces.ts";
+import { pieces, within } from "./pieces.ts";
 
 const tree: Part = {
   kind: "document",
@@ -46,5 +46,15 @@ describe("context", () => {
       body: ["A long rule that stands on its own.", { kind: "paragraph", body: ["Child."] }],
     };
     expect(pieces(parent).at(-1)?.context).toEqual(["(a)"]);
+  });
+});
+
+describe("within", () => {
+  it("takes a section and what is under it, not its neighbours", () => {
+    expect(within("/s6041", "/s6041")).toBe(true);
+    expect(within("/s6041/a", "/s6041")).toBe(true);
+    expect(within("1.6041-1(a)", "1.6041-1")).toBe(true);
+    expect(within("/s6041A", "/s6041")).toBe(false);
+    expect(within("1.6041-10", "1.6041-1")).toBe(false);
   });
 });

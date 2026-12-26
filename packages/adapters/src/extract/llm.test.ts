@@ -35,4 +35,14 @@ describe("llmExtractor", () => {
   ])("fails when the model %s", async (_, reply) => {
     await expect(extractor(reply).extract(piece)).rejects.toThrow("no usable record");
   });
+
+  it("gives up on a model that takes too long", async () => {
+    const faux = fauxProvider();
+    faux.setResponses([() => new Promise<never>(() => {})]);
+    const models = createModels();
+    models.setProvider(faux.provider);
+    const { provider, id } = faux.getModel();
+    const slow = llmExtractor(models, { provider, modelId: id }, { timeoutMs: 20 });
+    await expect(slow.extract(piece)).rejects.toThrow("within 0.02 seconds");
+  });
 });
