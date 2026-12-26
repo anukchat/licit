@@ -66,7 +66,7 @@ export function provisionTools({ library, records, parser }: Provisions): Tool[]
           output: `${output}\nThis is not enacted or has no publisher page: it cannot be cited.`,
         };
       }
-      const paragraphs = [first.path.join(" > "), ...all.slice(0, 80).flatMap(paragraphsOf)];
+      const paragraphs = [first.path.join(" > "), ...all.slice(0, 80).map(paragraphOf)];
       const page = `<html><head></head><body><main>${paragraphs
         .map((text) => `<p>${escapeText(text)}</p>`)
         .join("")}</main></body></html>`;
@@ -93,8 +93,8 @@ export function provisionTools({ library, records, parser }: Provisions): Tool[]
   return [{ ...search, name: "search_library" }, read];
 }
 
-function paragraphsOf({ id, text, applies }: Passage) {
-  return [`${id}: ${text}`, ...(applies ? [`It ${applies}`] : [])];
+function paragraphOf({ id, text, applies }: Passage) {
+  return applies ? `${id}: ${text} It ${applies}` : `${id}: ${text}`;
 }
 
 const asAddress = (id: string) => (/^\/?us\//.test(id) ? `/${id.replace(/^\//, "")}` : undefined);
