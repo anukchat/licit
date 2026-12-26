@@ -1,0 +1,94 @@
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { parseEnv } from "node:util";
+
+export const PROVIDERS = [
+  { id: "anthropic", name: "Anthropic", key: "ANTHROPIC_API_KEY" },
+  { id: "openai", name: "OpenAI", key: "OPENAI_API_KEY" },
+  { id: "google", name: "Google Gemini", key: "GEMINI_API_KEY" },
+  { id: "openrouter", name: "OpenRouter", key: "OPENROUTER_API_KEY" },
+  { id: "freeai", name: "FreeAI", key: "FREEAI_API_KEY" },
+  { id: "groq", name: "Groq", key: "GROQ_API_KEY" },
+  { id: "xai", name: "xAI", key: "XAI_API_KEY" },
+  { id: "mistral", name: "Mistral", key: "MISTRAL_API_KEY" },
+  { id: "deepseek", name: "DeepSeek", key: "DEEPSEEK_API_KEY" },
+];
+
+export const BROWSER_KEY = "CLOAKBROWSER_LICENSE_KEY";
+const COMPUTER_IMAGE = "lecit-computer";
+const SECRETS = [...PROVIDERS.map((provider) => provider.key), BROWSER_KEY];
+
+export type Env = Record<string, string | undefined>;
+export type Cipher = { encrypt(text: string): string; decrypt(stored: string): string };
+
+export type Saved = { model?: string; computer?: boolean; secrets: Record<string, string> };
+
+export type Change = {
+  model: string;
+  computer: boolean;
+  /** Only the keys being replaced; an empty string removes the saved one. */
+  secrets: Record<string, string>;
+};
+
+export type View = {
+  model: string;
+  computer: boolean;
+  keys: Record<string, "saved" | "env" | undefined>;
+  providers: typeof PROVIDERS;
+  encrypted: boolean;
+  problem?: string | undefined;
+};
+
+export function readEnvFile(file: string): Env {
+  return existsSync(file) ? parseEnv(readFileSync(file, "utf8")) : {};
+}
+
+export function loadSaved(file: string): Saved {
+  return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : { secrets: {} };
+}
+
+export function applyChange(saved: Saved, change: Change, cipher: Cipher): Saved {
+  const secrets = { ...saved.secrets };
+  for (const [name, value] of Object.entries(change.secrets)) {
+    if (!SECRETS.includes(name)) continue;
+    if (value) secrets[name] = cipher.encrypt(value);
+    else delete secrets[name];
+  }
+  return { model: change.model, computer: change.computer, secrets };
+}
+
+export function writeSaved(file: string, saved: Saved) {
+  writeFileSync(file, JSON.stringify(saved, null, 2), { mode: 0o600 });
+}
+
+/** What a .env file says, in the shape of a change to the saved settings. */
+export function changeFromEnv(env: Env, current: View): Change {
+  const image = env.LECIT_COMPUTER_IMAGE;
+  return {
+    model: env.LECIT_MODEL || current.model,
+    computer: image === undefined ? current.computer : image !== "",
+    secrets: Object.fromEntries(SECRETS.flatMap((name) => (env[name] ? [[name, env[name]]] : []))),
+  };
+}
+
+/** Saved settings win over the environment the app started with. */
+export function serverEnv(base: Env, saved: Saved, cipher: Cipher): Env {
+  const env = { ...base };
+  if (saved.model) env.LECIT_MODEL = saved.model;
+  if (saved.computer !== undefined) {
+    env.LECIT_COMPUTER_IMAGE = saved.computer ? env.LECIT_COMPUTER_IMAGE || COMPUTER_IMAGE : "";
+  }
+  for (const [name, stored] of Object.entries(saved.secrets)) env[name] = cipher.decrypt(stored);
+  return env;
+}
+
+export function view(base: Env, saved: Saved, encrypted: boolean): View {
+  return {
+    model: saved.model ?? base.LECIT_MODEL ?? "",
+    computer: saved.computer ?? Boolean(base.LECIT_COMPUTER_IMAGE),
+    keys: Object.fromEntries(
+      SECRETS.map((name) => [name, saved.secrets[name] ? "saved" : base[name] ? "env" : undefined]),
+    ),
+    providers: PROVIDERS,
+    encrypted,
+  };
+}

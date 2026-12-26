@@ -19,6 +19,22 @@ await build({
 });
 await build({
   ...shared,
+  format: "cjs",
+  entryPoints: [join(import.meta.dirname, "src/preload.ts")],
+  outfile: join(out, "preload.cjs"),
+  external: ["electron"],
+});
+await build({
+  bundle: true,
+  format: "iife",
+  entryPoints: [join(import.meta.dirname, "src/page/settings.ts")],
+  outfile: join(out, "settings.js"),
+});
+for (const file of ["settings.html", "settings.css"]) {
+  await cp(join(import.meta.dirname, "src/page", file), join(out, file));
+}
+await build({
+  ...shared,
   entryPoints: [join(root, "apps/server/src/main.ts")],
   outfile: join(out, "server.mjs"),
   external: ["pg-native"],

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'"
+    />
+    <title>Settings</title>
+    <link rel="stylesheet" href="settings.css" />
+  </head>
+  <body>
+    <form id="form">
+      <p id="problem" role="alert" hidden></p>
+
+      <section>
+        <h2>Model</h2>
+        <label>Provider<select id="provider"></select></label>
+        <label>Model<input id="model" required spellcheck="false" placeholder="Model id" /></label>
+        <label>API key<input id="key" type="password" autocomplete="off" /></label>
+        <p class="hint">
+          <span id="key-hint"></span>
+          <button type="button" id="remove" class="link" hidden>Remove saved key</button>
+        </p>
+      </section>
+
+      <section>
+        <h2>Agent's computer</h2>
+        <label class="check">
+          <input id="computer" type="checkbox" />Give the agent its own browser and shell
+        </label>
+        <p class="hint">Needs Docker running and the lecit-computer image built.</p>
+        <label>CloakBrowser key<input id="browser-key" type="password" autocomplete="off" /></label>
+        <p class="hint" id="browser-hint"></p>
+      </section>
+
+      <footer>
+        <button type="button" id="import">Import from .env file…</button>
+        <button type="submit" id="save">Save and restart</button>
+      </footer>
+      <p class="hint" id="storage"></p>
+    </form>
+    <script src="settings.js"></script>
+  </body>
+</html>

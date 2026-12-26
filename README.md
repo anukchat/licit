@@ -21,7 +21,7 @@ pnpm desktop           # build and open
 pnpm desktop:dist      # installer for this OS in apps/desktop/release
 ```
 
-On first launch it asks for a model and key: they go in `settings.txt` in the app's data folder (**File > Settings File**), and the server log sits beside it. A `DATABASE_URL` there points it at your own Postgres. On macOS it keeps checking sources after the window closes, until you quit.
+`pnpm desktop` uses the `.env` file in the repository. **Settings** (Cmd or Ctrl + `,`) changes the model and keys, or imports them from a `.env` file; saved keys are encrypted with the system keychain and override the environment. Settings opens by itself when the app cannot start. The server log is `server.log` in the app's data folder. On macOS the app keeps checking sources after the window closes, until you quit.
 
 ## The agent's computer
 

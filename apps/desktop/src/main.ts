@@ -1,39 +1,66 @@
 import { once } from "node:events";
-import { createWriteStream, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { createWriteStream } from "node:fs";
 import { createServer } from "node:net";
 import { delimiter, join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
-import { parseEnv } from "node:util";
 import {
   app,
   BrowserWindow,
   dialog,
+  ipcMain,
   Menu,
+  type MenuItemConstructorOptions,
+  safeStorage,
   shell,
   type UtilityProcess,
   utilityProcess,
 } from "electron";
-
-const SETTINGS_TEMPLATE = `# Lecit settings. Save, then quit and reopen Lecit.
-# Name a model as provider/model and give that provider's key.
-# LECIT_MODEL=anthropic/<model-id>
-# ANTHROPIC_API_KEY=
-
-# Optional: the agent's own computer. Needs Docker and the lecit-computer image.
-# LECIT_COMPUTER_IMAGE=lecit-computer
-`;
+import {
+  applyChange,
+  type Change,
+  type Cipher,
+  changeFromEnv,
+  type Env,
+  loadSaved,
+  readEnvFile,
+  serverEnv,
+  type View,
+  view,
+  writeSaved,
+} from "./settings.ts";
 
 let server: UtilityProcess | undefined;
 let window: BrowserWindow | undefined;
+let settingsWindow: BrowserWindow | undefined;
 let url: string | undefined;
+let problem: string | undefined;
+let port: number | undefined;
 
 const bundled = (name: string) => join(import.meta.dirname, name);
+const settingsFile = () => join(app.getPath("userData"), "settings.json");
 
-function settingsFile() {
-  const file = join(app.getPath("userData"), "settings.txt");
-  if (!existsSync(file)) writeFileSync(file, SETTINGS_TEMPLATE, { mode: 0o600 });
-  return file;
+// Without a system keychain (some Linux setups) keys are stored as they are, in a private file.
+const cipher: Cipher = {
+  encrypt: (text) =>
+    safeStorage.isEncryptionAvailable()
+      ? `keychain:${safeStorage.encryptString(text).toString("base64")}`
+      : `plain:${text}`,
+  decrypt: (stored) =>
+    stored.startsWith("keychain:")
+      ? safeStorage.decryptString(Buffer.from(stored.slice("keychain:".length), "base64"))
+      : stored.slice("plain:".length),
+};
+
+/** The environment before saved settings: the shell's, plus the repository's .env in development. */
+function baseEnv(): Env {
+  const repository = app.isPackaged ? {} : readEnvFile(bundled("../../../.env"));
+  return { ...process.env, ...repository };
 }
+
+const currentView = (): View => ({
+  ...view(baseEnv(), loadSaved(settingsFile()), safeStorage.isEncryptionAvailable()),
+  problem,
+});
 
 async function freePort() {
   const probe = createServer().listen(0, "127.0.0.1");
@@ -46,18 +73,18 @@ async function freePort() {
 
 async function startServer() {
   const data = app.getPath("userData");
-  const port = await freePort();
+  port ??= await freePort();
+  const base = baseEnv();
   // Apps opened from the dock miss the shell's PATH, which is where Docker lives.
   const path = [process.env.PATH, "/usr/local/bin", "/opt/homebrew/bin"].join(delimiter);
   const env = {
-    ...process.env,
-    PATH: path,
     DATABASE_URL: `pglite:${join(data, "database")}`,
+    ...serverEnv(base, loadSaved(settingsFile()), cipher),
+    PATH: path,
     LECIT_DATA: data,
     LECIT_WEB: bundled("web"),
     LECIT_MIGRATIONS: bundled("migrations"),
     COPILOTKIT_TELEMETRY_DISABLED: "true",
-    ...parseEnv(readFileSync(settingsFile(), "utf8")),
     HOST: "127.0.0.1",
     PORT: String(port),
   };
@@ -112,16 +139,99 @@ function openWindow(origin: string) {
   void window.loadURL(origin);
 }
 
+async function stopServer() {
+  const child = server;
+  if (!child) return;
+  const { pid } = child;
+  const exited = once(child, "exit");
+  const force = setTimeout(() => pid && process.kill(pid, "SIGKILL"), 5000);
+  child.kill();
+  await exited;
+  clearTimeout(force);
+}
+
+/** Starts the server and shows the app, or the settings with the reason it could not. */
+async function launch() {
+  try {
+    url = await startServer();
+    problem = undefined;
+    if (window) await window.loadURL(url);
+    else openWindow(url);
+  } catch (error) {
+    url = undefined;
+    problem = error instanceof Error ? error.message : String(error);
+    window?.close();
+    openSettings();
+  }
+}
+
+function openSettings() {
+  if (settingsWindow) return settingsWindow.focus();
+  settingsWindow = new BrowserWindow({
+    width: 560,
+    height: 660,
+    title: "Settings",
+    autoHideMenuBar: true,
+    webPreferences: { preload: bundled("preload.cjs") },
+  });
+  settingsWindow.on("closed", () => {
+    settingsWindow = undefined;
+  });
+  void settingsWindow.loadFile(bundled("settings.html"));
+}
+
+async function save(change: Change) {
+  writeSaved(settingsFile(), applyChange(loadSaved(settingsFile()), change, cipher));
+  await stopServer();
+  await launch();
+  if (!problem) settingsWindow?.close();
+  return problem ? currentView() : undefined;
+}
+
+async function importEnv() {
+  const { filePaths } = await dialog.showOpenDialog({
+    message: "Choose a .env file",
+    properties: ["openFile", "showHiddenFiles"],
+  });
+  const [file] = filePaths;
+  return file ? save(changeFromEnv(readEnvFile(file), currentView())) : undefined;
+}
+
+// Only the settings page, loaded from the app's own files, may read or change settings.
+function handle<T>(channel: string, run: (input: T) => unknown) {
+  ipcMain.handle(channel, (event, input: T) => {
+    if (event.sender !== settingsWindow?.webContents) throw new Error("Not allowed.");
+    return run(input);
+  });
+}
+
 function setMenu() {
-  const settings = {
-    label: "Settings File…",
-    accelerator: "CmdOrCtrl+,",
-    click: () => void shell.openPath(settingsFile()),
+  const settings = { label: "Settings…", accelerator: "CmdOrCtrl+,", click: openSettings };
+  const mac: MenuItemConstructorOptions = {
+    label: app.name,
+    submenu: [
+      { role: "about" },
+      { type: "separator" },
+      settings,
+      { type: "separator" },
+      { role: "hide" },
+      { role: "hideOthers" },
+      { role: "unhide" },
+      { type: "separator" },
+      { role: "quit" },
+    ],
+  };
+  const file: MenuItemConstructorOptions = {
+    label: "File",
+    submenu:
+      process.platform === "darwin"
+        ? [{ role: "close" }]
+        : [settings, { role: "close" }, { role: "quit" }],
   };
   Menu.setApplicationMenu(
     Menu.buildFromTemplate([
-      ...(process.platform === "darwin" ? [{ role: "appMenu" as const }] : []),
-      { label: "File", submenu: [settings, { role: "close" }, { role: "quit" }] },
+      ...(process.platform === "darwin" ? [mac] : []),
+      file,
       { role: "editMenu" },
       { role: "viewMenu" },
       { role: "windowMenu" },
@@ -132,26 +242,19 @@ function setMenu() {
 async function start() {
   await app.whenReady();
   setMenu();
-  try {
-    url = await startServer();
-    openWindow(url);
-  } catch (error) {
-    const { response } = await dialog.showMessageBox({
-      type: "error",
-      message: "Lecit could not start",
-      detail: error instanceof Error ? error.message : String(error),
-      buttons: ["Open settings", "Quit"],
-    });
-    if (response === 0) await shell.openPath(settingsFile());
-    app.quit();
-  }
+  handle("settings:read", currentView);
+  handle("settings:save", save);
+  handle("settings:import", importEnv);
+  await launch();
 }
 
 // One process owns the embedded database, so a second launch only raises the first.
 if (app.requestSingleInstanceLock()) {
-  app.on("second-instance", () => window?.focus());
+  app.on("second-instance", () => (window ?? settingsWindow)?.focus());
   app.on("activate", () => {
-    if (!window && url) openWindow(url);
+    if (window) return;
+    if (url) openWindow(url);
+    else openSettings();
   });
   // Lecit keeps watching its sources after the window closes on macOS.
   app.on("window-all-closed", () => {
@@ -160,13 +263,7 @@ if (app.requestSingleInstanceLock()) {
   app.on("will-quit", (event) => {
     if (!server) return;
     event.preventDefault();
-    const { pid } = server;
-    const force = setTimeout(() => pid && process.kill(pid, "SIGKILL"), 5000);
-    server.once("exit", () => {
-      clearTimeout(force);
-      app.quit();
-    });
-    server.kill();
+    void stopServer().then(() => app.quit());
   });
   void start();
 } else {
