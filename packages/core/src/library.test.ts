@@ -74,3 +74,39 @@ describe("libraryAgent", () => {
     expect(output).toContain("Read an address to see it: /s1/");
   });
 });
+
+describe("reading what cites a changed law", () => {
+  it("says that an amount in what it cites has since been changed", async () => {
+    const regulation = {
+      ...passage("/r1", "File for $600 or more under section 6041."),
+      cites: ["/us/usc/t26/s6041"],
+    };
+    const changed: Library = {
+      ...library,
+      get: async (id) =>
+        id === "/r1"
+          ? { passage: regulation, under: [], citedBy: [], citedByTotal: 0 }
+          : {
+              under: [],
+              citedByTotal: 2,
+              citedBy: [
+                {
+                  id: "/pl/a",
+                  path: [],
+                  tags: ["amends"],
+                  text: "by striking “$600” and inserting “$2,000”",
+                  applies: "shall apply after 2025.",
+                },
+                { id: "/pl/b", path: [], tags: ["amends"], text: "is amended by adding tips" },
+              ],
+            },
+    };
+    const [, read] = libraryAgent(changed).tools;
+    const context = { sessionId: "s", signal: new AbortController().signal };
+    const output = (await read?.execute({ address: "/r1" }, context))?.output;
+    expect(output).toContain("Changed since, in what this cites:");
+    expect(output).toContain("/us/usc/t26/s6041 by /pl/a: by striking “$600”");
+    expect(output).toContain("It shall apply after 2025.");
+    expect(output).not.toContain("/pl/b");
+  });
+});

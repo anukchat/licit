@@ -7,7 +7,7 @@ import {
   type Tool,
 } from "@lecit/ports";
 import { z } from "zod";
-import { libraryAgent } from "./library.ts";
+import { changedSince, libraryAgent } from "./library.ts";
 import { refresh } from "./snapshots.ts";
 
 // Where a person can read each kind of address. What has no publisher page cannot be cited.
@@ -77,9 +77,15 @@ export function provisionTools({ library, records, parser }: Provisions): Tool[]
       const blocks = snapshot.blocks.map((block) => `${block.id}: ${block.text.slice(0, 1200)}`);
       // What cites it follows the blocks, so an amendment is never missed.
       const citing = output.slice(Math.max(0, output.indexOf("\nCited by ")));
+      const changed = at.startsWith("/us/usc/")
+        ? []
+        : await changedSince(library, [...new Set(all.flatMap((item) => item.cites))]);
+      const warning = changed.length
+        ? `Changed since, in what this cites (read those to cite them):\n${changed.join("\n")}\n`
+        : "";
       const head = `snapshot ${snapshot.id}\nCite these blocks with snapshotId "${snapshot.id}".`;
       return {
-        output: `${head}\n${blocks.join("\n").slice(0, 10_000)}${output.includes("\nCited by ") ? citing : ""}`,
+        output: `${warning}${head}\n${blocks.join("\n").slice(0, 10_000)}${output.includes("\nCited by ") ? citing : ""}`,
       };
     },
   });
