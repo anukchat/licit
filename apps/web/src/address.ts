@@ -12,11 +12,10 @@ export function addressLabel(address: string): string {
     if (!match) continue;
     const [all, first = "", second = ""] = match;
     const below = levels(address.slice(all.length));
-    const law = address.startsWith("/us/pl/");
-    const tail = law
-      ? below.map((part) => ` ${part.replace(/^s/, "§ ")}`).join("")
-      : below.map((part) => `(${part})`).join("");
-    return label(first, second) + tail;
+    // A public law's first level is its section; everything below is a paragraph.
+    const section = address.startsWith("/us/pl/") ? below.shift()?.replace(/^s/, "") : undefined;
+    const paragraphs = below.map((part) => `(${part})`).join("");
+    return `${label(first, second)}${section ? ` § ${section}` : ""}${paragraphs}`;
   }
   return address;
 }

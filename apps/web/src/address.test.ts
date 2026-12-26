@@ -6,6 +6,7 @@ describe("addressLabel", () => {
     ["/us/usc/t26/s6041/a", "26 U.S.C. § 6041(a)"],
     ["/us/cfr/t26/s1.6041-1/a/1", "26 CFR § 1.6041-1(a)(1)"],
     ["/us/pl/119/21/s70433", "Pub. L. 119-21 § 70433"],
+    ["/us/pl/119/21/s70433/a/1", "Pub. L. 119-21 § 70433(a)(1)"],
     ["something else", "something else"],
   ])("writes %s the way a lawyer does", (address, label) => {
     expect(addressLabel(address)).toBe(label);

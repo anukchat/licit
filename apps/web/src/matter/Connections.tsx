@@ -26,6 +26,11 @@ export function Connections() {
                 <ArrowDown size={13} aria-hidden /> relies on {addressLabel(address)}
               </p>
             ))}
+            {link.changes.map((address) => (
+              <p key={address} className="edge amended">
+                <ArrowDown size={13} aria-hidden /> changes {addressLabel(address)}
+              </p>
+            ))}
             {link.changedBy.map((change) => (
               <p key={change.address} className="edge amended">
                 <History size={13} aria-hidden /> changed by {addressLabel(change.address)}

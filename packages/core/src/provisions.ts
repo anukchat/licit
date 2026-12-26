@@ -96,7 +96,8 @@ export function provisionTools({ library, records, parser }: Provisions): Tool[]
 }
 
 function paragraphsOf({ id, text, applies }: Passage) {
-  return [`${id}: ${text}`, ...(applies ? [`It ${applies}`] : [])];
+  // One block, so citing an amendment cites the date it applies from as well.
+  return [applies ? `${id}: ${text} It ${applies}` : `${id}: ${text}`];
 }
 
 const asAddress = (id: string) => (/^\/?us\//.test(id) ? `/${id.replace(/^\//, "")}` : undefined);
