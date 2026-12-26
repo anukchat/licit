@@ -87,7 +87,10 @@ const loginSupported = () => app.isPackaged && process.platform !== "linux";
 const currentView = (): View => ({
   ...view(baseEnv(), loadSaved(settingsFile()), safeStorage.isEncryptionAvailable()),
   login: loginSupported() ? app.getLoginItemSettings().openAtLogin : undefined,
-  database: baseEnv().DATABASE_URL ? "Your own Postgres" : "Built in, in the app's data folder",
+  database:
+    baseEnv().DATABASE_URL || loadSaved(settingsFile()).secrets.DATABASE_URL
+      ? "Your own Postgres"
+      : "Built in, in the app's data folder",
   problem,
 });
 
@@ -109,6 +112,7 @@ async function startServer() {
     ...serverEnv(base, loadSaved(settingsFile()), cipher, microVm()),
     PATH: searchPath(),
     LECIT_DATA: data,
+    LECIT_MODELS: join(data, "models"),
     LECIT_WEB: bundled("web"),
     LECIT_MIGRATIONS: bundled("migrations"),
     COPILOTKIT_TELEMETRY_DISABLED: "true",

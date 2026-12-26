@@ -4,9 +4,11 @@ import type { Embedder } from "@lecit/ports";
 const ASKING = "Represent this sentence for searching relevant passages: ";
 
 /** An embedding model that runs on this machine; nothing read is sent anywhere. */
-export function localEmbedder(model = "Xenova/bge-small-en-v1.5"): Embedder {
+export function localEmbedder(model = "Xenova/bge-small-en-v1.5", cache?: string): Embedder {
   const load = async () => {
-    const { pipeline } = await import("@huggingface/transformers");
+    const { env, pipeline } = await import("@huggingface/transformers");
+    // The default is inside the package, which an installed app cannot write to.
+    if (cache) env.cacheDir = cache;
     return pipeline("feature-extraction", model, { dtype: "q8" });
   };
   let loaded: ReturnType<typeof load> | undefined;

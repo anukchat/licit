@@ -35,6 +35,8 @@ const Config = z.object({
   /** Set when the server runs outside the repository, as in the desktop app. */
   LECIT_WEB: z.string().default("apps/web/dist"),
   LECIT_MIGRATIONS: z.string().optional(),
+  /** Where the meaning model is downloaded to. */
+  LECIT_MODELS: z.string().optional(),
   /** Heartbeat: how often cited sources are checked for change. */
   LECIT_WATCH_CRON: z.string().default("0 * * * *"),
   /** Image of the agent's computer; unset runs without one. */

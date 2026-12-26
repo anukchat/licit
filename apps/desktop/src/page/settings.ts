@@ -21,12 +21,16 @@ const provider = find<HTMLSelectElement>("provider");
 const model = find<HTMLInputElement>("model-id");
 const key = find<HTMLInputElement>("key");
 const computer = find<HTMLInputElement>("use-computer");
+const library = find<HTMLInputElement>("use-library");
+const databaseUrl = find<HTMLInputElement>("database-url");
+const jevKey = find<HTMLInputElement>("jev-key");
+const removeDatabase = find<HTMLButtonElement>("remove-database");
 const browserKey = find<HTMLInputElement>("browser-key");
 const watch = find<HTMLSelectElement>("watch");
 const login = find<HTMLInputElement>("login");
 const remove = find<HTMLButtonElement>("remove");
 const tabs = document.querySelectorAll<HTMLButtonElement>("nav button");
-const EDITABLE = ["model", "computer", "monitoring"];
+const EDITABLE = ["model", "library", "computer", "monitoring"];
 const MACHINE: Record<Computer, string> = {
   ready: "Ready.",
   "no-docker": "Unavailable: Docker is not running. Lecit works without it.",
@@ -84,6 +88,16 @@ function show(next: View) {
   if (id) provider.value = id;
   model.value = rest.join("/");
   computer.checked = next.computer;
+  library.checked = next.library;
+  databaseUrl.value = "";
+  jevKey.value = "";
+  find("database-hint").textContent = next.keys.DATABASE_URL
+    ? "An address is set. Type to replace it."
+    : "Built in, unless you enter a postgres:// address.";
+  removeDatabase.hidden = next.keys.DATABASE_URL !== "saved";
+  find("jev-hint").textContent = next.keys.JEV_API_KEY
+    ? source("JEV_API_KEY")
+    : "Without a key, search results are not reordered or checked by Jev.";
   browserKey.value = "";
   find("browser-hint").textContent =
     next.keys[BROWSER_KEY] === undefined
@@ -133,6 +147,7 @@ function change(secrets: Record<string, string>): Change {
   return {
     model: `${provider.value}/${model.value.trim()}`,
     computer: computer.checked,
+    library: library.checked,
     watch: watch.value,
     secrets,
   };
@@ -156,6 +171,8 @@ form.addEventListener("submit", (event) => {
   const secrets: Record<string, string> = {};
   if (name && key.value.trim()) secrets[name] = key.value.trim();
   if (browserKey.value.trim()) secrets[BROWSER_KEY] = browserKey.value.trim();
+  if (databaseUrl.value.trim()) secrets.DATABASE_URL = databaseUrl.value.trim();
+  if (jevKey.value.trim()) secrets.JEV_API_KEY = jevKey.value.trim();
   void busy(() => lecit.save(change(secrets)));
 });
 
@@ -164,6 +181,10 @@ remove.addEventListener("click", () => {
   if (name) void busy(() => lecit.save(change({ [name]: "" })));
 });
 
+removeDatabase.addEventListener(
+  "click",
+  () => void busy(() => lecit.save(change({ DATABASE_URL: "" }))),
+);
 find("import").addEventListener("click", () => void busy(() => lecit.importEnv()));
 find("restart").addEventListener("click", () => void busy(() => lecit.restart()));
 find("download").addEventListener("click", () => {

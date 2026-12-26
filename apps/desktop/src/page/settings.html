@@ -13,6 +13,7 @@
     <nav aria-label="Settings sections">
       <button type="button" data-section="overview" aria-current="page">Overview</button>
       <button type="button" data-section="model">Model</button>
+      <button type="button" data-section="library">Law library</button>
       <button type="button" data-section="computer">Agent's computer</button>
       <button type="button" data-section="monitoring">Monitoring</button>
       <button type="button" data-section="general">General</button>
@@ -54,6 +55,26 @@
           </p>
         </div>
         <p class="hint" id="storage"></p>
+      </section>
+
+      <section id="library" hidden>
+        <h1>Law library</h1>
+        <div class="card">
+          <label class="check">
+            <input id="use-library" type="checkbox" />Let the agent search the law library
+          </label>
+          <label>Library database<input id="database-url" type="password" autocomplete="off" /></label>
+          <p class="hint">
+            <span id="database-hint"></span>
+            <button type="button" id="remove-database" class="link" hidden>Use the built-in one</button>
+          </p>
+          <label>Jev key<input id="jev-key" type="password" autocomplete="off" /></label>
+          <p class="hint" id="jev-hint"></p>
+        </div>
+        <p class="hint">
+          The built-in database starts with no law in it. Enter the address of a Postgres that holds
+          a loaded library. Your matters are then kept there too.
+        </p>
       </section>
 
       <section id="computer" hidden>

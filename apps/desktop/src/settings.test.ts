@@ -23,6 +23,7 @@ describe("desktop settings", () => {
       {
         model: "openai/b",
         computer: true,
+        library: true,
         watch: "0 3 * * *",
         secrets: { OPENAI_API_KEY: "sk", PATH: "/tmp" },
       },
@@ -34,6 +35,7 @@ describe("desktop settings", () => {
       OPENAI_API_KEY: "sk",
       LECIT_COMPUTER_IMAGE: "lecit-computer",
       LECIT_WATCH_CRON: "0 3 * * *",
+      LECIT_LIBRARY: "true",
     });
   });
 
@@ -52,6 +54,7 @@ describe("desktop settings", () => {
     const change = {
       model: "openai/b",
       computer: false,
+      library: false,
       watch: "0 * * * *",
       secrets: { OPENAI_API_KEY: "" },
     };
@@ -59,12 +62,13 @@ describe("desktop settings", () => {
   });
 
   it("imports only the settings it knows from a .env file", () => {
-    const env = { FREEAI_API_KEY: "f", DATABASE_URL: "postgres://x" };
+    const env = { FREEAI_API_KEY: "f", DATABASE_URL: "postgres://x", LECIT_LIBRARY: "true" };
     expect(changeFromEnv(env, view(base, empty, true))).toEqual({
       model: "anthropic/a",
       computer: false,
+      library: true,
       watch: "0 * * * *",
-      secrets: { FREEAI_API_KEY: "f" },
+      secrets: { FREEAI_API_KEY: "f", DATABASE_URL: "postgres://x" },
     });
   });
 });

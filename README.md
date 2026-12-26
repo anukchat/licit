@@ -23,6 +23,8 @@ pnpm desktop:dist      # installer for this OS in apps/desktop/release
 
 `pnpm desktop` uses the `.env` file in the repository. **Settings** (in the sidebar, or Cmd or Ctrl + `,`) shows what is running and changes the model, keys, the agent's computer and how often sources are checked, or imports them from a `.env` file; saved keys are encrypted with the system keychain and override the environment. Settings opens by itself when the app cannot start. The server log is `server.log` in the app's data folder. On macOS the app keeps checking sources after the window closes, until you quit.
 
+The law library is off by default. The built-in database starts empty, so to search a loaded library, turn it on under **Settings > Law library** and enter the address of the Postgres that holds it.
+
 ## The agent's computer
 
 The agent can have a machine of its own with a shell, files, a browser (agent-browser on Chromium, or CloakBrowser when `CLOAKBROWSER_LICENSE_KEY` is set) and the LiteParse document parser. Lecit works without it.

@@ -1,10 +1,15 @@
 appId: ai.lecit.desktop
 productName: Lecit
-# build.ts bundles every dependency into dist, so no node_modules are shipped.
+# build.ts bundles everything but the native add-ons, the only dependencies listed.
 files:
   - dist/**
   - package.json
-  - "!node_modules/**"
+  # Transformers carries its own copy of the web runtime.
+  - "!**/node_modules/onnxruntime-web/**"
+  - "!**/node_modules/onnxruntime-node/bin/napi-v*/!(${platform})/**"
+# The image library the model code loads needs its shared libraries as real files.
+asarUnpack:
+  - "**/node_modules/@img/**"
 directories:
   output: release
 extraResources:

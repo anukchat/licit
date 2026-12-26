@@ -12,9 +12,11 @@
     "dist": "pnpm build && electron-builder",
     "typecheck": "tsc -p tsconfig.json"
   },
-  "devDependencies": {
+  "dependencies": {
     "@huggingface/transformers": "4.3.2",
-    "@llamaindex/liteparse": "2.26.0",
+    "@llamaindex/liteparse": "2.26.0"
+  },
+  "devDependencies": {
     "electron": "45.8.2",
     "electron-builder": "26.18.0",
     "esbuild": "0.28.2",

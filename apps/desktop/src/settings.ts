@@ -14,6 +14,8 @@ export const PROVIDERS = [
 ];
 
 export const BROWSER_KEY = "CLOAKBROWSER_LICENSE_KEY";
+// A database URL can hold a password, so it is kept like a key.
+const OTHER_SECRETS = [BROWSER_KEY, "JEV_API_KEY", "DATABASE_URL"];
 export const DOCKER_IMAGE = "lecit-computer";
 export const PUBLISHED_IMAGE = "ghcr.io/anukchat/licit-computer:latest";
 
@@ -22,7 +24,9 @@ export function computerImage(wanted: string | undefined, msb: string | undefine
   if (!msb) return wanted || DOCKER_IMAGE;
   return !wanted || wanted === DOCKER_IMAGE ? PUBLISHED_IMAGE : wanted;
 }
-const SECRETS = [...PROVIDERS.map((provider) => provider.key), BROWSER_KEY];
+const SECRETS = [...PROVIDERS.map((provider) => provider.key), ...OTHER_SECRETS];
+
+const on = (value: string | undefined) => /^(true|1|yes|on)$/i.test(value ?? "");
 
 export type Env = Record<string, string | undefined>;
 export type Cipher = { encrypt(text: string): string; decrypt(stored: string): string };
@@ -36,6 +40,7 @@ export const SCHEDULES = [
 export type Saved = {
   model?: string;
   computer?: boolean;
+  library?: boolean;
   watch?: string;
   secrets: Record<string, string>;
 };
@@ -43,6 +48,7 @@ export type Saved = {
 export type Change = {
   model: string;
   computer: boolean;
+  library: boolean;
   watch: string;
   /** Only the keys being replaced; an empty string removes the saved one. */
   secrets: Record<string, string>;
@@ -51,6 +57,7 @@ export type Change = {
 export type View = {
   model: string;
   computer: boolean;
+  library: boolean;
   watch: string;
   schedules: typeof SCHEDULES;
   keys: Record<string, "saved" | "env" | undefined>;
@@ -77,8 +84,8 @@ export function applyChange(saved: Saved, change: Change, cipher: Cipher): Saved
     if (value) secrets[name] = cipher.encrypt(value);
     else delete secrets[name];
   }
-  const { model, computer, watch } = change;
-  return { model, computer, watch, secrets };
+  const { model, computer, library, watch } = change;
+  return { model, computer, library, watch, secrets };
 }
 
 export function writeSaved(file: string, saved: Saved) {
@@ -91,6 +98,7 @@ export function changeFromEnv(env: Env, current: View): Change {
   return {
     model: env.LECIT_MODEL || current.model,
     computer: image === undefined ? current.computer : image !== "",
+    library: env.LECIT_LIBRARY === undefined ? current.library : on(env.LECIT_LIBRARY),
     watch: env.LECIT_WATCH_CRON || current.watch,
     secrets: Object.fromEntries(SECRETS.flatMap((name) => (env[name] ? [[name, env[name]]] : []))),
   };
@@ -101,6 +109,7 @@ export function serverEnv(base: Env, saved: Saved, cipher: Cipher, msb?: string)
   const env: Env = { ...base, ...(msb && { LECIT_MSB: msb }) };
   if (saved.model) env.LECIT_MODEL = saved.model;
   if (saved.watch) env.LECIT_WATCH_CRON = saved.watch;
+  if (saved.library !== undefined) env.LECIT_LIBRARY = String(saved.library);
   const computer = saved.computer ?? Boolean(env.LECIT_COMPUTER_IMAGE);
   env.LECIT_COMPUTER_IMAGE = computer ? computerImage(env.LECIT_COMPUTER_IMAGE, env.LECIT_MSB) : "";
   for (const [name, stored] of Object.entries(saved.secrets)) env[name] = cipher.decrypt(stored);
@@ -111,6 +120,7 @@ export function view(base: Env, saved: Saved, encrypted: boolean): View {
   return {
     model: saved.model ?? base.LECIT_MODEL ?? "",
     computer: saved.computer ?? Boolean(base.LECIT_COMPUTER_IMAGE),
+    library: saved.library ?? on(base.LECIT_LIBRARY),
     watch: saved.watch ?? base.LECIT_WATCH_CRON ?? "0 * * * *",
     schedules: SCHEDULES,
     keys: Object.fromEntries(
