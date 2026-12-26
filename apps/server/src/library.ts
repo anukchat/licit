@@ -1,6 +1,6 @@
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, extname, join } from "node:path";
+import { basename, extname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { detect, piHost, readDocument } from "@lecit/adapters";
 import { judged, libraryAgent } from "@lecit/core";
@@ -35,7 +35,8 @@ const titleOf = (part: Part): string | undefined =>
     : part.body.flatMap((item) => (typeof item === "string" ? [] : [titleOf(item)])).find(Boolean);
 
 async function load(file: string) {
-  const bytes = await readFile(file);
+  // pnpm runs this from apps/server; a path means what it meant where the command was typed.
+  const bytes = await readFile(resolve(process.env.INIT_CWD ?? ".", file));
   const format = await detect(bytes);
   const read = await readDocument(bytes);
   const tree = format === "ecfr" ? nestNumbered(read).tree : read;
