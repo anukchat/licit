@@ -115,16 +115,18 @@ export function researchAgent(options: ResearchAgentOptions): Agent {
     repeatable: true,
     async execute({ claims }, { sessionId }) {
       const { cited, snapshots } = await resolve(claims);
-      const verified = verifyAnswer(cited, snapshots);
+      const asked = (await records.entries(sessionId))
+        .flatMap((entry) => (entry.type === "user" ? [entry.text] : []))
+        .join("\n");
+      const verified = verifyAnswer(cited, snapshots, asked);
       const checked = await Promise.all(verified.map(check));
       const createdAt = new Date().toISOString();
       await records.saveAnswer({ matterId: sessionId, claims: checked, createdAt });
       const failed = checked.filter((claim) => claim.status === "unsupported");
-      await updateMatter(records, sessionId, {
-        status: "answered",
-        ...(failed.length && { note: "Some statements could not be checked." }),
-      });
-      if (!failed.length) return { output: "Saved.", endTurn: true };
+      if (!failed.length) {
+        await updateMatter(records, sessionId, { status: "answered" });
+        return { output: "Saved.", endTurn: true };
+      }
       const lines = failed.map(
         (claim) =>
           `"${claim.text}" cited ${JSON.stringify(claim.citations)}: ${claim.problems.join(" ")}`,

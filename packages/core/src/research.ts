@@ -26,6 +26,11 @@ export type Research = {
   resume(): Promise<void>;
 };
 
+const STOPPED: Record<string, string> = {
+  time_limit: "It took too long and was stopped.",
+  turn_limit: "It took too many steps and was stopped.",
+};
+
 export function createResearch(options: ResearchOptions): Research {
   const { records, host } = options;
   const listeners = new Map<string, Set<(change: Change) => void>>();
@@ -44,6 +49,7 @@ export function createResearch(options: ResearchOptions): Research {
     const session = await records.session(matterId);
     if (!session) return;
     try {
+      const earlier = (await records.answer(matterId))?.createdAt;
       const turn = {
         sessionId: session.id,
         agent: session.agent,
@@ -57,8 +63,16 @@ export function createResearch(options: ResearchOptions): Research {
       await written;
       const matter = await records.matter(matterId);
       if (matter?.status === "researching") {
-        const note = outcome.status === "failed" ? outcome.reason : "Ended without an answer.";
-        await updateMatter(records, matterId, { status: "failed", note });
+        const answer = await records.answer(matterId);
+        const reason = outcome.status === "failed" ? outcome.reason : undefined;
+        const stopped = reason && (STOPPED[reason] ?? reason);
+        await updateMatter(
+          records,
+          matterId,
+          answer && answer.createdAt !== earlier
+            ? { status: "answered", note: "Some statements could not be checked." }
+            : { status: "failed", note: stopped ?? "Ended without an answer." },
+        );
       }
     } catch (error) {
       // The session stays open, so the next start sends the turn again.

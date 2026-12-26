@@ -41,14 +41,36 @@ describe("verifyAnswer", () => {
   });
 
   it("rejects an amount or year the cited text does not contain", () => {
-    const [checked] = verifyAnswer(
-      [claim("From 2027 the threshold is $5,000.", "B1", "B2")],
-      [law],
-    );
+    const [checked] = verifyAnswer([claim("In 2024 the threshold was $5,000.", "B1", "B2")], [law]);
     expect(checked?.problems).toEqual([
-      "2027 is not in the cited text.",
+      "2024 is not in the cited text.",
       "$5,000 is not in the cited text.",
     ]);
+  });
+
+  it("accepts a later year when the cited text applies to everything after a date", () => {
+    const statute = claim("For payments made in 2026, the threshold is $2,000.", "B1", "B2");
+    const [checked] = verifyAnswer([statute], [law]);
+    expect(checked?.status).toBe("supported");
+  });
+
+  it("accepts the user's own amount beside one the source states", () => {
+    const question = "I paid $1,500 for services. Do I file?";
+    const [checked] = verifyAnswer(
+      [claim("A payment of $1,500 is below the $2,000 threshold.", "B1")],
+      [law],
+      question,
+    );
+    expect(checked?.status).toBe("supported");
+  });
+
+  it("does not take the user's amount as evidence for itself", () => {
+    const [checked] = verifyAnswer(
+      [claim("The threshold is $1,500.", "B1")],
+      [law],
+      "Is the threshold $1,500?",
+    );
+    expect(checked?.problems).toEqual(["$1,500 is not in the cited text."]);
   });
 
   it("does not accept a longer amount as a shorter one", () => {

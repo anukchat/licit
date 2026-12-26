@@ -23,6 +23,8 @@ export type PiHostOptions = {
   model: ModelRef;
   /** Tool rounds one turn may take before it fails. */
   maxTurns?: number;
+  /** Wall-clock time one turn may take before it is stopped. */
+  turnMs?: number;
   /** Where shell and file tools run, for agents that ask for a computer. */
   computer?: ExecutionEnv;
 };
@@ -106,7 +108,16 @@ export function piHost(options: PiHostOptions): SessionHost {
       { type: "input", content: turn.input, requestId: turn.requestId },
       context,
     );
-    const settled = await submission.wait(context);
+    let late = false;
+    const timer = setTimeout(
+      () => {
+        late = true;
+        root.abort(context).catch(() => {});
+      },
+      options.turnMs ?? 10 * 60_000,
+    );
+    const settled = await submission.wait(context).finally(() => clearTimeout(timer));
+    if (late && settled.status !== "done") return { status: "failed", reason: "time_limit" };
     if (settled.status !== "done" || settled.type !== "input") {
       return { status: "failed", reason: settled.reason ?? "unanswered" };
     }

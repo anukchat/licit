@@ -6,7 +6,11 @@ import { mapRecords } from "./testing.ts";
 
 type Call = (name: string, args: unknown) => Promise<string>;
 
-function host(plan: (call: Call, input: string) => Promise<void>, tools: Tool[]): SessionHost {
+function host(
+  plan: (call: Call, input: string) => Promise<void>,
+  tools: Tool[],
+  stopped?: string,
+): SessionHost {
   return {
     harness: "scripted",
     async send({ sessionId, input }, onProgress) {
@@ -17,13 +21,18 @@ function host(plan: (call: Call, input: string) => Promise<void>, tools: Tool[])
         onProgress?.({ type: "tool", name, args });
         return (await tool.execute(tool.parameters.parse(args), context)).output;
       }, input);
+      if (stopped) return { status: "failed", reason: stopped };
       return { status: "done", text: "" };
     },
     close: async () => {},
   };
 }
 
-function setup(plan: (call: Call, input: string) => Promise<void>, supported = true) {
+function setup(
+  plan: (call: Call, input: string) => Promise<void>,
+  supported = true,
+  stopped?: string,
+) {
   const store = mapRecords();
   const checker: SupportChecker = { supports: async () => supported };
   const agent = researchAgent({
@@ -36,7 +45,7 @@ function setup(plan: (call: Call, input: string) => Promise<void>, supported = t
     },
     checker,
   });
-  const research = createResearch({ records: store, host: host(plan, agent.tools) });
+  const research = createResearch({ records: store, host: host(plan, agent.tools, stopped) });
   return { store, research };
 }
 
@@ -71,6 +80,36 @@ describe("research", () => {
     expect(await store.matter(matter.id)).toMatchObject({
       status: "answered",
       note: "Some statements could not be checked.",
+    });
+  });
+
+  it("keeps researching while the agent is still fixing its answer", async () => {
+    let during: string | undefined;
+    const { store, research } = setup(async (call) => {
+      await answerWith(call, "The threshold is $2,000.");
+      during = (await store.matter("m1"))?.status;
+    }, false);
+    await (await research.ask("Threshold?", { matterId: "m1", entryId: "u1" })).settled;
+    expect(during).toBe("researching");
+    expect(await store.matter("m1")).toMatchObject({ status: "answered" });
+  });
+
+  it("checks a claim against what the user told us", async () => {
+    const { store, research } = setup(async (call) => {
+      await answerWith(call, "A $1,500 payment is below the $2,000 threshold.");
+    });
+    const { matter, settled } = await research.ask("I paid $1,500. Do I file?");
+    await settled;
+    expect((await store.answer(matter.id))?.claims[0]).toMatchObject({ status: "supported" });
+  });
+
+  it("says in plain words why a turn was stopped", async () => {
+    const { store, research } = setup(async () => {}, true, "time_limit");
+    const { matter, settled } = await research.ask("What is the threshold?");
+    await settled;
+    expect(await store.matter(matter.id)).toMatchObject({
+      status: "failed",
+      note: "It took too long and was stopped.",
     });
   });
 
