@@ -19,6 +19,7 @@ import {
   applyChange,
   type Change,
   type Cipher,
+  COMPUTER_IMAGE,
   changeFromEnv,
   type Env,
   loadSaved,
@@ -28,6 +29,7 @@ import {
   view,
   writeSaved,
 } from "./settings.ts";
+import { readStatus } from "./status.ts";
 
 let server: UtilityProcess | undefined;
 let window: BrowserWindow | undefined;
@@ -57,8 +59,15 @@ function baseEnv(): Env {
   return { ...process.env, ...repository };
 }
 
+// Apps opened from the dock miss the shell's PATH, which is where Docker lives.
+const searchPath = () => [process.env.PATH, "/usr/local/bin", "/opt/homebrew/bin"].join(delimiter);
+
+const loginSupported = () => app.isPackaged && process.platform !== "linux";
+
 const currentView = (): View => ({
   ...view(baseEnv(), loadSaved(settingsFile()), safeStorage.isEncryptionAvailable()),
+  login: loginSupported() ? app.getLoginItemSettings().openAtLogin : undefined,
+  database: baseEnv().DATABASE_URL ? "Your own Postgres" : "Built in, in the app's data folder",
   problem,
 });
 
@@ -75,12 +84,10 @@ async function startServer() {
   const data = app.getPath("userData");
   port ??= await freePort();
   const base = baseEnv();
-  // Apps opened from the dock miss the shell's PATH, which is where Docker lives.
-  const path = [process.env.PATH, "/usr/local/bin", "/opt/homebrew/bin"].join(delimiter);
   const env = {
     DATABASE_URL: `pglite:${join(data, "database")}`,
     ...serverEnv(base, loadSaved(settingsFile()), cipher),
-    PATH: path,
+    PATH: searchPath(),
     LECIT_DATA: data,
     LECIT_WEB: bundled("web"),
     LECIT_MIGRATIONS: bundled("migrations"),
@@ -120,7 +127,13 @@ async function startServer() {
 }
 
 function openWindow(origin: string) {
-  window = new BrowserWindow({ width: 1280, height: 840, minWidth: 720, minHeight: 560 });
+  window = new BrowserWindow({
+    width: 1280,
+    height: 840,
+    minWidth: 720,
+    minHeight: 560,
+    webPreferences: { preload: bundled("app-preload.cjs") },
+  });
   const outside = (target: string) => {
     if (/^https?:/.test(target)) void shell.openExternal(target);
   };
@@ -168,8 +181,10 @@ async function launch() {
 function openSettings() {
   if (settingsWindow) return settingsWindow.focus();
   settingsWindow = new BrowserWindow({
-    width: 560,
-    height: 660,
+    width: 820,
+    height: 600,
+    minWidth: 640,
+    minHeight: 480,
     title: "Settings",
     autoHideMenuBar: true,
     webPreferences: { preload: bundled("preload.cjs") },
@@ -180,12 +195,15 @@ function openSettings() {
   void settingsWindow.loadFile(bundled("settings.html"));
 }
 
-async function save(change: Change) {
-  writeSaved(settingsFile(), applyChange(loadSaved(settingsFile()), change, cipher));
+async function restart() {
   await stopServer();
   await launch();
-  if (!problem) settingsWindow?.close();
-  return problem ? currentView() : undefined;
+  return currentView();
+}
+
+async function save(change: Change) {
+  writeSaved(settingsFile(), applyChange(loadSaved(settingsFile()), change, cipher));
+  return restart();
 }
 
 async function importEnv() {
@@ -199,7 +217,7 @@ async function importEnv() {
 
 // Only the settings page, loaded from the app's own files, may read or change settings.
 function handle<T>(channel: string, run: (input: T) => unknown) {
-  ipcMain.handle(channel, (event, input: T) => {
+  ipcMain.handle(`settings:${channel}`, (event, input: T) => {
     if (event.sender !== settingsWindow?.webContents) throw new Error("Not allowed.");
     return run(input);
   });
@@ -242,9 +260,28 @@ function setMenu() {
 async function start() {
   await app.whenReady();
   setMenu();
-  handle("settings:read", currentView);
-  handle("settings:save", save);
-  handle("settings:import", importEnv);
+  handle("read", currentView);
+  handle("status", () => {
+    const env = serverEnv(baseEnv(), loadSaved(settingsFile()), cipher);
+    return readStatus(url, env.LECIT_COMPUTER_IMAGE || COMPUTER_IMAGE, searchPath());
+  });
+  handle("save", save);
+  handle("import", importEnv);
+  handle("restart", restart);
+  handle("check", async () => {
+    if (!url) return false;
+    const headers = { "content-type": "application/json" };
+    const response = await fetch(`${url}/api/watch`, { method: "POST", headers, body: "{}" });
+    return response.ok;
+  });
+  handle("log", () => shell.openPath(join(app.getPath("userData"), "server.log")));
+  handle("data", () => shell.openPath(app.getPath("userData")));
+  handle("login", (openAtLogin: boolean) => {
+    if (loginSupported()) app.setLoginItemSettings({ openAtLogin });
+  });
+  ipcMain.handle("settings:open", (event) => {
+    if (event.sender === window?.webContents) openSettings();
+  });
   await launch();
 }
 

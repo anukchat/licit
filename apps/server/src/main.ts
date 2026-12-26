@@ -21,9 +21,19 @@ const models = modelsFor(model);
 
 const database = await openDatabase(config.DATABASE_URL);
 const records = await openPostgresRecords(database, config.LECIT_MIGRATIONS);
+// The agent can answer without its computer, so a missing Docker or image must not stop Lecit.
+async function startComputer(image: string) {
+  const machine = dockerComputer({ image, name: "lecit-computer" });
+  try {
+    await machine.start();
+    return machine;
+  } catch (error) {
+    console.warn("Running without the agent's computer:", error);
+  }
+}
+
 const image = config.LECIT_COMPUTER_IMAGE;
-const computer = image ? dockerComputer({ image, name: "lecit-computer" }) : undefined;
-await computer?.start();
+const computer = image ? await startComputer(image) : undefined;
 
 const { research, watch, host } = wire({
   computer: computer?.env,

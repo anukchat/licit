@@ -20,8 +20,11 @@ await build({
 await build({
   ...shared,
   format: "cjs",
-  entryPoints: [join(import.meta.dirname, "src/preload.ts")],
-  outfile: join(out, "preload.cjs"),
+  entryPoints: ["preload", "app-preload"].map((name) =>
+    join(import.meta.dirname, `src/${name}.ts`),
+  ),
+  outdir: out,
+  outExtension: { ".js": ".cjs" },
   external: ["electron"],
 });
 await build({

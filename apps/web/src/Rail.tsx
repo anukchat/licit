@@ -1,7 +1,10 @@
 import type { Matter } from "@lecit/domain";
-import { Eye, Menu, Plus, Scale } from "lucide-react";
+import { Eye, Menu, Plus, Scale, Settings } from "lucide-react";
 import { day, statusLabel } from "./format.ts";
 import { href, type Route } from "./useRoute.ts";
+
+// Set by the desktop app, which keeps settings in a window of its own.
+const desktop = (window as { lecit?: { openSettings(): void } }).lecit;
 
 type Props = {
   matters: Matter[] | undefined;
@@ -38,6 +41,11 @@ export function Rail({ matters, error, route, open, setOpen }: Props) {
         >
           <Eye size={16} aria-hidden /> Watches
         </a>
+        {desktop && (
+          <button type="button" className="item" onClick={() => desktop.openSettings()}>
+            <Settings size={16} aria-hidden /> Settings
+          </button>
+        )}
         <h2>Matters</h2>
         {error && <p className="problem">Cannot reach Lecit: {error}</p>}
         {matters?.length === 0 && <p className="quiet">Your questions will be kept here.</p>}

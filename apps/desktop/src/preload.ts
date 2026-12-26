@@ -1,7 +1,15 @@
 import { contextBridge, ipcRenderer } from "electron";
 
+const call = (channel: string, input?: unknown) => ipcRenderer.invoke(`settings:${channel}`, input);
+
 contextBridge.exposeInMainWorld("lecit", {
-  read: () => ipcRenderer.invoke("settings:read"),
-  save: (change: unknown) => ipcRenderer.invoke("settings:save", change),
-  importEnv: () => ipcRenderer.invoke("settings:import"),
+  read: () => call("read"),
+  status: () => call("status"),
+  save: (change: unknown) => call("save", change),
+  importEnv: () => call("import"),
+  checkNow: () => call("check"),
+  restart: () => call("restart"),
+  openLog: () => call("log"),
+  openData: () => call("data"),
+  setLogin: (open: boolean) => call("login", open),
 });

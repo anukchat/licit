@@ -1,29 +1,55 @@
 import type { Change, View } from "../settings.ts";
+import type { Computer, Status } from "../status.ts";
 
 declare const lecit: {
   read(): Promise<View>;
-  save(change: Change): Promise<View | undefined>;
+  status(): Promise<Status>;
+  save(change: Change): Promise<View>;
   importEnv(): Promise<View | undefined>;
+  checkNow(): Promise<boolean>;
+  restart(): Promise<View>;
+  openLog(): Promise<void>;
+  openData(): Promise<void>;
+  setLogin(open: boolean): Promise<void>;
 };
 
 const BROWSER_KEY = "CLOAKBROWSER_LICENSE_KEY";
 const find = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const form = find<HTMLFormElement>("form");
 const provider = find<HTMLSelectElement>("provider");
-const model = find<HTMLInputElement>("model");
+const model = find<HTMLInputElement>("model-id");
 const key = find<HTMLInputElement>("key");
-const computer = find<HTMLInputElement>("computer");
+const computer = find<HTMLInputElement>("use-computer");
 const browserKey = find<HTMLInputElement>("browser-key");
+const watch = find<HTMLSelectElement>("watch");
+const login = find<HTMLInputElement>("login");
 const remove = find<HTMLButtonElement>("remove");
+const tabs = document.querySelectorAll<HTMLButtonElement>("nav button");
+const EDITABLE = ["model", "computer", "monitoring"];
+const MACHINE: Record<Computer, string> = {
+  ready: "Docker and the computer image are ready.",
+  "no-docker": "Unavailable: Docker is not running. Lecit works without it.",
+  "no-image": "Unavailable: the lecit-computer image is not built. Lecit works without it.",
+};
 
 let current: View;
 
 const keyName = () => current.providers.find((item) => item.id === provider.value)?.key;
 
-function status(name: string | undefined) {
-  const source = name && current.keys[name];
-  if (source === "saved") return "A key is saved. Type to replace it.";
-  if (source === "env") return "A key is set in your environment. Type to override it.";
+function open(section: string) {
+  for (const tab of tabs) {
+    const chosen = tab.dataset.section === section;
+    if (chosen) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+    find(tab.dataset.section ?? "").hidden = !chosen;
+  }
+  find("footer").hidden = !EDITABLE.includes(section);
+}
+
+function source(name: string | undefined) {
+  const from = name && current.keys[name];
+  if (from === "saved") return "A key is saved. Type to replace it.";
+  if (from === "env") return "A key is set in your environment. Type to override it.";
   return name ? "No key yet." : "Set this provider's key in your environment.";
 }
 
@@ -31,8 +57,19 @@ function showKey() {
   const name = keyName();
   key.disabled = !name;
   key.value = "";
-  find("key-hint").textContent = status(name);
+  find("key-hint").textContent = source(name);
   remove.hidden = !name || current.keys[name] !== "saved";
+}
+
+async function showStatus() {
+  const status = await lecit.status();
+  find("state").textContent = status.running ? "Running" : "Stopped";
+  find("matters").textContent = String(status.matters);
+  find("sources").textContent = status.lastRead
+    ? `${status.sources}, last new version ${new Date(status.lastRead).toLocaleString()}`
+    : String(status.sources);
+  find("machine-hint").textContent = MACHINE[status.computer];
+  find("machine").textContent = current.computer ? MACHINE[status.computer] : "Turned off";
 }
 
 function show(next: View) {
@@ -48,7 +85,18 @@ function show(next: View) {
   find("browser-hint").textContent =
     next.keys[BROWSER_KEY] === undefined
       ? "Without a key the computer uses Chromium."
-      : status(BROWSER_KEY);
+      : source(BROWSER_KEY);
+  const schedules = next.schedules.map((item) => new Option(item.name, item.cron));
+  const custom = !next.schedules.some((item) => item.cron === next.watch);
+  watch.replaceChildren(
+    ...schedules,
+    ...(custom ? [new Option(`Custom (${next.watch})`, next.watch)] : []),
+  );
+  watch.value = next.watch;
+  find("current-model").textContent = next.model || "Not set";
+  find("database").textContent = next.database ?? "";
+  find("login-row").hidden = next.login === undefined;
+  login.checked = next.login ?? false;
   find("storage").textContent = next.encrypted
     ? "Saved keys are encrypted with your system keychain."
     : "No system keychain was found, so saved keys are kept in a file only you can read.";
@@ -56,15 +104,18 @@ function show(next: View) {
   problem.hidden = !next.problem;
   problem.textContent = next.problem ?? "";
   showKey();
+  void showStatus();
 }
 
 async function busy(work: () => Promise<View | undefined>) {
   const buttons = form.querySelectorAll("button");
   for (const button of buttons) button.disabled = true;
+  find("state").textContent = "Restarting…";
   find("save").textContent = "Restarting…";
   try {
     const next = await work();
     if (next) show(next);
+    else void showStatus();
   } catch (error) {
     const problem = find("problem");
     problem.hidden = false;
@@ -79,9 +130,12 @@ function change(secrets: Record<string, string>): Change {
   return {
     model: `${provider.value}/${model.value.trim()}`,
     computer: computer.checked,
+    watch: watch.value,
     secrets,
   };
 }
+
+for (const tab of tabs) tab.addEventListener("click", () => open(tab.dataset.section ?? ""));
 
 provider.addEventListener("change", () => {
   model.value = "";
@@ -90,6 +144,11 @@ provider.addEventListener("change", () => {
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
+  if (!model.value.trim()) {
+    open("model");
+    model.focus();
+    return;
+  }
   const name = keyName();
   const secrets: Record<string, string> = {};
   if (name && key.value.trim()) secrets[name] = key.value.trim();
@@ -103,5 +162,17 @@ remove.addEventListener("click", () => {
 });
 
 find("import").addEventListener("click", () => void busy(() => lecit.importEnv()));
+find("restart").addEventListener("click", () => void busy(() => lecit.restart()));
+find("open-log").addEventListener("click", () => void lecit.openLog());
+find("open-data").addEventListener("click", () => void lecit.openData());
+login.addEventListener("change", () => void lecit.setLogin(login.checked));
+find("check").addEventListener("click", async () => {
+  const started = await lecit.checkNow();
+  find("check-result").textContent = started ? "Check started." : "Lecit is not running.";
+});
 
-void lecit.read().then(show);
+void lecit.read().then((view) => {
+  show(view);
+  // Without a model there is nothing to look at yet, so start where it is set.
+  if (view.problem) open("model");
+});

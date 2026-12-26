@@ -20,7 +20,12 @@ describe("desktop settings", () => {
   it("stores keys encrypted and lets them win over the environment", () => {
     const saved = applyChange(
       empty,
-      { model: "openai/b", computer: true, secrets: { OPENAI_API_KEY: "sk", PATH: "/tmp" } },
+      {
+        model: "openai/b",
+        computer: true,
+        watch: "0 3 * * *",
+        secrets: { OPENAI_API_KEY: "sk", PATH: "/tmp" },
+      },
       cipher,
     );
     expect(saved.secrets).toEqual({ OPENAI_API_KEY: "locked:sk" });
@@ -28,13 +33,19 @@ describe("desktop settings", () => {
       LECIT_MODEL: "openai/b",
       OPENAI_API_KEY: "sk",
       LECIT_COMPUTER_IMAGE: "lecit-computer",
+      LECIT_WATCH_CRON: "0 3 * * *",
     });
   });
 
   it("never shows a key and removes one saved as empty", () => {
     const saved = { model: "openai/b", secrets: { OPENAI_API_KEY: "locked:sk" } };
     expect(JSON.stringify(view(base, saved, true))).not.toContain("sk");
-    const change = { model: "openai/b", computer: false, secrets: { OPENAI_API_KEY: "" } };
+    const change = {
+      model: "openai/b",
+      computer: false,
+      watch: "0 * * * *",
+      secrets: { OPENAI_API_KEY: "" },
+    };
     expect(applyChange(saved, change, cipher).secrets).toEqual({});
   });
 
@@ -43,6 +54,7 @@ describe("desktop settings", () => {
     expect(changeFromEnv(env, view(base, empty, true))).toEqual({
       model: "anthropic/a",
       computer: false,
+      watch: "0 * * * *",
       secrets: { FREEAI_API_KEY: "f" },
     });
   });
