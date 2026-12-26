@@ -10,6 +10,25 @@ const modelRef = z
 
 const Config = z.object({
   LECIT_MODEL: modelRef,
+  /** Lets the research agent read the library that `pnpm library load` filled. */
+  LECIT_LIBRARY: z.stringbool().default(false),
+  /** Search also by meaning, with a model that runs here (downloaded on first use). */
+  LECIT_MEANING: z.stringbool().default(true),
+  LECIT_EMBED_MODEL: z
+    .enum([
+      "Xenova/bge-small-en-v1.5",
+      "Xenova/bge-base-en-v1.5",
+      "Snowflake/snowflake-arctic-embed-m-v1.5",
+    ])
+    .default("Xenova/bge-small-en-v1.5"),
+  /** Search also with the law's likely words for a question, asked of LECIT_MODEL. */
+  LECIT_EXPAND: z.stringbool().default(false),
+  /** Off leaves the outline out of judged search, to measure what it adds. */
+  LECIT_OUTLINE: z.stringbool().default(true),
+  /** Trial: judged search also reads what the best sections cite and what cites them. */
+  LECIT_LINKS: z.stringbool().default(false),
+  /** Lets TypeSafe's Jev decision model order search results and check answers. */
+  JEV_API_KEY: z.string().optional(),
   /** A Postgres URL, or pglite:<directory> for an embedded database. */
   DATABASE_URL: z.string().default("postgres://lecit:lecit@127.0.0.1:5432/lecit"),
   LECIT_DATA: z.string().default("data"),

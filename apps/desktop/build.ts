@@ -40,7 +40,8 @@ await build({
   ...shared,
   entryPoints: [join(root, "apps/server/src/main.ts")],
   outfile: join(out, "server.mjs"),
-  external: ["pg-native"],
+  // Native add-ons cannot be bundled; they are resolved from node_modules.
+  external: ["pg-native", "@huggingface/transformers", "@llamaindex/liteparse"],
   // Some dependencies are CommonJS and call require() for Node built-ins.
   banner: {
     js: 'import { createRequire } from "node:module"; const require = createRequire(import.meta.url);',

@@ -4,9 +4,15 @@ import { researchAgent } from "./agent.ts";
 import { createResearch } from "./research.ts";
 import { mapRecords } from "./testing.ts";
 
+const REPLACING = [true, undefined, true] as const;
+
 type Call = (name: string, args: unknown) => Promise<string>;
 
-function host(plan: (call: Call, input: string) => Promise<void>, tools: Tool[]): SessionHost {
+function host(
+  plan: (call: Call, input: string) => Promise<void>,
+  tools: Tool[],
+  stopped?: string,
+): SessionHost {
   return {
     harness: "scripted",
     async send({ sessionId, input }, onProgress) {
@@ -17,26 +23,49 @@ function host(plan: (call: Call, input: string) => Promise<void>, tools: Tool[])
         onProgress?.({ type: "tool", name, args });
         return (await tool.execute(tool.parameters.parse(args), context)).output;
       }, input);
+      if (stopped) return { status: "failed", reason: stopped };
       return { status: "done", text: "" };
     },
     close: async () => {},
   };
 }
 
-function setup(plan: (call: Call, input: string) => Promise<void>, supported = true) {
+function setup(
+  plan: (call: Call, input: string) => Promise<void>,
+  supported = true,
+  stopped?: string,
+  replacing = false,
+) {
   const store = mapRecords();
-  const checker: SupportChecker = { supports: async () => supported };
+  const checker: SupportChecker = {
+    supports: async () => supported,
+    replaces: async () => true,
+  };
   const agent = researchAgent({
     records: store,
     catalogue: [{ id: "law", title: "Law", url: "https://example.test", layer: "statute" }],
     connector: { fetch: async () => ({ bytes: new Uint8Array(), contentType: "text/html" }) },
     parser: {
-      parse: async () => [{ id: "B1", text: "The threshold is $2,000." }],
+      parse: async () => [
+        {
+          id: "B1",
+          text: replacing ? "The threshold is $2,000 in 2026." : "The threshold is $2,000.",
+        },
+      ],
       annotate: async () => "",
     },
     checker,
+    amendments: async (figure) =>
+      replacing && figure === "$2,000"
+        ? [
+            {
+              text: "Section 1 is amended by striking ``$2,000'' and inserting ``$3,000''.",
+              applies: "shall apply to payments made after December 31, 2025.",
+            },
+          ]
+        : [],
   });
-  const research = createResearch({ records: store, host: host(plan, agent.tools) });
+  const research = createResearch({ records: store, host: host(plan, agent.tools, stopped) });
   return { store, research };
 }
 
@@ -72,6 +101,50 @@ describe("research", () => {
       status: "answered",
       note: "Some statements could not be checked.",
     });
+  });
+
+  it("keeps researching while the agent is still fixing its answer", async () => {
+    let during: string | undefined;
+    const { store, research } = setup(async (call) => {
+      await answerWith(call, "The threshold is $2,000.");
+      during = (await store.matter("m1"))?.status;
+    }, false);
+    await (await research.ask("Threshold?", { matterId: "m1", entryId: "u1" })).settled;
+    expect(during).toBe("researching");
+    expect(await store.matter("m1")).toMatchObject({ status: "answered" });
+  });
+
+  it("checks a claim against what the user told us", async () => {
+    const { store, research } = setup(async (call) => {
+      await answerWith(call, "A $1,500 payment is below the $2,000 threshold.");
+    });
+    const { matter, settled } = await research.ask("I paid $1,500. Do I file?");
+    await settled;
+    expect((await store.answer(matter.id))?.claims[0]).toMatchObject({ status: "supported" });
+  });
+
+  it("says in plain words why a turn was stopped", async () => {
+    const { store, research } = setup(async () => {}, true, "time_limit");
+    const { matter, settled } = await research.ask("What is the threshold?");
+    await settled;
+    expect(await store.matter(matter.id)).toMatchObject({
+      status: "failed",
+      note: "It took too long and was stopped.",
+    });
+  });
+
+  it("rejects an amount a later law replaced, when the model agrees it governs", async () => {
+    const { store, research } = setup(
+      async (call) => {
+        await answerWith(call, "The threshold is $2,000 in 2026.");
+      },
+      ...REPLACING,
+    );
+    const first = await research.ask("What is the threshold?");
+    await first.settled;
+    expect((await store.answer(first.matter.id))?.claims[0]?.problems).toEqual([
+      "A newer law changed $2,000 to $3,000 for payments after 2025.",
+    ]);
   });
 
   it("waits for the user, then continues in the same session", async () => {
@@ -192,5 +265,74 @@ describe("research", () => {
     expect(await store.original(quote?.snapshotId ?? "")).toMatchObject({
       contentType: "text/html",
     });
+  });
+});
+
+describe("research agent instructions", () => {
+  const options = {
+    records: mapRecords(),
+    catalogue: [],
+    connector: { fetch: async () => ({ bytes: new Uint8Array(), contentType: "text/html" }) },
+    parser: { parse: async () => [], annotate: async () => "" },
+    checker: { supports: async () => true, replaces: async () => false },
+  };
+  const library = {
+    put: async () => {},
+    search: async () => [],
+    get: async () => ({ under: [], citedBy: [], citedByTotal: 0 }),
+    sections: async () => [],
+  };
+
+  it("are about any question the library covers, not only the listed sources' subject", () => {
+    const { instructions } = researchAgent({ ...options, library });
+    expect(instructions).toContain("search_library");
+    expect(instructions).not.toContain("Form 1099");
+    expect(instructions).toContain("first claim answers the question");
+  });
+
+  it("stay with information returns when there is no library", () => {
+    expect(researchAgent(options).instructions).toContain("Form 1099");
+  });
+});
+
+describe("a turn", () => {
+  const scripted = (turn: (input: string, n: number) => Promise<void>) => {
+    const inputs: string[] = [];
+    const host: SessionHost = {
+      harness: "scripted",
+      async send({ input }) {
+        inputs.push(input);
+        await turn(input, inputs.length);
+        return { status: "done", text: "Which year?" };
+      },
+      close: async () => {},
+    };
+    return { host, inputs };
+  };
+
+  it("is told today's date, and the user's words are kept as they were typed", async () => {
+    const records = mapRecords();
+    const { host, inputs } = scripted(async () => {});
+    const research = createResearch({ records, host, today: () => "2026-12-26" });
+    const { matter, settled } = await research.ask("Must I file this year?");
+    await settled;
+    expect(inputs[0]).toBe("Must I file this year?\n\nToday is 2026-12-26.");
+    expect((await records.entries(matter.id))[0]).toMatchObject({ text: "Must I file this year?" });
+  });
+
+  it("is asked once more to use a tool when the model just replies in text", async () => {
+    const records = mapRecords();
+    let id = "";
+    const { host, inputs } = scripted(async (_, n) => {
+      const matter = await records.matter(id);
+      if (n === 2 && matter) await records.saveMatter({ ...matter, status: "needs_input" });
+    });
+    const research = createResearch({ records, host });
+    const started = await research.ask("q");
+    id = started.matter.id;
+    await started.settled;
+    expect(inputs).toHaveLength(2);
+    expect(inputs[1]).toContain("submit_answer");
+    expect((await records.matter(id))?.status).toBe("needs_input");
   });
 });

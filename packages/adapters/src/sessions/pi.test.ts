@@ -8,8 +8,10 @@ import {
   fauxToolCall,
 } from "@earendil-works/pi-ai/providers/faux";
 import { NodeExecutionEnv } from "@earendil-works/pi-durable/env/node";
+import { defineTool } from "@lecit/ports";
 import { describeSessionHost, type OpenHost, type Seen } from "@lecit/ports/testing";
 import { afterAll, describe, expect, it } from "vitest";
+import { z } from "zod";
 import { piHost } from "./pi.ts";
 
 const made: string[] = [];
@@ -46,6 +48,40 @@ const open: OpenHost = async (where, agents, script) => {
 };
 
 describeSessionHost("pi-durable", directory, open);
+
+describe("pi-durable time limit", () => {
+  it("stops a turn that runs too long", async () => {
+    const faux = fauxProvider();
+    faux.setResponses(
+      Array.from({ length: 1000 }, () =>
+        fauxAssistantMessage([fauxToolCall("wait", {})], { stopReason: "toolUse" }),
+      ),
+    );
+    const models = createModels();
+    models.setProvider(faux.provider);
+    const { provider, id } = faux.getModel();
+    const wait = defineTool({
+      name: "wait",
+      description: "Waits a moment.",
+      parameters: z.object({}),
+      repeatable: true,
+      execute: async () => {
+        await new Promise((done) => setTimeout(done, 50));
+        return { output: "ok" };
+      },
+    });
+    const host = piHost({
+      directory: directory(),
+      agents: { slow: { instructions: "Test.", tools: [wait] } },
+      models,
+      model: { provider, modelId: id },
+      turnMs: 150,
+    });
+    const turn = { sessionId: "s", agent: "slow", input: "go", requestId: "r" };
+    expect(await host.send(turn)).toEqual({ status: "failed", reason: "time_limit" });
+    await host.close();
+  });
+});
 
 describe("pi-durable with a computer", () => {
   it.each([
