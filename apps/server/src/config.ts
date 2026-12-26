@@ -26,6 +26,8 @@ export const config = z
     LECIT_EXPAND: z.stringbool().default(false),
     /** Off leaves the outline out of judged search, to measure what it adds. */
     LECIT_OUTLINE: z.stringbool().default(true),
+    /** Trial: judged search also reads what the best sections cite and what cites them. */
+    LECIT_LINKS: z.stringbool().default(false),
     /** Lets TypeSafe's Jev decision model order search results and check answers. */
     JEV_API_KEY: z.string().optional(),
     DATABASE_URL: z.string().default("postgres://lecit:lecit@127.0.0.1:5432/lecit"),

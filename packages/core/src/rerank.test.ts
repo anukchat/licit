@@ -79,4 +79,62 @@ describe("judged search", () => {
     expect(found.map((item) => item.id)).toEqual(["a", "b", "c"]);
     expect(failed).toHaveLength(1);
   });
+
+  const linked: Library = {
+    ...library,
+    search: async () => [passage("/us/usc/t26/s1"), passage("/us/usc/t26/s2")],
+    get: async (id) => ({
+      under:
+        id === "/us/usc/t26/s1"
+          ? [{ ...passage("/us/usc/t26/s1/a"), cites: ["/us/usc/t26/s7/b"] }]
+          : id === "/us/usc/t26/s7" || id === "/us/cfr/t26/s1.1-1"
+            ? [passage(`${id}/a`)]
+            : [],
+      citedBy:
+        id === "/us/usc/t26/s1"
+          ? [{ id: "/us/cfr/t26/s1.1-1/c", path: [], tags: [], text: "" }]
+          : [],
+      citedByTotal: 0,
+    }),
+  };
+  // Says yes to whatever passage is listed under an id ending in one of these.
+  const liking = (scores: Record<string, number>): Decider => ({
+    yes: async (input, questions) =>
+      Object.fromEntries(
+        Object.keys(questions).map((key) => {
+          const text = input.split(`[${key}] \n`)[1]?.split("\n")[0] ?? "";
+          return [key, scores[text] ?? 0.1];
+        }),
+      ),
+  });
+
+  it("follows what the best sections cite, and what cites them", async () => {
+    const decider = liking({
+      "/us/usc/t26/s1": 0.8,
+      "/us/usc/t26/s7/a": 0.9,
+      "/us/cfr/t26/s1.1-1/a": 0.7,
+    });
+    const found = await judged(linked, decider, { links: true }).search("q", { limit: 3 });
+    expect(found.map((item) => item.id)).toEqual([
+      "/us/usc/t26/s7/a",
+      "/us/usc/t26/s1",
+      "/us/cfr/t26/s1.1-1/a",
+    ]);
+  });
+
+  it("keeps the first ordering when the linked sections cannot be read", async () => {
+    const broken: Library = {
+      ...linked,
+      get: async () => {
+        throw new Error("gone");
+      },
+    };
+    const failed: unknown[] = [];
+    const found = await judged(broken, liking({ "/us/usc/t26/s2": 0.9 }), {
+      links: true,
+      onError: (error) => failed.push(error),
+    }).search("q", { limit: 2 });
+    expect(found.map((item) => item.id)).toEqual(["/us/usc/t26/s2", "/us/usc/t26/s1"]);
+    expect(failed).toHaveLength(1);
+  });
 });

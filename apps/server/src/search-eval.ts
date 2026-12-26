@@ -12,7 +12,9 @@ const sets: { tune: Case[]; heldOut: Case[]; fresh: Case[] } = JSON.parse(
 );
 const words = await openLibrary();
 const model = decider({ retries: 5 });
-const library = model ? judged(words, model, { outline: config.LECIT_OUTLINE }) : words;
+const library = model
+  ? judged(words, model, { outline: config.LECIT_OUTLINE, links: config.LECIT_LINKS })
+  : words;
 const search = config.LECIT_MEANING ? "Word and meaning search" : "Word search";
 const outline = model ? await words.sections() : [];
 const added = [

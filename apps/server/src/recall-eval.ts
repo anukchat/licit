@@ -23,7 +23,9 @@ const { questions } = z
 
 const words = await openLibrary();
 const model = decider({ retries: 5 });
-const library = model ? judged(words, model, { outline: config.LECIT_OUTLINE }) : words;
+const library = model
+  ? judged(words, model, { outline: config.LECIT_OUTLINE, links: config.LECIT_LINKS })
+  : words;
 
 // A section that was never loaded cannot be found, so it is left out and said.
 const held = new Map<string, boolean>();
