@@ -57,17 +57,16 @@ export function provisionTools({ library, records, parser }: Provisions): Tool[]
       const at = address.replace(/\/$/, "");
       const { passage, under } = await library.get(at);
       const all = [...(passage ? [passage] : []), ...under];
-      const { output, view } = await browse.execute({ address: at }, context);
+      const { output } = await browse.execute({ address: at }, context);
       const [first] = all;
       if (!first) return { output };
       const source = sourceOf(at, first.path.slice(-2).join(" > ") || at);
       if (!source || all.some((item) => item.tags.includes("proposed"))) {
         return {
           output: `${output}\nThis is not enacted or has no publisher page: it cannot be cited.`,
-          ...(view && { view }),
         };
       }
-      const paragraphs = [first.path.join(" > "), ...all.slice(0, 80).flatMap(paragraphsOf)];
+      const paragraphs = [first.path.join(" > "), ...all.slice(0, 80).map(paragraphOf)];
       const page = `<html><head></head><body><main>${paragraphs
         .map((text) => `<p>${escapeText(text)}</p>`)
         .join("")}</main></body></html>`;
@@ -86,7 +85,6 @@ export function provisionTools({ library, records, parser }: Provisions): Tool[]
         : "";
       const head = `snapshot ${snapshot.id}\nCite these blocks with snapshotId "${snapshot.id}".`;
       return {
-        ...(view && { view }),
         output: `${warning}${head}\n${blocks.join("\n").slice(0, 10_000)}${output.includes("\nCited by ") ? citing : ""}`,
       };
     },
@@ -95,9 +93,8 @@ export function provisionTools({ library, records, parser }: Provisions): Tool[]
   return [{ ...search, name: "search_library" }, read];
 }
 
-function paragraphsOf({ id, text, applies }: Passage) {
-  // One block, so citing an amendment cites the date it applies from as well.
-  return [applies ? `${id}: ${text} It ${applies}` : `${id}: ${text}`];
+function paragraphOf({ id, text, applies }: Passage) {
+  return applies ? `${id}: ${text} It ${applies}` : `${id}: ${text}`;
 }
 
 const asAddress = (id: string) => (/^\/?us\//.test(id) ? `/${id.replace(/^\//, "")}` : undefined);
