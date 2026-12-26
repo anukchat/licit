@@ -15,6 +15,7 @@ const passage = (id: string, text: string): Passage => ({
 const library: Library = {
   put: async () => {},
   search: async (query) => (query === "none" ? [] : [passage("/s1/a", "x".repeat(900))]),
+  sections: async () => [],
   get: async (id) =>
     id === "/nowhere"
       ? { under: [], citedBy: [], citedByTotal: 0 }

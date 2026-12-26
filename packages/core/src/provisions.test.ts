@@ -28,6 +28,7 @@ const found: Record<string, Passage> = {
 const library: Library = {
   put: async () => {},
   search: async () => [],
+  sections: async () => [],
   get: async (id) => ({
     ...(found[id] && { passage: found[id] }),
     under: [],

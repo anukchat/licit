@@ -13,9 +13,13 @@ export type Provision = {
   citedByTotal: number;
 };
 
+export type Section = { id: string; path: string[] };
+
 export type Library = {
   /** Stores a document's passages, replacing any it held before. */
   put(doc: string, passages: Passage[]): Promise<void>;
+  /** Every section of the codes held, with the headings above it and its own. */
+  sections(): Promise<Section[]>;
   search(query: string, options?: Search): Promise<Passage[]>;
   /** An address takes in everything under it. */
   get(id: string): Promise<Provision>;

@@ -78,6 +78,26 @@ export function describeLibrary(name: string, open: () => Promise<Library>): voi
       await library.put(`typo-${run}`, []);
     });
 
+    it("lists sections once each, with the headings that lead to them", async () => {
+      const at = `/us/usc/t99/s${run}`;
+      const headings = ["Title 99", "Returns", `§ ${run}. Payments`];
+      await library.put(`code-${run}`, [
+        {
+          ...passage("", "Pay.", { doc: `code-${run}` }),
+          id: `${at}/a`,
+          path: [...headings, "(a) In general"],
+        },
+        {
+          ...passage("", "More.", { doc: `code-${run}` }),
+          id: `${at}/b`,
+          path: [...headings, "(b) More"],
+        },
+      ]);
+      const found = (await library.sections()).filter((section) => section.id.includes(run));
+      expect(found).toEqual([{ id: at, path: headings }]);
+      await library.put(`code-${run}`, []);
+    });
+
     it("narrows by tag", async () => {
       expect(await ids("returns", { tag: "duty" })).toEqual(["/s1/a"]);
     });

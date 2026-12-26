@@ -115,6 +115,20 @@ export async function openPostgresLibrary(
       return unread.length;
     },
 
+    async sections() {
+      const section = sql<string>`substring(${passages.id} from '^/us/(?:usc|cfr)/t[0-9]+/s[^/]+')`;
+      const rows = await db
+        .selectDistinctOn([section], { id: section, path: passages.path })
+        .from(passages)
+        .where(sql`${section} is not null`)
+        .orderBy(section, asc(passages.seq));
+      // The headings stop at the section's own; what is inside it is for reading.
+      return rows.map(({ id, path }) => {
+        const own = path.findIndex((title) => title.startsWith("§"));
+        return { id, path: own < 0 ? path : path.slice(0, own + 1) };
+      });
+    },
+
     async search(query, options = {}) {
       const { limit = 10 } = options;
       const all = sql`plainto_tsquery('english', ${query})`;

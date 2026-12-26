@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { judged } from "@lecit/core";
+import { funnel, judged } from "@lecit/core";
 import { within } from "@lecit/domain";
 import { config } from "./config.ts";
 import { decider } from "./decider.ts";
@@ -14,10 +14,11 @@ const words = await openLibrary();
 const model = decider({ retries: 5 });
 const library = model ? judged(words, model) : words;
 const search = config.LECIT_MEANING ? "Word and meaning search" : "Word search";
+const outline = model ? await words.sections() : [];
 console.log(model ? `${search}, ordered by ${model.name}` : `${search} alone`);
 
 for (const name of ["tune", "heldOut", "fresh"] as const) {
-  let [found, reachable] = [0, 0];
+  let [found, reachable, outlined] = [0, 0, 0];
   for (const [query, section] of sets[name]) {
     const ids = (await library.search(query)).map((passage) => passage.id);
     const at = ids.findIndex((id) => within(id, section));
@@ -25,10 +26,13 @@ for (const name of ["tune", "heldOut", "fresh"] as const) {
     // What ordering could reach at best: the section among all the candidates.
     const candidates = await words.search(query, { limit: 60 });
     if (candidates.some((passage) => within(passage.id, section))) reachable++;
+    // Whether walking the law's outline alone arrives at the section.
+    const picked = model ? await funnel(query, outline, model) : [];
+    if (picked.some((id) => within(id, section))) outlined++;
     console.log(at < 0 ? "MISS" : `#${at + 1}`.padEnd(4), name, query);
   }
   console.log(
-    `${name}: ${found} of ${sets[name].length} in the first ten, ${reachable} among the sixty candidates`,
+    `${name}: ${found} of ${sets[name].length} in the first ten, ${reachable} among the sixty word candidates, ${outlined} reached by the outline`,
   );
 }
 await words.close();
