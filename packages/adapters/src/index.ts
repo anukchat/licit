@@ -1,5 +1,7 @@
+export * from "./checks/decision.ts";
 export * from "./checks/llm.ts";
 export * from "./computer/docker.ts";
+export * from "./decide/gemini.ts";
 export * from "./documents/html.ts";
 export * from "./documents/web.ts";
 export * from "./extract/llm.ts";

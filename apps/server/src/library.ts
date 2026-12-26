@@ -2,8 +2,8 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, extname, join } from "node:path";
 import { parseArgs } from "node:util";
-import { detect, openPostgresLibrary, piHost, readDocument } from "@lecit/adapters";
-import { libraryAgent } from "@lecit/core";
+import { detect, geminiDecider, openPostgresLibrary, piHost, readDocument } from "@lecit/adapters";
+import { judged, libraryAgent } from "@lecit/core";
 import { nestNumbered, type Part, passages } from "@lecit/domain";
 import { config } from "./config.ts";
 import { modelsFor } from "./models.ts";
@@ -22,7 +22,8 @@ const [command, ...rest] = positionals;
 if (!command || !rest.length) throw new Error(USAGE);
 
 const library = await openPostgresLibrary(config.DATABASE_URL);
-const agent = libraryAgent(library);
+const key = config.GEMINI_API_KEY;
+const agent = libraryAgent(key ? judged(library, geminiDecider({ apiKey: key })) : library);
 
 // A regulation file names its own title; bare numbers elsewhere mean nothing without being told.
 const titleOf = (part: Part): string | undefined =>

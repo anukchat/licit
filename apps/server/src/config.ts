@@ -13,6 +13,8 @@ export const config = z
     LECIT_MODEL: modelRef,
     /** Lets the research agent read the library that `pnpm library load` filled. */
     LECIT_LIBRARY: z.stringbool().default(false),
+    /** Lets Google's decision model order search results and check answers. */
+    GEMINI_API_KEY: z.string().optional(),
     DATABASE_URL: z.string().default("postgres://lecit:lecit@127.0.0.1:5432/lecit"),
     LECIT_DATA: z.string().default("data"),
     /** Heartbeat: how often cited sources are checked for change. */

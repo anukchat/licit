@@ -1,9 +1,16 @@
 import type { Models } from "@earendil-works/pi-ai/models";
 import type { ModelRef } from "@earendil-works/pi-durable";
 import type { ExecutionEnv } from "@earendil-works/pi-durable/env";
-import { htmlParser, llmChecker, piHost } from "@lecit/adapters";
-import { catalogue, createResearch, createWatch, RESEARCH_AGENT, researchAgent } from "@lecit/core";
-import type { Library, Records, SourceConnector } from "@lecit/ports";
+import { decisionChecker, htmlParser, llmChecker, piHost } from "@lecit/adapters";
+import {
+  catalogue,
+  createResearch,
+  createWatch,
+  judged,
+  RESEARCH_AGENT,
+  researchAgent,
+} from "@lecit/core";
+import type { Decider, Library, Records, SourceConnector } from "@lecit/ports";
 
 export type Parts = {
   records: Records;
@@ -13,17 +20,27 @@ export type Parts = {
   directory: string;
   computer?: ExecutionEnv | undefined;
   library?: Library | undefined;
+  decider?: Decider | undefined;
 };
 
 /** The one place that picks adapters. */
-export function wire({ records, connector, models, model, directory, computer, library }: Parts) {
+export function wire({
+  records,
+  connector,
+  models,
+  model,
+  directory,
+  computer,
+  library,
+  decider,
+}: Parts) {
   const reading = { records, connector, parser: htmlParser() };
   const agent = researchAgent({
     ...reading,
     catalogue,
-    checker: llmChecker(models, model),
+    checker: decider ? decisionChecker(decider) : llmChecker(models, model),
     computer: computer !== undefined,
-    ...(library && { library }),
+    ...(library && { library: decider ? judged(library, decider) : library }),
   });
   const agents = { [RESEARCH_AGENT]: agent };
   const host = piHost({ directory, agents, models, model, ...(computer && { computer }) });

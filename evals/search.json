@@ -1,0 +1,31 @@
+{
+  "note": "Everyday wording and the section that should come up. Written by Claude, not checked by a tax professional. Change ranking using only tune; report heldOut.",
+  "tune": [
+    ["information return for rent paid to a landlord", "/us/usc/t26/s6041"],
+    ["when do I have to report payments to a contractor", "/us/usc/t26/s6041"],
+    ["standard deduction amount", "/us/usc/t26/s63"],
+    ["tax credit for children", "/us/usc/t26/s24"],
+    ["gifts I can give each year without gift tax", "/us/usc/t26/s2503"],
+    ["selling stock at a loss and buying it back within 30 days", "/us/usc/t26/s1091"],
+    ["excluding gain from the sale of my home", "/us/usc/t26/s121"],
+    ["deducting business meals", "/us/usc/t26/s274"],
+    ["penalty for taking money out of a retirement plan early", "/us/usc/t26/s72"],
+    ["deducting a home office", "/us/usc/t26/s280A"],
+    ["who has to file an income tax return", "/us/usc/t26/s6012"],
+    ["penalty for paying tax late", "/us/usc/t26/s6651"]
+  ],
+  "heldOut": [
+    ["deduction for interest on my mortgage", "/us/usc/t26/s163"],
+    ["charitable donations deduction limit", "/us/usc/t26/s170"],
+    ["writing off equipment in the year I buy it", "/us/usc/t26/s179"],
+    ["self employment tax rate", "/us/usc/t26/s1401"],
+    ["health savings account contributions", "/us/usc/t26/s223"],
+    ["foreign earned income exclusion for americans abroad", "/us/usc/t26/s911"],
+    ["how long does the IRS have to audit my return", "/us/usc/t26/s6501"],
+    ["estimated tax payments by individuals", "/us/usc/t26/s6654"],
+    ["capital gains tax rates", "/us/usc/t26/s1"],
+    ["like kind exchange of real estate", "/us/usc/t26/s1031"],
+    ["medical expense deduction", "/us/usc/t26/s213"],
+    ["withholding tax from employee wages", "/us/usc/t26/s3402"]
+  ]
+}

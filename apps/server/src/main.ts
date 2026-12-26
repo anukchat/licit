@@ -4,6 +4,7 @@ import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import {
   dockerComputer,
+  geminiDecider,
   openPostgresLibrary,
   openPostgresRecords,
   pgBossScheduler,
@@ -26,8 +27,10 @@ await computer?.start();
 
 const library = config.LECIT_LIBRARY ? await openPostgresLibrary(config.DATABASE_URL) : undefined;
 
+const key = config.GEMINI_API_KEY;
 const { research, watch, host } = wire({
   library,
+  decider: key ? geminiDecider({ apiKey: key }) : undefined,
   computer: computer?.env,
   records,
   connector: webConnector(),

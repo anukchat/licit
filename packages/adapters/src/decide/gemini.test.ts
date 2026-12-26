@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import { geminiDecider } from "./gemini.ts";
+
+const reply = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
+
+describe("geminiDecider", () => {
+  it("asks yes or no questions and returns each probability", async () => {
+    let sent: { url: string; init: RequestInit } | undefined;
+    const decider = geminiDecider({
+      apiKey: "k",
+      fetch: async (url, init) => {
+        sent = { url: String(url), init: init ?? {} };
+        return reply({ answers: { a: { type: "noul", noul: 0.9, confidence: 0.8 } } });
+      },
+    });
+    expect(await decider.yes("Passage", { a: "Is it a rule?" })).toEqual({ a: 0.9 });
+    expect(sent?.url).toBe("https://generativelanguage.googleapis.com/v1beta/decisions");
+    expect(sent?.init.headers).toMatchObject({ "x-goog-api-key": "k" });
+    expect(JSON.parse(String(sent?.init.body))).toEqual({
+      model: "gemini-decision-2",
+      input: "Passage",
+      questions: { a: { type: "noul", instructions: "Is it a rule?" } },
+    });
+  });
+
+  it.each([
+    ["refuses", reply({ error: { message: "quota" } }, 429), "429"],
+    ["leaves a question out", reply({ answers: {} }), "no answer"],
+  ])("fails when the service %s", async (_, response, message) => {
+    const decider = geminiDecider({ apiKey: "k", fetch: async () => response });
+    await expect(decider.yes("x", { a: "?" })).rejects.toThrow(message);
+  });
+});

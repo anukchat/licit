@@ -17,6 +17,7 @@
     "eval": "pnpm --filter @lecit/server eval",
     "extract": "pnpm --filter @lecit/server extract",
     "library": "pnpm --filter @lecit/server library",
+    "eval:search": "pnpm --filter @lecit/server eval:search",
     "check:readers": "node --max-old-space-size=4096 packages/adapters/src/readers/check.ts"
   },
   "devDependencies": {
