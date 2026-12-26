@@ -55,7 +55,9 @@ export function describeSessionHost(name: string, directory: () => string, open:
     it("runs tools for the right session and reports them", async () => {
       const host = await open(directory(), agents(), echoThenAnswer);
       const seen: string[] = [];
-      const outcome = await host.send(turn("s1", "hi"), (progress) => seen.push(progress.name));
+      const outcome = await host.send(turn("s1", "hi"), (step) => {
+        if (step.type === "tool") seen.push(step.name);
+      });
       expect(outcome).toEqual({ status: "done", text: "s1:hi after 1" });
       expect(seen).toEqual(["echo"]);
       await host.close();

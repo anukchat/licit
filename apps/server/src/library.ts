@@ -62,7 +62,9 @@ async function ask(question: string) {
   const id = crypto.randomUUID();
   const outcome = await host.send(
     { sessionId: id, agent: "library", input: question, requestId: id },
-    ({ name, args }) => console.error(`> ${name} ${JSON.stringify(args)}`),
+    (step) => {
+      if (step.type === "tool") console.error(`> ${step.name} ${JSON.stringify(step.args)}`);
+    },
   );
   console.log(outcome.status === "done" ? outcome.text : `Failed: ${outcome.reason}`);
   await host.close();

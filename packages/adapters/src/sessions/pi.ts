@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { BACKGROUND_CONTEXT as context } from "@earendil-works/chord/context";
@@ -44,13 +45,16 @@ export function piHost(options: PiHostOptions): SessionHost {
         parameters: z.toJSONSchema(tool.parameters),
         replay: tool.repeatable ? "safe" : "unsafe",
         async execute(args, _api, { abortSignal }) {
-          for (const listener of session().listeners) {
-            listener({ type: "tool", name: tool.name, args });
-          }
+          const call = randomUUID();
+          const tell = (progress: Progress) => {
+            for (const listener of session().listeners) listener(progress);
+          };
+          tell({ type: "tool", call, name: tool.name, args });
           const result = await tool.execute(tool.parameters.parse(args), {
             sessionId,
             signal: abortSignal ?? new AbortController().signal,
           });
+          if (result.view) tell({ type: "result", call, view: result.view });
           return {
             output: [{ type: "text", text: result.output }],
             ...(result.endTurn && { control: { terminate: true } }),

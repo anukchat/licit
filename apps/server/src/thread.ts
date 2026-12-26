@@ -13,7 +13,11 @@ const asTool = (entry: Entry): Tool | undefined => {
     return { type: "tool", id: entry.id, name: "source_changed", args: {} };
 };
 
-const resultOf = (id: string) => ({ id: `${id}:result`, toolCallId: id, content: "done" });
+const resultOf = (id: string, view?: unknown) => ({
+  id: `${id}:result`,
+  toolCallId: id,
+  content: view ? JSON.stringify(view) : "done",
+});
 
 const callEvents = ({ id, name, args }: Tool): BaseEvent[] => [
   {
@@ -26,14 +30,18 @@ const callEvents = ({ id, name, args }: Tool): BaseEvent[] => [
   { type: EventType.TOOL_CALL_END, toolCallId: id },
 ];
 
-const resultEvent = (id: string): BaseEvent => {
-  const { id: messageId, toolCallId, content } = resultOf(id);
+const resultEvent = (call: string, view?: unknown): BaseEvent => {
+  const { id: messageId, toolCallId, content } = resultOf(call, view);
   return { type: EventType.TOOL_CALL_RESULT, messageId, toolCallId, content, role: "tool" };
 };
 
 /** A step stays open, shown as running, until the next one or the end of the turn. */
 function toMessages(entries: Entry[], running: boolean): Message[] {
-  return entries.flatMap((entry, index): Message[] => {
+  const views = new Map(
+    entries.flatMap((e) => (e.type === "result" ? [[e.call, e.view] as const] : [])),
+  );
+  const steps = entries.filter((entry) => entry.type !== "result");
+  return steps.flatMap((entry, index): Message[] => {
     if (entry.type === "user") return [{ id: entry.id, role: "user", content: entry.text }];
     const tool = asTool(entry) as Tool;
     const call: Message = {
@@ -47,8 +55,9 @@ function toMessages(entries: Entry[], running: boolean): Message[] {
         },
       ],
     };
-    const open = running && index === entries.length - 1;
-    return open ? [call] : [call, { role: "tool", ...resultOf(tool.id) }];
+    const view = views.get(tool.id);
+    const open = running && !view && index === steps.length - 1;
+    return open ? [call] : [call, { role: "tool", ...resultOf(tool.id, view) }];
   });
 }
 
@@ -82,6 +91,13 @@ export function follow({ records, research, threadId, runId, replay, begin }: Fo
     const show = (entry: Entry) => {
       if (sent.has(entry.id)) return;
       sent.add(entry.id);
+      if (entry.type === "result") {
+        if (open === entry.call) {
+          stream.next(resultEvent(entry.call, entry.view));
+          open = undefined;
+        }
+        return;
+      }
       const tool = asTool(entry);
       if (!tool) return;
       close();
@@ -116,7 +132,7 @@ export function follow({ records, research, threadId, runId, replay, begin }: Fo
         stream.next(await stateEvent(records, threadId));
         for (const entry of entries) sent.add(entry.id);
         const last = entries.at(-1);
-        if (running && last && asTool(last)) open = last.id;
+        if (running && last && last.type !== "result" && asTool(last)) open = last.id;
       }
     });
     then(async () => {
