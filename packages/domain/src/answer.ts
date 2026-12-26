@@ -7,13 +7,15 @@ export type Citation = z.infer<typeof Citation>;
 export const Claim = z.object({ text: z.string().min(1), citations: z.array(Citation) });
 export type Claim = z.infer<typeof Claim>;
 
-export type Quote = { snapshotId: string; blockId: string; text: string };
+export const Quote = z.object({ snapshotId: z.string(), blockId: z.string(), text: z.string() });
+export type Quote = z.infer<typeof Quote>;
 
-export type CheckedClaim = Claim & {
-  status: "supported" | "unsupported";
-  quotes: Quote[];
-  problems: string[];
-};
+export const CheckedClaim = Claim.extend({
+  status: z.enum(["supported", "unsupported"]),
+  quotes: z.array(Quote),
+  problems: z.array(z.string()),
+});
+export type CheckedClaim = z.infer<typeof CheckedClaim>;
 
 const AMOUNT_OR_YEAR = /\$\d[\d,]*(?:\.\d+)?|\b(?:19|20)\d{2}\b/g;
 
