@@ -1,8 +1,10 @@
 import type { Answer, Quote } from "@lecit/domain";
 import { Check, Copy, ShieldAlert, ShieldCheck } from "lucide-react";
 import { useState } from "react";
+import { quoteWords } from "../address.ts";
 import { asText, passageKey, passages } from "../citations.ts";
 import { layerLabel } from "../format.ts";
+import { Connections } from "./Connections.tsx";
 import { useMatter } from "./context.ts";
 
 function useSource(quote: Quote) {
@@ -16,6 +18,7 @@ function useSource(quote: Quote) {
 
 function Mark({ number, quote }: { number: number; quote: Quote }) {
   const { snapshot, active, show } = useSource(quote);
+  const words = quoteWords(quote.text);
   return (
     <sup className="mark">
       <button
@@ -28,7 +31,7 @@ function Mark({ number, quote }: { number: number; quote: Quote }) {
       </button>
       <span className="preview" role="tooltip">
         <strong>{snapshot?.title}</strong>
-        <span>“{quote.text.length > 220 ? `${quote.text.slice(0, 220)}…` : quote.text}”</span>
+        <span>“{words.length > 220 ? `${words.slice(0, 220)}…` : words}”</span>
       </span>
     </sup>
   );
@@ -42,7 +45,7 @@ function Reference({ number, quote }: { number: number; quote: Quote }) {
         <span className="number">{number}</span>
         <span className="layer">{snapshot && layerLabel[snapshot.layer]}</span>
         <span>{snapshot?.title}</span>
-        <span className="quiet excerpt">{quote.text}</span>
+        <span className="quiet excerpt">“{quoteWords(quote.text)}”</span>
       </button>
     </li>
   );
@@ -75,8 +78,9 @@ export function AnswerCard({ answer }: { answer: Answer }) {
         </button>
       </header>
       <div className="claims">
-        {answer.claims.map((claim) => (
+        {answer.claims.map((claim, index) => (
           <section key={claim.text} className={claim.status}>
+            {index < 2 && <h3>{index === 0 ? "Short answer" : "Why"}</h3>}
             <p>
               {claim.text}
               {claim.quotes.map((quote) => (
@@ -95,6 +99,7 @@ export function AnswerCard({ answer }: { answer: Answer }) {
           </section>
         ))}
       </div>
+      <Connections />
       {list.length > 0 && (
         <ol className="references">
           {list.map((item) => (

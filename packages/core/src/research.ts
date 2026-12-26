@@ -31,6 +31,12 @@ export type Research = {
 const NUDGE =
   "Your reply was not shown. Call submit_answer with cited claims, or ask_user if you need a fact from the user.";
 
+/** The question a plain-text reply ends on, if it ends on one. */
+const asked = (reply: string) => {
+  const last = reply.trim().split("\n").at(-1)?.trim() ?? "";
+  return last.endsWith("?") ? last : undefined;
+};
+
 const STOPPED: Record<string, string> = {
   time_limit: "It took too long and was stopped.",
   turn_limit: "It took too many steps and was stopped.",
@@ -56,13 +62,18 @@ export function createResearch(options: ResearchOptions): Research {
     try {
       const earlier = (await records.answer(matterId))?.createdAt;
       const send = (input: string, requestId: string) =>
-        host.send(
-          { sessionId: session.id, agent: session.agent, input, requestId },
-          ({ name, args }) => {
-            const entry: Entry = { type: "tool", id: crypto.randomUUID(), name, args };
-            written = written.then(() => record(matterId, entry)).catch(options.onError);
-          },
-        );
+        host.send({ sessionId: session.id, agent: session.agent, input, requestId }, (progress) => {
+          const entry: Entry =
+            progress.type === "tool"
+              ? {
+                  type: "tool",
+                  id: progress.call ?? crypto.randomUUID(),
+                  name: progress.name,
+                  args: progress.args,
+                }
+              : { ...progress, id: `${progress.call}:view` };
+          written = written.then(() => record(matterId, entry)).catch(options.onError);
+        });
       const dated = today ? `${session.input}\n\nToday is ${today()}.` : session.input;
       let outcome = await send(dated, session.requestId);
       const unheard = async () =>
@@ -72,6 +83,12 @@ export function createResearch(options: ResearchOptions): Research {
         outcome = await send(NUDGE, `${session.requestId}-nudge`);
       }
       await written;
+      const question = outcome.status === "done" && (await unheard()) && asked(outcome.text);
+      if (question) {
+        const call = { type: "tool" as const, id: crypto.randomUUID(), name: "ask_user" };
+        await record(matterId, { ...call, args: { question } });
+        await updateMatter(records, matterId, { status: "needs_input", note: question });
+      }
       const matter = await records.matter(matterId);
       if (matter?.status === "researching") {
         const answer = await records.answer(matterId);

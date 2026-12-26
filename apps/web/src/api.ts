@@ -11,7 +11,15 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   return response.json();
 }
 
+export type Shown = "page" | "pdf" | "text";
+
 export const api = {
+  original: async (snapshotId: string, mark: string) =>
+    (
+      await call<{ kind: Shown }>(
+        `/api/snapshots/${encodeURIComponent(snapshotId)}/original?mark=${mark}`,
+      )
+    ).kind,
   matters: () => call<Matter[]>("/api/matters"),
   matter: (id: string) => call<MatterView | undefined>(`/api/matters/${id}`),
   sources: () => call<WatchedSource[]>("/api/sources"),

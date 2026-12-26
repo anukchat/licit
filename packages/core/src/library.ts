@@ -77,7 +77,15 @@ export function libraryAgent(library: Library): Agent {
         ({ id, tags, path, text }) =>
           `${id} [${tags.join(",")}] ${heading(path)}\n  ${clip(text, 200)}`,
       );
-      return { output: lines.join("\n") || "No match. Try fewer or different words." };
+      const items = found.map(({ id, tags, path }) => ({
+        address: id,
+        heading: heading(path),
+        tags,
+      }));
+      return {
+        output: lines.join("\n") || "No match. Try fewer or different words.",
+        view: { kind: "matches", items },
+      };
     },
   });
 
@@ -109,7 +117,25 @@ export function libraryAgent(library: Library): Agent {
         cites.length && `Cites: ${clip(cites.join(" "), 1500)}`,
         found.citedByTotal && `Cited by ${found.citedByTotal}, such as:\n${citedBy.join("\n")}`,
       ];
-      return { output: output.filter(Boolean).join("\n") };
+      const changedBy = found.citedBy
+        .filter((by) => by.tags.includes("amends") && !by.tags.includes("proposed"))
+        .slice(0, 4)
+        .map(({ id, path, applies }) => ({
+          address: id,
+          heading: heading(path),
+          ...(applies && { applies: clip(applies, 200) }),
+        }));
+      return {
+        output: output.filter(Boolean).join("\n"),
+        view: {
+          kind: "provision",
+          address: address.replace(/\/$/, ""),
+          heading: all[0] ? heading(all[0].path) : "",
+          excerpt: clip(all.map((item) => item.text).join(" "), 320),
+          cites: cites.slice(0, 12),
+          changedBy,
+        },
+      };
     },
   });
 

@@ -147,6 +147,26 @@ describe("research", () => {
     ]);
   });
 
+  it("shows a question the model typed instead of asking with its tool", async () => {
+    const { store } = setup(async () => {});
+    const host: SessionHost = {
+      harness: "scripted",
+      send: async () => ({ status: "done", text: "I need one fact.\nWhich tax year was it?" }),
+      close: async () => {},
+    };
+    const research = createResearch({ records: store, host });
+    const { matter, settled } = await research.ask("Do I file?");
+    await settled;
+    expect(await store.matter(matter.id)).toMatchObject({
+      status: "needs_input",
+      note: "Which tax year was it?",
+    });
+    expect((await store.entries(matter.id)).at(-1)).toMatchObject({
+      name: "ask_user",
+      args: { question: "Which tax year was it?" },
+    });
+  });
+
   it("waits for the user, then continues in the same session", async () => {
     const inputs: string[] = [];
     const { store, research } = setup(async (call, input) => {

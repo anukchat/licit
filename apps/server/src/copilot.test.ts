@@ -110,3 +110,44 @@ describe("the agent over AG-UI", () => {
     expect(response.headers.get("access-control-allow-origin")).toBeNull();
   });
 });
+
+describe("what a step found", () => {
+  it("is sent to the screen as the step's result, live and on replay", async () => {
+    const view = { kind: "matches" as const, items: [] };
+    const host: SessionHost = {
+      harness: "scripted",
+      async send(_, onProgress) {
+        onProgress?.({ type: "tool", call: "c1", name: "search_library", args: {} });
+        onProgress?.({ type: "result", call: "c1", view });
+        return { status: "failed", reason: "no model" };
+      },
+      close: async () => {},
+    };
+    const records = memoryRecords();
+    const research = createResearch({ records, host });
+    const app = createApp({ records, research, catalogue: [], checkNow: async () => {} });
+    const threadId = crypto.randomUUID();
+    const call = async (route: string, messages: unknown[]) =>
+      events(
+        await app.request(`/api/copilotkit/agent/research/${route}`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({
+            threadId,
+            runId: crypto.randomUUID(),
+            messages,
+            tools: [],
+            context: [],
+            state: {},
+            forwardedProps: {},
+          }),
+        }),
+      );
+    const live = await call("run", [user("Do I file?")]);
+    const results = live.filter((event) => event.type === "TOOL_CALL_RESULT");
+    expect(results).toMatchObject([{ toolCallId: "c1", content: JSON.stringify(view) }]);
+    const replay = await call("connect", []);
+    const messages = replay.find((event) => event.type === "MESSAGES_SNAPSHOT").messages;
+    expect(messages.at(-1)).toMatchObject({ role: "tool", content: JSON.stringify(view) });
+  });
+});

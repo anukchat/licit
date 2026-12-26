@@ -347,3 +347,95 @@
 [data-testid="copilot-add-menu-button"] {
   display: none;
 }
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  background: var(--surface);
+  margin-block: 0.4rem;
+  overflow: hidden;
+  font-size: 0.86rem;
+}
+.card header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.8rem;
+}
+.card header .count,
+.card header .spin {
+  margin-left: auto;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.card ul {
+  border-top: 1px solid var(--line);
+  margin: 0;
+  padding: 0.3rem 0.8rem;
+  list-style: none;
+}
+.card li {
+  display: flex;
+  gap: 0.6rem;
+  padding-block: 0.15rem;
+}
+.cite {
+  font: 600 0.86rem var(--serif);
+  white-space: nowrap;
+}
+.card-title {
+  padding-inline: 0.8rem;
+  font: 600 0.95rem var(--serif);
+}
+.card .excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  padding: 0.2rem 0.8rem 0.6rem;
+  color: var(--ink-soft);
+  font-family: var(--serif);
+}
+.changed-by {
+  display: flex;
+  gap: 0.5rem;
+  border-top: 1px solid var(--line);
+  background: #fdf0c4;
+  color: #171b25;
+  padding: 0.45rem 0.8rem;
+}
+.claims h3,
+.connections h3 {
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.connections {
+  border-top: 1px solid var(--line);
+  padding: 0.8rem 1rem;
+}
+.connections ol {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.node-card {
+  display: flex;
+  gap: 0.6rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand);
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+}
+.edge {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0 0.2rem 1rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.edge.amended {
+  color: #a86f00;
+}

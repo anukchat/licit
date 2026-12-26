@@ -49,7 +49,9 @@ const STYLE = `<style>
   .lecit-cited { background: #fdf0c4 !important; color: #171b25 !important; box-shadow: -4px 0 0 #d69e00; }
   .lecit-cited:target { background: #ffe27a !important; outline: 2px solid #d69e00; }
   [id^="lecit-"] { scroll-margin-top: 30vh; }
-  body { padding: 1rem 1.5rem; }
+  body { padding: 1rem 1.5rem; line-height: 1.55; }
+  .indent-1 { margin-left: 1.5rem; } .indent-2 { margin-left: 3rem; }
+  .indent-3 { margin-left: 4.5rem; } .indent-4 { margin-left: 6rem; }
   pre { white-space: pre-wrap; }
 </style>`;
 

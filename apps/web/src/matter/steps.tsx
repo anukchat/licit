@@ -13,6 +13,7 @@ import type { ReactNode } from "react";
 import { z } from "zod";
 import { AnswerCard } from "./AnswerCard.tsx";
 import { useMatter } from "./context.ts";
+import { useLawRenderers } from "./LawCards.tsx";
 import { Question } from "./Question.tsx";
 
 type StepProps = { icon: ReactNode; running: boolean; children: ReactNode };
@@ -48,6 +49,7 @@ function Submitted({ callId, running }: { callId: string; running: boolean }) {
 }
 
 export function useStepRenderers() {
+  useLawRenderers();
   useRenderTool({
     name: "list_sources",
     parameters: z.object({}),
@@ -110,7 +112,9 @@ export function useStepRenderers() {
     group: false,
     render: ({ name, status }) => (
       <Step icon={<Terminal size={15} />} running={status !== "complete"}>
-        Used its computer: {name}
+        {["bash", "read", "write", "edit"].includes(name)
+          ? "Used its computer"
+          : "Worked on a step"}
       </Step>
     ),
   });

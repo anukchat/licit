@@ -111,3 +111,31 @@ describe("reading what cites a changed law", () => {
     expect(output).not.toContain("/pl/b");
   });
 });
+
+describe("what a screen is given to draw", () => {
+  const view = async (name: string, args: unknown) => {
+    const tool = libraryAgent(library).tools.find((item) => item.name === name);
+    const context = { sessionId: "s", signal: new AbortController().signal };
+    return (await tool?.execute(args, context))?.view;
+  };
+
+  it("lists the matches by address and heading", async () => {
+    expect(await view("search", { words: "returns" })).toEqual({
+      kind: "matches",
+      items: [{ address: "/s1/a", heading: "Information at source", tags: ["duty"] }],
+    });
+  });
+
+  it("links a provision to what it cites and what changes it", async () => {
+    expect(await view("read", { address: "/s1" })).toEqual({
+      kind: "provision",
+      address: "/s1",
+      heading: "Information at source",
+      excerpt: "Payors shall file.",
+      cites: ["/us/usc/t26/s6042"],
+      changedBy: [
+        { address: "/r1", heading: "Return of information", applies: "shall apply after 2025." },
+      ],
+    });
+  });
+});
