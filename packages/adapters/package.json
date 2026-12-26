@@ -1,0 +1,12 @@
+{
+  "name": "@lecit/adapters",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@lecit/domain": "workspace:*",
+    "@lecit/ports": "workspace:*"
+  }
+}
