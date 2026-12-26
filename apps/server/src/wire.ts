@@ -45,6 +45,7 @@ export function wire({
   const agents = { [RESEARCH_AGENT]: agent };
   const host = piHost({ directory, agents, models, model, ...(computer && { computer }) });
   const research = createResearch({
+    today: () => new Date().toISOString().slice(0, 10),
     records,
     host,
     onError: (error) => console.error(error),

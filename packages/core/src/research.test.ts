@@ -294,3 +294,45 @@ describe("research agent instructions", () => {
     expect(researchAgent(options).instructions).toContain("Form 1099");
   });
 });
+
+describe("a turn", () => {
+  const scripted = (turn: (input: string, n: number) => Promise<void>) => {
+    const inputs: string[] = [];
+    const host: SessionHost = {
+      harness: "scripted",
+      async send({ input }) {
+        inputs.push(input);
+        await turn(input, inputs.length);
+        return { status: "done", text: "Which year?" };
+      },
+      close: async () => {},
+    };
+    return { host, inputs };
+  };
+
+  it("is told today's date, and the user's words are kept as they were typed", async () => {
+    const records = mapRecords();
+    const { host, inputs } = scripted(async () => {});
+    const research = createResearch({ records, host, today: () => "2026-12-26" });
+    const { matter, settled } = await research.ask("Must I file this year?");
+    await settled;
+    expect(inputs[0]).toBe("Must I file this year?\n\nToday is 2026-12-26.");
+    expect((await records.entries(matter.id))[0]).toMatchObject({ text: "Must I file this year?" });
+  });
+
+  it("is asked once more to use a tool when the model just replies in text", async () => {
+    const records = mapRecords();
+    let id = "";
+    const { host, inputs } = scripted(async (_, n) => {
+      const matter = await records.matter(id);
+      if (n === 2 && matter) await records.saveMatter({ ...matter, status: "needs_input" });
+    });
+    const research = createResearch({ records, host });
+    const started = await research.ask("q");
+    id = started.matter.id;
+    await started.settled;
+    expect(inputs).toHaveLength(2);
+    expect(inputs[1]).toContain("submit_answer");
+    expect((await records.matter(id))?.status).toBe("needs_input");
+  });
+});

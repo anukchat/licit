@@ -8,6 +8,7 @@ export type ResearchOptions = {
   records: Records;
   host: SessionHost;
   onError?: (error: unknown) => void;
+  today?: () => string;
 };
 
 export type Started = { matter: Matter; settled: Promise<void> };
@@ -26,13 +27,17 @@ export type Research = {
   resume(): Promise<void>;
 };
 
+// A model sometimes writes its reply instead of calling a tool, and nobody would see it.
+const NUDGE =
+  "Your reply was not shown. Call submit_answer with cited claims, or ask_user if you need a fact from the user.";
+
 const STOPPED: Record<string, string> = {
   time_limit: "It took too long and was stopped.",
   turn_limit: "It took too many steps and was stopped.",
 };
 
 export function createResearch(options: ResearchOptions): Research {
-  const { records, host } = options;
+  const { records, host, today } = options;
   const listeners = new Map<string, Set<(change: Change) => void>>();
 
   const tell = (matterId: string, change: Change) => {
@@ -50,16 +55,22 @@ export function createResearch(options: ResearchOptions): Research {
     if (!session) return;
     try {
       const earlier = (await records.answer(matterId))?.createdAt;
-      const turn = {
-        sessionId: session.id,
-        agent: session.agent,
-        input: session.input,
-        requestId: session.requestId,
-      };
-      const outcome = await host.send(turn, ({ name, args }) => {
-        const entry: Entry = { type: "tool", id: crypto.randomUUID(), name, args };
-        written = written.then(() => record(matterId, entry)).catch(options.onError);
-      });
+      const send = (input: string, requestId: string) =>
+        host.send(
+          { sessionId: session.id, agent: session.agent, input, requestId },
+          ({ name, args }) => {
+            const entry: Entry = { type: "tool", id: crypto.randomUUID(), name, args };
+            written = written.then(() => record(matterId, entry)).catch(options.onError);
+          },
+        );
+      const dated = today ? `${session.input}\n\nToday is ${today()}.` : session.input;
+      let outcome = await send(dated, session.requestId);
+      const unheard = async () =>
+        (await records.matter(matterId))?.status === "researching" &&
+        (await records.answer(matterId))?.createdAt === earlier;
+      if (outcome.status === "done" && (await unheard())) {
+        outcome = await send(NUDGE, `${session.requestId}-nudge`);
+      }
       await written;
       const matter = await records.matter(matterId);
       if (matter?.status === "researching") {
