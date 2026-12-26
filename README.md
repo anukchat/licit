@@ -27,6 +27,7 @@ docker compose up -d postgres
 pnpm install
 pnpm start             # builds the screens and serves them with the API
 pnpm check             # lint, types, tests
+pnpm eval              # scores the model in .env against evals/cases.json
 ```
 
 ## Layout

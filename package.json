@@ -13,7 +13,8 @@
     "typecheck": "tsc -p tsconfig.json && pnpm --filter @lecit/web typecheck",
     "build": "pnpm --filter @lecit/web build",
     "start": "pnpm build && pnpm --filter @lecit/server start",
-    "test": "vitest run"
+    "test": "vitest run",
+    "eval": "pnpm --filter @lecit/server eval"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
