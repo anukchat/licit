@@ -47,7 +47,7 @@ export async function detect(bytes: Uint8Array): Promise<string> {
   if (!root) return plainKind(new TextDecoder().decode(bytes));
   // Laws and bills use the same markup under other root names.
   if (root === "uscDoc" || /xmlns="[^"]*\/uslm[/"]/.test(head)) return "uslm";
-  if (root === "ECFR" || /^DIV\d$/.test(root)) return "ecfr";
+  if (/^(ECFR|DLPSTEXTCLASS|DIV\d)$/.test(root)) return "ecfr";
   if (/^(!doctype\s+html|html)$/i.test(root)) return "html";
   if (/^(bill|resolution|amendment-doc)$/.test(root)) return "congress-bill";
   return "xml";

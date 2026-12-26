@@ -18,6 +18,12 @@ const bytea = customType<{ data: Uint8Array; driverData: Buffer }>({
 
 const tsvector = customType<{ data: string }>({ dataType: () => "tsvector" });
 
+// Quotes, dashes, section signs and odd spaces join onto words where the locale is "C".
+const plain = (column: string) =>
+  sql.raw(
+    `translate(${column}, E'\\u201C\\u201D\\u2018\\u2019\\u2014\\u2013\\u00A7\\u00A0\\u2009\\u2002\\u2003\\u202F', '            ')`,
+  );
+
 export const passages = pgTable(
   "passages",
   {
@@ -31,7 +37,7 @@ export const passages = pgTable(
     applies: text(),
     // Headings weigh more than the words under them.
     words: tsvector().generatedAlwaysAs(
-      sql`setweight(to_tsvector('english', heading), 'A') || to_tsvector('english', text)`,
+      sql`setweight(to_tsvector('english', ${plain("heading")}), 'A') || to_tsvector('english', ${plain("text")})`,
     ),
   },
   (table) => [

@@ -19,6 +19,13 @@ const ECFR = `<?xml version="1.0"?>
 <CITA TYPE="N">[T.D. 9431]</CITA>
 </DIV8></ECFR>`;
 
+// The bulk file from govinfo wraps the same markup, numbers volumes and writes "§" in the number.
+const ECFR_BULK = `<?xml version="1.0" encoding="UTF-8" ?>
+<DLPSTEXTCLASS><HEADER><IDNO TYPE="title">26</IDNO></HEADER><TEXT><BODY><ECFRBRWS>
+<DIV1 N="15" NODE="26:15" TYPE="TITLE"><HEAD>Title 26--Volume 15</HEAD>
+<DIV8 N="§ 1.6041-1" NODE="26:15.0.1" TYPE="SECTION"><HEAD>§ 1.6041-1 Return.</HEAD>
+<P>(a) General rule.</P></DIV8></DIV1></ECFRBRWS></BODY></TEXT></DLPSTEXTCLASS>`;
+
 const HTML = `<!DOCTYPE html><html><head><title>t</title><style>p{}</style></head><body>
 <nav>Menu</nav><main><h1>Instructions</h1><p>Read <b>this</b> first.</p>
 <h2>Box 1</h2><ul><li>Fees<ul><li>Legal fees</li></ul></li></ul>
@@ -34,6 +41,7 @@ describe("detect", () => {
   it.each([
     [USLM, "uslm"],
     [ECFR, "ecfr"],
+    [ECFR_BULK, "ecfr"],
     ['<?xml version="1.0"?><pLaw xmlns="http://schemas.gpo.gov/xml/uslm"></pLaw>', "uslm"],
     [HTML, "html"],
     ["<?xml version='1.0'?><!-- c --><law><art n='1'>x</art></law>", "xml"],
@@ -61,6 +69,13 @@ describe("readDocument", () => {
       label: "(a)",
       body: ["Payments of $2,000 or more, see section 6042(a)(1)."],
     });
+  });
+
+  it("gives the bulk regulations their title and bare section numbers", async () => {
+    const tree = await readDocument(bytes(ECFR_BULK));
+    expect(find(tree, "title")[0]?.id).toBe("26");
+    expect(find(tree, "section")[0]?.id).toBe("1.6041-1");
+    expect(textOf(tree).startsWith("Title 26")).toBe(true);
   });
 
   it("reads each regulation paragraph as its own part", async () => {

@@ -62,6 +62,22 @@ export function describeLibrary(name: string, open: () => Promise<Library>): voi
       expect(new Set(found).size).toBe(found.length);
     });
 
+    it("finds words inside typographic quotes and dashes, whatever the database's locale", async () => {
+      const found = () => ids("$700 tonnage payer", { under: `${root}/q` });
+      await library.put(`typo-${run}`, [
+        passage(
+          "/q",
+          "Payers\u2014by striking \u201c$700\u201d\u2014of the payer\u2019s\u00a0tonnage.",
+          {
+            doc: `typo-${run}`,
+          },
+        ),
+      ]);
+      expect(await ids("$700", { under: `${root}/q` })).toEqual(["/q"]);
+      expect(await found()).toEqual(["/q"]);
+      await library.put(`typo-${run}`, []);
+    });
+
     it("narrows by tag", async () => {
       expect(await ids("returns", { tag: "duty" })).toEqual(["/s1/a"]);
     });

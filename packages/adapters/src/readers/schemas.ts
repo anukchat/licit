@@ -59,6 +59,7 @@ const ECFR_KINDS: Record<string, string> = {
 
 export const ecfr: Schema = {
   role({ name }) {
+    if (name === "HEADER" || name === "CFRTOC") return "skip";
     if (name === "HEAD") return "heading";
     if (ECFR_PARTS.test(name)) return name === "DIV" ? "block" : "part";
     return ECFR_BLOCKS.test(name) ? "block" : "inline";
@@ -69,7 +70,12 @@ export const ecfr: Schema = {
     if (name.startsWith("FP")) return "paragraph";
     return ECFR_KINDS[name] ?? name.toLowerCase();
   },
-  id: ({ name, attribs }) => (name.startsWith("DIV") ? attribs.N : undefined),
+  id({ name, attribs }) {
+    if (!name.startsWith("DIV")) return;
+    // In the bulk file a title's N is the volume; the title itself heads its NODE.
+    if (attribs.TYPE === "TITLE" && attribs.NODE) return attribs.NODE.split(":")[0];
+    return attribs.N?.replace(/^§+\s*/, "");
+  },
 };
 
 const mixed = (element: Element) =>

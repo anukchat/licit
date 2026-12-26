@@ -43,6 +43,13 @@
       "when": 1798286966524,
       "tag": "0005_neat_thunderbolts",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798287626994,
+      "tag": "0006_great_scorpion",
+      "breakpoints": true
     }
   ]
 }
