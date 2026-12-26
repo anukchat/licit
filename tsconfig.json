@@ -13,5 +13,5 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["packages/*/src", "apps/*/src", "evals"]
+  "include": ["packages/*/src", "apps/server/src", "evals"]
 }

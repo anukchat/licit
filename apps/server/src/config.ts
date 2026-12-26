@@ -1,0 +1,19 @@
+import { z } from "zod";
+
+const modelRef = z
+  .string({ error: "Set LECIT_MODEL to provider/model, such as anthropic/<model id>." })
+  .regex(/^[^/]+\/.+$/)
+  .transform((value) => {
+    const [provider = "", ...rest] = value.split("/");
+    return { provider, modelId: rest.join("/") };
+  });
+
+export const config = z
+  .object({
+    LECIT_MODEL: modelRef,
+    DATABASE_URL: z.string().default("postgres://lecit:lecit@127.0.0.1:5432/lecit"),
+    LECIT_DATA: z.string().default("data"),
+    HOST: z.string().default("127.0.0.1"),
+    PORT: z.coerce.number().default(8787),
+  })
+  .parse(process.env);

@@ -10,7 +10,9 @@
     "check": "pnpm lint && pnpm typecheck && pnpm test",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "typecheck": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && pnpm --filter @lecit/web typecheck",
+    "build": "pnpm --filter @lecit/web build",
+    "start": "pnpm build && pnpm --filter @lecit/server start",
     "test": "vitest run"
   },
   "devDependencies": {

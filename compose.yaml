@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: lecit
+      POSTGRES_PASSWORD: lecit
+    volumes: [postgres:/var/lib/postgresql/data]
+    ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: pg_isready -U lecit
+      interval: 2s
+      retries: 15
+  lecit:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://lecit:lecit@postgres:5432/lecit
+      HOST: 0.0.0.0
+      LECIT_DATA: /data
+    volumes: [sessions:/data]
+    ports: ["127.0.0.1:8787:8787"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  postgres:
+  sessions:

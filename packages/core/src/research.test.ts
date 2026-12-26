@@ -1,7 +1,8 @@
 import type { Answer, Matter, SessionRecord, Snapshot } from "@lecit/domain";
 import type { Records, SessionHost, SupportChecker, Tool } from "@lecit/ports";
 import { describe, expect, it } from "vitest";
-import { createResearch, type Research } from "./research.ts";
+import { researchAgent } from "./agent.ts";
+import { createResearch } from "./research.ts";
 
 // A plain map store keeps core free of adapter imports.
 function records(): Records {
@@ -27,16 +28,13 @@ function records(): Records {
 
 type Call = (name: string, args: unknown) => Promise<string>;
 
-function host(
-  plan: (call: Call, input: string) => Promise<void>,
-  tools: () => Tool[],
-): SessionHost {
+function host(plan: (call: Call, input: string) => Promise<void>, tools: Tool[]): SessionHost {
   return {
     harness: "scripted",
     async send({ sessionId, input }) {
       const context = { sessionId, signal: new AbortController().signal };
       await plan(async (name, args) => {
-        const tool = tools().find((item) => item.name === name);
+        const tool = tools.find((item) => item.name === name);
         if (!tool) throw new Error(name);
         return (await tool.execute(tool.parameters.parse(args), context)).output;
       }, input);
@@ -49,15 +47,14 @@ function host(
 function setup(plan: (call: Call, input: string) => Promise<void>, supported = true) {
   const store = records();
   const checker: SupportChecker = { supports: async () => supported };
-  let research: Research | undefined;
-  research = createResearch({
+  const agent = researchAgent({
     records: store,
     catalogue: [{ id: "law", title: "Law", url: "https://example.test", layer: "statute" }],
     connector: { fetch: async () => ({ bytes: new Uint8Array(), contentType: "text/html" }) },
     parser: { parse: async () => [{ id: "B1", text: "The threshold is $2,000." }] },
     checker,
-    host: host(plan, () => research?.agent.tools ?? []),
   });
+  const research = createResearch({ records: store, host: host(plan, agent.tools) });
   return { store, research };
 }
 
@@ -118,6 +115,16 @@ describe("research", () => {
     const { matter, settled } = await research.ask("What is the threshold?");
     await settled;
     expect(await store.matter(matter.id)).toMatchObject({ status: "failed" });
+  });
+
+  it("shows a crashed turn as failed and keeps it to send again", async () => {
+    const { store, research } = setup(async () => {
+      throw new Error("disk full");
+    });
+    const { matter, settled } = await research.ask("What is the threshold?");
+    await settled;
+    expect(await store.matter(matter.id)).toMatchObject({ status: "failed", note: "disk full" });
+    expect(await store.openSessions()).toHaveLength(1);
   });
 
   it("sends an interrupted turn again after a restart", async () => {
