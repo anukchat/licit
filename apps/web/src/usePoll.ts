@@ -1,18 +1,21 @@
 import { useEffect, useState } from "react";
 
-/** Loads now and then every interval; `key` restarts it. */
-export function usePoll<T>(load: () => Promise<T>, key: string, interval = 1500) {
-  const [state, setState] = useState<{ key: string; data?: T; error?: string }>({ key });
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `key` stands for what `load` reads.
+type State<T> = { scope: string; data?: T | undefined; error?: string; loaded: boolean };
+
+/** Loads now and then every interval. A new `stamp` reloads early; a new `scope` starts over. */
+export function usePoll<T>(load: () => Promise<T>, scope: string, interval = 4000, stamp = "") {
+  const [state, setState] = useState<State<T>>({ scope, loaded: false });
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `scope` stands for what `load` reads.
   useEffect(() => {
     let live = true;
     let timer: number | undefined;
     const tick = async () => {
       try {
         const data = await load();
-        if (live) setState({ key, data });
+        if (live) setState({ scope, data, loaded: true });
       } catch (error) {
-        if (live) setState((old) => ({ ...old, key, error: String(error) }));
+        const message = error instanceof Error ? error.message : String(error);
+        if (live) setState((old) => ({ ...old, scope, error: message, loaded: true }));
       }
       if (live) timer = window.setTimeout(tick, interval);
     };
@@ -21,6 +24,6 @@ export function usePoll<T>(load: () => Promise<T>, key: string, interval = 1500)
       live = false;
       window.clearTimeout(timer);
     };
-  }, [key, interval]);
-  return state.key === key ? state : { key };
+  }, [scope, interval, stamp]);
+  return state.scope === scope ? state : { scope, loaded: false, data: undefined };
 }

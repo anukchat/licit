@@ -1,0 +1,268 @@
+.conversation {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.conversation > header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 1.25rem;
+}
+.conversation > header h1 {
+  flex: 1;
+  overflow: hidden;
+  font: 600 1.05rem var(--serif);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pill {
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--sunken);
+  padding: 0.15rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.pill.answered {
+  color: var(--good);
+}
+.pill.needs_input,
+.pill.outdated {
+  color: var(--warn);
+}
+.pill.failed {
+  color: var(--bad);
+}
+.pill.researching {
+  color: var(--brand);
+}
+.sources-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 0.2rem 0.7rem;
+}
+.chat {
+  flex: 1;
+  min-height: 0;
+}
+.app [data-copilotkit] {
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --muted: var(--sunken);
+  --muted-foreground: var(--ink-soft);
+  --border: var(--line);
+  --primary: var(--brand);
+  --primary-foreground: var(--on-brand);
+  font-family: var(--sans);
+}
+.chat textarea:focus-visible {
+  outline: none;
+}
+.note {
+  border-bottom: 1px solid var(--line);
+  background: var(--sunken);
+  padding: 0.5rem 1.25rem;
+}
+.note.failed {
+  color: var(--bad);
+}
+.welcome {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1rem;
+  width: min(46rem, 100%);
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 0;
+}
+.conversation:has(.welcome) {
+  justify-content: center;
+  overflow-y: auto;
+}
+.conversation:has(.welcome) .chat {
+  flex: 0 0 auto;
+  height: 11rem;
+}
+.welcome h1 {
+  font: 600 clamp(1.8rem, 4vw, 2.6rem) / 1.15 var(--serif);
+  letter-spacing: -0.015em;
+}
+.lead {
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+.welcome ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+.welcome li button {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  background: var(--surface);
+  padding: 0.8rem 0.9rem;
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+.welcome li button:hover {
+  border-color: var(--brand);
+}
+.welcome li strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.welcome li span {
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.3rem 0;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+.step strong {
+  color: var(--ink);
+  font-weight: 550;
+}
+.step-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.step.running {
+  color: var(--ink);
+}
+.step > svg {
+  flex-shrink: 0;
+  color: var(--good);
+}
+.step.running > svg {
+  color: var(--brand);
+}
+.ask,
+.changed {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+  border: 1px solid color-mix(in srgb, var(--warn) 40%, var(--line));
+  border-radius: var(--round);
+  background: color-mix(in srgb, var(--warn) 7%, var(--surface));
+  padding: 0.85rem 1rem;
+}
+.ask > svg,
+.changed > svg {
+  flex-shrink: 0;
+  color: var(--warn);
+}
+.ask p:last-child {
+  font: 500 1.05rem var(--serif);
+}
+.answer {
+  margin: 0.75rem 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--round);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.answer > header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.6rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.answer > header.all {
+  color: var(--good);
+  background: color-mix(in srgb, var(--good) 8%, var(--surface));
+}
+.answer > header.partial {
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 8%, var(--surface));
+}
+.answer ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.answer li {
+  padding: 0.9rem 1rem;
+}
+.answer li + li {
+  border-top: 1px solid var(--line);
+}
+.answer li > p:first-child {
+  font: 1.05rem / 1.5 var(--serif);
+}
+.answer li.unsupported > p:first-child {
+  color: var(--ink-soft);
+}
+.cites {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+.cite {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--layer);
+  border-radius: 8px;
+  background: var(--bg);
+  padding: 0.3rem 0.6rem;
+  font-size: 0.78rem;
+  text-align: left;
+}
+.cite:hover,
+.cite[aria-pressed="true"] {
+  border-color: var(--mark-edge);
+  border-left-color: var(--layer);
+  background: var(--mark);
+}
+.cite .block {
+  color: var(--ink-soft);
+}
+@media (max-width: 800px) {
+  .conversation > header {
+    padding-left: 3.5rem;
+  }
+}
+@media (max-width: 1100px) {
+  .sources-toggle {
+    display: inline-flex;
+  }
+}
+/* Lecit reads official sources only, so there is nothing to attach yet. */
+[data-testid="copilot-add-menu-button"] {
+  display: none;
+}

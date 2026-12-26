@@ -8,9 +8,16 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@ag-ui/client": "1.0.5",
+    "@copilotkit/react-core": "1.93.2",
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource-variable/source-serif-4": "^6.0.0",
     "@lecit/domain": "workspace:*",
+    "@xyflow/react": "^13.1.0",
+    "lucide-react": "^1.96.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",

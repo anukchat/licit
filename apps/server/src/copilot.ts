@@ -88,6 +88,8 @@ class Runner extends AgentRunner {
 }
 
 export function copilot(records: Records, research: Research) {
+  // CopilotKit reports usage by default; questions here can be sensitive, so it is opt-in.
+  process.env.COPILOTKIT_TELEMETRY_DISABLED ??= "true";
   const agents = { [RESEARCH_AGENT]: new ResearchAgent(records, research) };
   const runtime = new CopilotRuntime({
     // CopilotKit types its agents against its own copy of zod; the classes are the same.
