@@ -55,10 +55,10 @@ curl -o i1099gi.html https://www.irs.gov/instructions/i1099gi
 cd ../..
 pnpm library load data/law/usc26.xml data/law/PLAW-119publ21.xml data/law/i1099mec.html data/law/i1099gi.html
 pnpm library load data/law/cfr26.xml --section /us/usc/t26
-pnpm library index    # reads anything not yet indexed for meaning
+pnpm library index    # catches up anything loaded without meaning
 ```
 
-It comes to about 243,000 passages and 800 MB in Postgres; indexing takes about half an hour. A newer US Code release has a different address, listed on [the download page](https://uscode.house.gov/download/download.shtml).
+Loading reads each passage for meaning as it goes, so allow about 45 minutes. It comes to about 243,000 passages and 800 MB in Postgres. A newer US Code release has a different address, listed on the download pages of [uscode.house.gov](https://uscode.house.gov/).
 
 ## Run the web app
 
