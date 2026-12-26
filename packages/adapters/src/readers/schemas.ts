@@ -21,6 +21,8 @@ export const uslm: Schema = {
   },
   kind: ({ name }) => (name === "tr" ? "row" : name),
   id: ({ attribs }) => attribs.identifier,
+  cite: ({ name, attribs }) =>
+    name === "ref" && attribs.href?.startsWith("/us/") ? attribs.href : undefined,
 };
 
 const BILL_PARTS = names(
@@ -38,6 +40,12 @@ export const congressBill: Schema = {
   },
   kind: ({ name }) => name,
   id: ({ attribs }) => attribs.id,
+  cite({ name, attribs }) {
+    if (name !== "external-xref") return undefined;
+    const [kind, a, b] = (attribs["parsable-cite"] ?? "").split("/");
+    if (kind === "usc" && a && b) return `/us/usc/t${a}/s${b}`;
+    return kind === "pl" && a && b ? `/us/pl/${a}/${b}` : undefined;
+  },
 };
 
 const ECFR_PARTS = /^(DIV\d?|P|PSPACE|FP.*|TABLE|TR|EXAMPLE|EXTRACT|NOTE|EDNOTE|FTNT|CITA)$/;

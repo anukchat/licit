@@ -8,6 +8,8 @@ export type Schema = {
   kind(element: Element): string;
   id(element: Element): string | undefined;
   onPart?(part: Part, element: Element): void;
+  /** The provision this element points to, as the publisher marked it. */
+  cite?(element: Element): string | undefined;
 };
 
 export const tidy = (text: string) => text.replace(/\s+/g, " ").trim();
@@ -31,6 +33,11 @@ export function walk(nodes: AnyNode[], schema: Schema, root: Part): Part {
       // CDATA sections hold text too.
       if (node.type === "cdata") buffer += textContent(node);
       return;
+    }
+    const cite = schema.cite?.(node);
+    if (cite) {
+      part.cites ??= [];
+      part.cites.push(cite);
     }
     const role = schema.role(node);
     if (role === "skip") return;

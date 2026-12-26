@@ -1,0 +1,69 @@
+import { z } from "zod";
+import { type CiteContext, citations } from "./citations.ts";
+import { risks } from "./coverage.ts";
+import type { Part } from "./document.ts";
+import { leadsInto } from "./pieces.ts";
+
+/** One provision as the library keeps it: found by words or tags, followed by what it cites. */
+export const Passage = z.object({
+  id: z.string(),
+  doc: z.string(),
+  path: z.array(z.string()),
+  text: z.string(),
+  tags: z.array(z.string()),
+  cites: z.array(z.string()),
+});
+export type Passage = z.infer<typeof Passage>;
+
+const DEFINITION = /\bterm\s+[“"‘'][^”"’']+[”"’']\s+(?:means|includes)\b/i;
+const REGULATION = /^(?:§\s*)?(\d+\.[^\s()]*(?:\([a-z]\)-\d+[A-Z]?)?)((?:\([^)]*\))*)$/;
+
+function address(id: string, parent: string, context: CiteContext): string {
+  if (id.startsWith("/")) return id;
+  const [, section, below = ""] = (context.title && REGULATION.exec(id)) || [];
+  if (section) {
+    const levels = [...below.matchAll(/\(([^)]*)\)/g)].map((m) => `/${m[1]}`).join("");
+    return `/us/cfr/t${context.title}/s${section}${levels}`;
+  }
+  return parent.includes("#") ? `${parent}/${id}` : `${parent.split("/")[0] || parent}#${id}`;
+}
+
+export function passages(tree: Part, options: { doc: string } & CiteContext): Passage[] {
+  const found = new Map<string, Passage>();
+
+  const visit = (part: Part, parent: string, above: string[]) => {
+    const id = part.id ? address(part.id, parent, options) : parent;
+    const title = [part.label, part.heading].filter(Boolean).join(" ");
+    const path = title ? [...above, title] : above;
+    const text = part.body.filter((item) => typeof item === "string").join("\n");
+    if (text || part.cites?.length) {
+      let passage = found.get(id);
+      if (!passage) {
+        passage = { id, doc: options.doc, path, text: "", tags: [], cites: [] };
+        found.set(id, passage);
+      }
+      passage.text = [passage.text, text].filter(Boolean).join("\n");
+      passage.cites.push(...(part.cites ?? []));
+    }
+    let lead = "";
+    let children = false;
+    for (const item of part.body) {
+      if (typeof item === "string") {
+        if (!children) lead = `${lead} ${item}`.trim();
+        continue;
+      }
+      children = true;
+      const leadIn = leadsInto(lead);
+      visit(item, id, leadIn ? [...path, leadIn] : path);
+    }
+  };
+  visit(tree, options.doc, []);
+
+  return [...found.values()].map((passage) => {
+    const tags: string[] = risks(passage.text);
+    if (DEFINITION.test(passage.text)) tags.push("definition");
+    const cites = new Set([...passage.cites, ...citations(passage.text, options)]);
+    cites.delete(passage.id);
+    return { ...passage, tags, cites: [...cites] };
+  });
+}

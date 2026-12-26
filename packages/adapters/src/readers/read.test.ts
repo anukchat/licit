@@ -113,3 +113,21 @@ describe("readDocument", () => {
     await expect(readDocument(bytes("%PDF-1.7\n"))).rejects.toThrow("No reader for pdf yet");
   });
 });
+
+describe("citations marked by the publisher", () => {
+  const cites = (part: Part): string[] => [
+    ...(part.cites ?? []),
+    ...part.body.flatMap((item) => (typeof item === "string" ? [] : cites(item))),
+  ];
+  const read = async (xml: string) => cites(await readDocument(new TextEncoder().encode(xml)));
+
+  it("reads US Code style references", async () => {
+    const xml = `<uscDoc><section identifier="/us/usc/t26/s1"><content><p>See <ref href="/us/usc/t26/s2">section 2</ref> and <ref href="https://x.test">this</ref>.</p></content></section></uscDoc>`;
+    expect(await read(xml)).toEqual(["/us/usc/t26/s2"]);
+  });
+
+  it("reads bill cross references", async () => {
+    const xml = `<bill><section id="a"><text>Amend <external-xref legal-doc="usc" parsable-cite="usc/26/6041">6041</external-xref> and <external-xref legal-doc="public-law" parsable-cite="pl/119/21">that</external-xref>.</text></section></bill>`;
+    expect(await read(xml)).toEqual(["/us/usc/t26/s6041", "/us/pl/119/21"]);
+  });
+});
