@@ -1,4 +1,4 @@
-import { chunks, interleave, type Passage, sectionOf } from "@lecit/domain";
+import { chunks, interleave, type Passage } from "@lecit/domain";
 import type { Embedder, Library, Search } from "@lecit/ports";
 import { and, asc, eq, like, or, type SQL, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
@@ -25,8 +25,6 @@ function within(column: typeof passages.id | typeof citations.target, id: string
 export type PostgresLibrary = Library & {
   /** Reads for meaning what was stored without a model; says how many documents. */
   index(): Promise<number>;
-  /** Every section held, with all its words, for another search engine to index. */
-  texts(): Promise<{ id: string; doc: string; title: string; text: string }[]>;
   close(): Promise<void>;
 };
 
@@ -115,28 +113,6 @@ export async function openPostgresLibrary(
         }
       }
       return unread.length;
-    },
-
-    async texts() {
-      const held = new Map<string, { id: string; doc: string; title: string; text: string[] }>();
-      // One document at a time, so no single query has to carry the whole library.
-      for (const { doc } of await db.selectDistinct({ doc: passages.doc }).from(passages)) {
-        const rows = await db
-          .select({ id: passages.id, path: passages.path, text: passages.text })
-          .from(passages)
-          .where(eq(passages.doc, doc))
-          .orderBy(asc(passages.seq));
-        for (const { id, path, text } of rows) {
-          const section = sectionOf(id);
-          const key = `${doc} ${section}`;
-          const own = path.findIndex((title) => title.startsWith("§"));
-          const title = (own < 0 ? path : path.slice(0, own + 1)).join(" > ");
-          const found = held.get(key) ?? { id: section, doc, title, text: [] };
-          found.text.push(text);
-          held.set(key, found);
-        }
-      }
-      return [...held.values()].map((item) => ({ ...item, text: item.text.join("\n") }));
     },
 
     async sections() {

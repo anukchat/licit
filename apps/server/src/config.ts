@@ -14,7 +14,7 @@ export const config = z
     /** Lets the research agent read the library that `pnpm library load` filled. */
     LECIT_LIBRARY: z.stringbool().default(false),
     /** Search also by meaning, with a model that runs here (downloaded on first use). */
-    LECIT_MEANING: z.stringbool().default(false),
+    LECIT_MEANING: z.stringbool().default(true),
     LECIT_EMBED_MODEL: z
       .enum([
         "Xenova/bge-small-en-v1.5",
@@ -26,9 +26,6 @@ export const config = z
     LECIT_EXPAND: z.stringbool().default(false),
     /** Off leaves the outline out of judged search, to measure what it adds. */
     LECIT_OUTLINE: z.stringbool().default(true),
-    /** Trial: a directory set up by `pnpm qmd` whose qmd index answers searches instead of ours. */
-    LECIT_QMD: z.string().optional(),
-    LECIT_QMD_RERANK: z.stringbool().default(true),
     /** Lets TypeSafe's Jev decision model order search results and check answers. */
     JEV_API_KEY: z.string().optional(),
     DATABASE_URL: z.string().default("postgres://lecit:lecit@127.0.0.1:5432/lecit"),
