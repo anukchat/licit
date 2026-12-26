@@ -1,0 +1,6 @@
+#!/bin/sh
+# CloakBrowser needs a license key; without one the open Chromium runs.
+if [ -n "$CLOAKBROWSER_LICENSE_KEY" ]; then
+  exec "$(node -e "import('$(npm root -g)/cloakbrowser/dist/index.js').then(async (m) => console.log(await m.ensureBinary()))")" "$@"
+fi
+exec /usr/bin/chromium "$@"

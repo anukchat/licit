@@ -1,0 +1,17 @@
+[
+  {
+    "question": "I paid an independent contractor $1,500 for services in 2026. Do I have to file Form 1099-NEC?",
+    "mustState": ["$2,000"],
+    "mustCite": ["pl-119-21", "irs-i1099mec"]
+  },
+  {
+    "question": "What is the smallest payment for services made in 2026 that has to be reported as nonemployee compensation?",
+    "mustState": ["$2,000"],
+    "mustCite": ["pl-119-21", "irs-i1099mec"]
+  },
+  {
+    "question": "I paid an independent contractor $900 for services in 2025. Did that payment have to be reported?",
+    "mustState": ["$600"],
+    "mustCite": ["pl-119-21", "cfr-1.6041-1", "irs-i1099mec", "irs-i1099gi"]
+  }
+]

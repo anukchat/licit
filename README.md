@@ -1,1 +1,48 @@
-# licit
+# Lecit
+
+A persistent legal agent: it answers from official sources, cites the exact passage, and watches those sources for change. The first topic is US federal information returns (Form 1099).
+
+## Run
+
+```sh
+cp .env.example .env   # set the model and its key
+docker compose up
+```
+
+Open http://127.0.0.1:8787. Cited sources are checked every hour (`LECIT_WATCH_CRON`); an answer is redone only when a passage it cites is gone. There is no sign-in yet, so keep it on your own machine.
+
+## The agent's computer
+
+The agent can have a machine of its own: a container with a shell, files, a browser (agent-browser on Chromium, or CloakBrowser when `CLOAKBROWSER_LICENSE_KEY` is set) and the LiteParse document parser. It needs Docker on the machine that runs Lecit, so it works with `pnpm start`, not inside `docker compose up`.
+
+```sh
+docker build -t lecit-computer computer
+LECIT_COMPUTER_IMAGE=lecit-computer pnpm start
+```
+
+## Develop
+
+```sh
+docker compose up -d postgres
+pnpm install
+pnpm start             # builds the screens and serves them with the API
+pnpm check             # lint, types, tests
+pnpm eval              # scores the model in .env against evals/cases.json
+pnpm check:readers f   # reads files and reports any text or numbering lost
+pnpm extract f id      # facts from one section or paragraph of a file, using the model in .env
+pnpm library load f...   # store files as provisions; search, read and ask them (LECIT_LIBRARY=true for the app)
+pnpm library index       # read for meaning any files stored without it
+pnpm eval:recall f.json  # share of each question's needed sections that search reaches
+```
+
+## Layout
+
+| Path                | Holds                                                          |
+| ------------------- | -------------------------------------------------------------- |
+| `apps/web`          | Screens                                                        |
+| `apps/server`       | API and the wiring that picks adapters                         |
+| `computer`          | Image of the agent's computer                                  |
+| `packages/domain`   | Legal data shapes and rules                                    |
+| `packages/ports`    | Interfaces and their contract tests                            |
+| `packages/core`     | Research over the source catalogue, fact extraction            |
+| `packages/adapters` | Sessions, readers, extraction, storage, jobs, checks, computer |

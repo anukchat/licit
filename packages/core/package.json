@@ -1,0 +1,13 @@
+{
+  "name": "@lecit/core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@lecit/domain": "workspace:*",
+    "@lecit/ports": "workspace:*",
+    "zod": "^4.6.7"
+  }
+}
