@@ -1,11 +1,16 @@
 import type { Scheduler } from "@lecit/ports";
-import { PgBoss } from "pg-boss";
+import { fromPglite, PgBoss } from "pg-boss";
+import type { Database } from "../database.ts";
 
 export async function pgBossScheduler(
-  url: string,
+  database: Database,
   onError: (error: unknown) => void,
 ): Promise<Scheduler> {
-  const boss = new PgBoss(url);
+  const boss = new PgBoss(
+    typeof database === "string"
+      ? { connectionString: database }
+      : { db: fromPglite(database), backend: "pglite" },
+  );
   boss.on("error", onError);
   await boss.start();
   return {

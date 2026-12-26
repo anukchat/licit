@@ -10,6 +10,7 @@
     "@earendil-works/pi-ai": "1.11.0",
     "@earendil-works/pi-durable": "1.11.0",
     "@earendil-works/pi-env": "1.11.0",
+    "@electric-sql/pglite": "^0.6.4",
     "@lecit/domain": "workspace:*",
     "@lecit/ports": "workspace:*",
     "cheerio": "^1.2.0",

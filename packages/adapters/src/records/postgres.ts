@@ -4,15 +4,32 @@ import type { Records } from "@lecit/ports";
 import { asc, desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
+import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
+import { drizzle as embedded } from "drizzle-orm/pglite";
+import { migrate as migrateEmbedded } from "drizzle-orm/pglite/migrator";
+import type { Database } from "../database.ts";
 import { answers, entries, matters, sessions, snapshots } from "./schema.ts";
 
-const migrationsFolder = fileURLToPath(new URL("../../migrations", import.meta.url));
+const MIGRATIONS = fileURLToPath(new URL("../../migrations", import.meta.url));
+
+type Db = PgDatabase<PgQueryResultHKT>;
+
+async function connect(database: Database, migrationsFolder: string) {
+  if (typeof database === "string") {
+    const db = drizzle(database);
+    await migrate(db, { migrationsFolder });
+    return { db: db as Db, close: () => db.$client.end() };
+  }
+  const db = embedded(database);
+  await migrateEmbedded(db, { migrationsFolder });
+  return { db: db as Db, close: () => database.close() };
+}
 
 export async function openPostgresRecords(
-  url: string,
+  database: Database,
+  migrationsFolder = MIGRATIONS,
 ): Promise<Records & { close(): Promise<void> }> {
-  const db = drizzle(url);
-  await migrate(db, { migrationsFolder });
+  const { db, close } = await connect(database, migrationsFolder);
   const first = <T>(rows: { data: unknown }[], schema: { parse(data: unknown): T }) =>
     rows[0] && schema.parse(rows[0].data);
 
@@ -75,6 +92,6 @@ export async function openPostgresRecords(
       (await db.select().from(sessions).where(eq(sessions.done, false))).map((row) =>
         SessionRecord.parse(row.data),
       ),
-    close: () => db.$client.end(),
+    close,
   };
 }

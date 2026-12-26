@@ -1,5 +1,6 @@
 export * from "./checks/llm.ts";
 export * from "./computer/docker.ts";
+export * from "./database.ts";
 export * from "./documents/html.ts";
 export * from "./documents/web.ts";
 export * from "./jobs/pgboss.ts";

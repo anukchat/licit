@@ -1,0 +1,19 @@
+appId: ai.lecit.desktop
+productName: Lecit
+# build.ts bundles every dependency into dist, so no node_modules are shipped.
+files:
+  - dist/**
+  - package.json
+  - "!node_modules/**"
+directories:
+  output: release
+mac:
+  category: public.app-category.business
+  target: dmg
+  # Ad-hoc signature: runs on the machine that built it. Releases need a Developer ID.
+  identity: "-"
+win:
+  target: nsis
+linux:
+  target: AppImage
+  category: Office
