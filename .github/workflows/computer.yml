@@ -7,7 +7,7 @@ on:
       - pnpm-lock.yaml
       - .github/workflows/computer.yml
   push:
-    branches: [main, claude/project-thread-piqyes]
+    branches: [main]
     paths: [computer/**, .github/workflows/computer.yml]
 permissions:
   contents: read
