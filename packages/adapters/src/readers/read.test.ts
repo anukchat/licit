@@ -110,7 +110,7 @@ describe("readDocument", () => {
   });
 
   it("says when it cannot read a kind of file yet", async () => {
-    await expect(readDocument(bytes("%PDF-1.7\n"))).rejects.toThrow("No reader for pdf yet");
+    await expect(readDocument(bytes("PK\u0003\u0004"))).rejects.toThrow("No reader for zip yet");
   });
 });
 

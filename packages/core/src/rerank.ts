@@ -15,7 +15,7 @@ export function judged(
       const found = await library.search(query, { ...options, limit: CANDIDATES });
       if (found.length < 2) return found;
       const listed = found.map(
-        ({ path, text }, i) => `[p${i}] ${path.slice(-3).join(" > ")}\n${text.slice(0, 700)}`,
+        ({ path, text }, i) => `[p${i}] ${path.slice(-3).join(" > ")}\n${text.slice(0, 500)}`,
       );
       const questions = Object.fromEntries(
         found.map((_, i) => [`p${i}`, `Is passage [p${i}] the law that governs the question?`]),

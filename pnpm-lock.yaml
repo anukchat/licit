@@ -126,6 +126,9 @@ importers:
       '@lecit/ports':
         specifier: workspace:*
         version: link:../ports
+      '@llamaindex/liteparse':
+        specifier: 2.26.0
+        version: 2.26.0
       cheerio:
         specifier: ^1.2.0
         version: 1.2.0
@@ -141,6 +144,15 @@ importers:
       htmlparser2:
         specifier: ^10.1.0
         version: 10.1.0
+      mdast-util-from-markdown:
+        specifier: ^2.1.0
+        version: 2.1.0
+      mdast-util-gfm:
+        specifier: ^3.1.0
+        version: 3.1.0
+      micromark-extension-gfm:
+        specifier: ^3.0.0
+        version: 3.0.0
       pg:
         specifier: ^8.23.1
         version: 8.23.1
@@ -151,6 +163,9 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
+      '@types/mdast':
+        specifier: ^4.0.4
+        version: 4.0.4
       '@types/pg':
         specifier: ^8.23.1
         version: 8.23.1
@@ -1297,6 +1312,46 @@ packages:
 
   '@lit/reactive-element@2.1.2':
     resolution: {integrity: sha512-pbCDiVMnne1lYUIaYNN5wrwQXDtHaYtg7YEFPeW+hws6U47WeFvISGUWekPGKWOP1ygrs0ef0o1VJMk1exos5A==}
+
+  '@llamaindex/liteparse-darwin-arm64@2.26.0':
+    resolution: {integrity: sha512-i+INkFdoohKD4XSIOxzSwQQ0ML73/Jkr3FcZuodVn6rfWALB5G2lAr1xGKqSYD17zW4CXkoQraM6RI4/ed2WJg==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@llamaindex/liteparse-darwin-x64@2.26.0':
+    resolution: {integrity: sha512-6c1kuqnLt235+quLKYOlTkmIGggNuUg1IWqMRnfIikgHxX2TjhEev4RRMKYVvBRON06isizH2YAKzcZnRfps7w==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@llamaindex/liteparse-linux-arm64-gnu@2.26.0':
+    resolution: {integrity: sha512-AyQtKK4o0NecObiy4hsSAnO4nHrqh7Llvx6FGBpE7Lqp/4wxkhTtkYaBuJmAPRjcwIz2i/x3FEQv/X8C6fqFrg==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@llamaindex/liteparse-linux-x64-gnu@2.26.0':
+    resolution: {integrity: sha512-NWnsTVl/jTx/15lC/mhzeKPxRNHFrdehXN9PkDmMsIw+ngOtdSt8j1VFu2czvJH+9+qqGV0hvJ6IBwlmThwZVw==}
+    cpu: [x64]
+    os: [linux]
+
+  '@llamaindex/liteparse-linux-x64-musl@2.26.0':
+    resolution: {integrity: sha512-Wz9VAwjBUNeQbN79wzoq/1Pi6xVQNbuuKrX56Y6Y2J0PtwIFKdLtQOsOYEJbu//zxCbRjDGwumKxTpZcCui5sw==}
+    cpu: [x64]
+    os: [linux]
+
+  '@llamaindex/liteparse-win32-arm64-msvc@2.26.0':
+    resolution: {integrity: sha512-b6rilz7ykbaWex6CIAzlSOQaSOvtmZcIIp2KOIz2BACt8W9eBLNtx4ThsxlJ2WvNVy0DKzyjbe9cV9+YQ33Q1Q==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@llamaindex/liteparse-win32-x64-msvc@2.26.0':
+    resolution: {integrity: sha512-BjqxqOHuA37E0vgPwjHOIoY1tPC5RT/25E5iWR/Fnn/o6/Vd2I1njFUKqn0k6qM2VFtdmSSdCILlcPwFnq0CGQ==}
+    cpu: [x64]
+    os: [win32]
+
+  '@llamaindex/liteparse@2.26.0':
+    resolution: {integrity: sha512-ld9F05kKEIE8Hb/wm/rThrlRYOvgpF3YT1Zvfd6wY/cviVG/bFtj0jeslF/pYn9uF+HxkUaDgLMWXRLmaqoqIw==}
+    engines: {node: '>=18.0.0'}
+    hasBin: true
 
   '@lukeed/csprng@1.1.0':
     resolution: {integrity: sha512-Z7C/xXCiGWsg0KuKsHTKJxbWhpI3Vs5GwLfOean7MGyVFGqdRgBbAjOCh6u4bbjPc/8MJ2pZmK/0DLdCbivLDA==}
@@ -2501,6 +2556,10 @@ packages:
 
   comma-separated-tokens@2.0.3:
     resolution: {integrity: sha512-Fu4hJdvzeylCfQPp9SGWidpzrMs7tTrlu6Vb8XGaRGck8QSNZJJp538Wrb60Lax4fPwR64ViY468OIUTbRlGZg==}
+
+  commander@12.1.0:
+    resolution: {integrity: sha512-Vw8qHK3bZM9y/P10u3Vib8o/DdkvA2OtPtZvD871QKjy74Wj1WSKFILMPRPSdUSx5RFK1arlJzEtA4PkFgnbuA==}
+    engines: {node: '>=18'}
 
   commander@7.2.0:
     resolution: {integrity: sha512-QrWXB+ZQSVPmIWIhtEO9H+gwHaMGYiF5ChvoJ+K9ZGHG/sVsa6yiesAD1GC/x46sET00Xlwo1u49RVVVzvcSkw==}
@@ -6348,6 +6407,39 @@ snapshots:
     dependencies:
       '@lit-labs/ssr-dom-shim': 1.6.0
 
+  '@llamaindex/liteparse-darwin-arm64@2.26.0':
+    optional: true
+
+  '@llamaindex/liteparse-darwin-x64@2.26.0':
+    optional: true
+
+  '@llamaindex/liteparse-linux-arm64-gnu@2.26.0':
+    optional: true
+
+  '@llamaindex/liteparse-linux-x64-gnu@2.26.0':
+    optional: true
+
+  '@llamaindex/liteparse-linux-x64-musl@2.26.0':
+    optional: true
+
+  '@llamaindex/liteparse-win32-arm64-msvc@2.26.0':
+    optional: true
+
+  '@llamaindex/liteparse-win32-x64-msvc@2.26.0':
+    optional: true
+
+  '@llamaindex/liteparse@2.26.0':
+    dependencies:
+      commander: 12.1.0
+    optionalDependencies:
+      '@llamaindex/liteparse-darwin-arm64': 2.26.0
+      '@llamaindex/liteparse-darwin-x64': 2.26.0
+      '@llamaindex/liteparse-linux-arm64-gnu': 2.26.0
+      '@llamaindex/liteparse-linux-x64-gnu': 2.26.0
+      '@llamaindex/liteparse-linux-x64-musl': 2.26.0
+      '@llamaindex/liteparse-win32-arm64-msvc': 2.26.0
+      '@llamaindex/liteparse-win32-x64-msvc': 2.26.0
+
   '@lukeed/csprng@1.1.0': {}
 
   '@lukeed/uuid@2.0.1':
@@ -7602,6 +7694,8 @@ snapshots:
       delayed-stream: 1.0.0
 
   comma-separated-tokens@2.0.3: {}
+
+  commander@12.1.0: {}
 
   commander@7.2.0: {}
 

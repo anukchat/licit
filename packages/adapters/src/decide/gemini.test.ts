@@ -23,6 +23,22 @@ describe("geminiDecider", () => {
     });
   });
 
+  it("waits as long as it is told to when the quota is used up, if it may", async () => {
+    const waits: number[] = [];
+    const replies = [
+      reply({ error: { message: "Please retry in 27s." } }, 429),
+      reply({ answers: { a: { noul: 0.4 } } }),
+    ];
+    const decider = geminiDecider({
+      apiKey: "k",
+      retries: 1,
+      wait: async (ms) => void waits.push(ms),
+      fetch: async () => replies.shift() as Response,
+    });
+    expect(await decider.yes("x", { a: "?" })).toEqual({ a: 0.4 });
+    expect(waits).toEqual([28_000]);
+  });
+
   it.each([
     ["refuses", reply({ error: { message: "quota" } }, 429), "429"],
     ["leaves a question out", reply({ answers: {} }), "no answer"],

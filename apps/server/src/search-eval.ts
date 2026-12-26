@@ -9,7 +9,7 @@ const file = new URL("../../../evals/search.json", import.meta.url);
 const sets: { tune: Case[]; heldOut: Case[] } = JSON.parse(await readFile(file, "utf8"));
 const words = await openPostgresLibrary(config.DATABASE_URL);
 const key = config.GEMINI_API_KEY;
-const library = key ? judged(words, geminiDecider({ apiKey: key })) : words;
+const library = key ? judged(words, geminiDecider({ apiKey: key, retries: 5 })) : words;
 console.log(key ? "Word search, ordered by the decision model" : "Word search alone");
 
 for (const name of ["tune", "heldOut"] as const) {
