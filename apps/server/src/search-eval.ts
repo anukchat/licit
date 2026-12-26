@@ -12,10 +12,20 @@ const sets: { tune: Case[]; heldOut: Case[]; fresh: Case[] } = JSON.parse(
 );
 const words = await openLibrary();
 const model = decider({ retries: 5 });
-const library = model ? judged(words, model) : words;
-const search = config.LECIT_MEANING ? "Word and meaning search" : "Word search";
+const library = model ? judged(words, model, { outline: config.LECIT_OUTLINE }) : words;
+const search = config.LECIT_QMD
+  ? "Search"
+  : config.LECIT_MEANING
+    ? "Word and meaning search"
+    : "Word search";
 const outline = model ? await words.sections() : [];
-const added = config.LECIT_EXPAND ? `, with terms added by ${config.LECIT_MODEL.modelId}` : "";
+const added = [
+  config.LECIT_QMD && `, by qmd${config.LECIT_QMD_RERANK ? " with its reranker" : ""}`,
+  config.LECIT_EXPAND && `, with terms added by ${config.LECIT_MODEL.modelId}`,
+  model && !config.LECIT_OUTLINE && ", without the outline",
+]
+  .filter(Boolean)
+  .join("");
 console.log(model ? `${search}${added}, ordered by ${model.name}` : `${search}${added} alone`);
 
 for (const name of ["tune", "heldOut", "fresh"] as const) {

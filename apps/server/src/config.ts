@@ -24,6 +24,11 @@ export const config = z
       .default("Xenova/bge-small-en-v1.5"),
     /** Search also with the law's likely words for a question, asked of LECIT_MODEL. */
     LECIT_EXPAND: z.stringbool().default(false),
+    /** Off leaves the outline out of judged search, to measure what it adds. */
+    LECIT_OUTLINE: z.stringbool().default(true),
+    /** Trial: a directory set up by `pnpm qmd` whose qmd index answers searches instead of ours. */
+    LECIT_QMD: z.string().optional(),
+    LECIT_QMD_RERANK: z.stringbool().default(true),
     /** Lets Google's decision model order search results and check answers. */
     GEMINI_API_KEY: z.string().optional(),
     /** TypeSafe's Jev decision model; used before Gemini when both keys are set. */

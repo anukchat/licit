@@ -17,6 +17,26 @@ if (url) {
     await client.end();
     expect(rows).toHaveLength(1);
   });
+  it("gives each section's words together", async () => {
+    const root = `/us/usc/t99/s${Date.now()}`;
+    const doc = `texts-${Date.now()}`;
+    const part = (id: string, path: string[], text: string) => ({
+      id,
+      doc,
+      path,
+      text,
+      tags: [],
+      cites: [],
+    });
+    const stored = await library;
+    await stored.put(doc, [
+      part(`${root}/a`, ["Title", "§ 1. Tax", "(a)"], "First."),
+      part(`${root}/b`, ["Title", "§ 1. Tax", "(b)"], "Second."),
+    ]);
+    const found = (await stored.texts()).filter((item) => item.doc === doc);
+    await stored.put(doc, []);
+    expect(found).toEqual([{ id: root, doc, title: "Title > § 1. Tax", text: "First.\nSecond." }]);
+  });
   afterAll(async () => (await library).close());
 } else {
   describe.skip("postgres library", () => it("needs DATABASE_URL", () => {}));

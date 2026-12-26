@@ -49,6 +49,23 @@ describe("judged search", () => {
     expect(found.map((item) => item.id)).toEqual(["/s9/a", "a"]);
   });
 
+  it("can leave the outline out, to measure what it adds", async () => {
+    const outlined: Library = {
+      ...library,
+      sections: async () => {
+        throw new Error("not to be read");
+      },
+    };
+    const decider: Decider = { yes: async () => ({ p0: 0.1, p1: 0.2, p2: 0.9 }) };
+    const failed: unknown[] = [];
+    const found = await judged(outlined, decider, {
+      outline: false,
+      onError: (error) => failed.push(error),
+    }).search("q", { limit: 1 });
+    expect(found.map((item) => item.id)).toEqual(["c"]);
+    expect(failed).toEqual([]);
+  });
+
   it("keeps the word search order when the model cannot be reached", async () => {
     const failed: unknown[] = [];
     const decider: Decider = {
@@ -56,7 +73,9 @@ describe("judged search", () => {
         throw new Error("down");
       },
     };
-    const found = await judged(library, decider, (error) => failed.push(error)).search("q");
+    const found = await judged(library, decider, { onError: (error) => failed.push(error) }).search(
+      "q",
+    );
     expect(found.map((item) => item.id)).toEqual(["a", "b", "c"]);
     expect(failed).toHaveLength(1);
   });

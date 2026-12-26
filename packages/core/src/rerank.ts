@@ -14,7 +14,10 @@ const OPENING = 3;
 export function judged(
   library: Library,
   decider: Decider,
-  onError: (error: unknown) => void = console.error,
+  {
+    onError = console.error,
+    outline = true,
+  }: { onError?: (error: unknown) => void; outline?: boolean } = {},
 ): Library {
   let sections: Promise<Section[]> | undefined;
   async function outlined(query: string): Promise<Passage[]> {
@@ -35,7 +38,7 @@ export function judged(
       const matched = await library.search(query, { ...options, limit: CANDIDATES });
       // A tag or address already says where to look.
       const led =
-        options.tag || options.under
+        !outline || options.tag || options.under
           ? []
           : await outlined(query).catch((error) => {
               onError(error);

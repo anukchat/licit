@@ -7,7 +7,9 @@
     "eval": "node --env-file-if-exists=../../.env src/eval.ts",
     "extract": "node --env-file-if-exists=../../.env src/extract.ts",
     "library": "node --env-file-if-exists=../../.env src/library.ts",
-    "eval:search": "node --env-file-if-exists=../../.env src/search-eval.ts"
+    "eval:search": "node --env-file-if-exists=../../.env src/search-eval.ts",
+    "eval:recall": "node --env-file-if-exists=../../.env src/recall-eval.ts",
+    "qmd": "node --env-file-if-exists=../../.env src/qmd-index.ts"
   },
   "dependencies": {
     "@ag-ui/client": "1.0.5",

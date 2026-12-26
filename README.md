@@ -32,6 +32,8 @@ pnpm check:readers f   # reads files and reports any text or numbering lost
 pnpm extract f id      # facts from one section or paragraph of a file, using the model in .env
 pnpm library load f...   # store files as provisions; search, read and ask them (LECIT_LIBRARY=true for the app)
 pnpm library index       # read stored files for meaning too (LECIT_MEANING=true)
+pnpm qmd                 # trial: export the library to qmd and index it (LECIT_QMD=<dir>)
+pnpm eval:recall f.json  # share of each question's needed sections that search reaches
 ```
 
 ## Layout
