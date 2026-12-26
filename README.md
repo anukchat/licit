@@ -28,16 +28,18 @@ pnpm install
 pnpm start             # builds the screens and serves them with the API
 pnpm check             # lint, types, tests
 pnpm eval              # scores the model in .env against evals/cases.json
+pnpm check:readers f   # reads files and reports any text or numbering lost
+pnpm extract f id      # facts from one section or paragraph of a file, using the model in .env
 ```
 
 ## Layout
 
-| Path                | Holds                                                         |
-| ------------------- | ------------------------------------------------------------- |
-| `apps/web`          | Screens                                                       |
-| `apps/server`       | API and the wiring that picks adapters                        |
-| `computer`          | Image of the agent's computer                                 |
-| `packages/domain`   | Legal data shapes and rules                                   |
-| `packages/ports`    | Interfaces and their contract tests                           |
-| `packages/core`     | Research over the source catalogue                            |
-| `packages/adapters` | Sessions, documents, sources, storage, jobs, checks, computer |
+| Path                | Holds                                                          |
+| ------------------- | -------------------------------------------------------------- |
+| `apps/web`          | Screens                                                        |
+| `apps/server`       | API and the wiring that picks adapters                         |
+| `computer`          | Image of the agent's computer                                  |
+| `packages/domain`   | Legal data shapes and rules                                    |
+| `packages/ports`    | Interfaces and their contract tests                            |
+| `packages/core`     | Research over the source catalogue, fact extraction            |
+| `packages/adapters` | Sessions, readers, extraction, storage, jobs, checks, computer |

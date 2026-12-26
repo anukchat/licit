@@ -15,6 +15,7 @@
     "start": "pnpm build && pnpm --filter @lecit/server start",
     "test": "vitest run",
     "eval": "pnpm --filter @lecit/server eval",
+    "extract": "pnpm --filter @lecit/server extract",
     "check:readers": "node --max-old-space-size=4096 packages/adapters/src/readers/check.ts"
   },
   "devDependencies": {
