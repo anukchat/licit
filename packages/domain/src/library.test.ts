@@ -128,6 +128,26 @@ describe("passages", () => {
     expect(passages(tree, { doc: "d" })[0]?.tags).toContain("amends");
   });
 
+  it("keeps with an amendment the date from which it applies", () => {
+    const part = (id: string, text: string): Part => ({ kind: "subsection", id, body: [text] });
+    const tree: Part = {
+      kind: "section",
+      id: "/pl/s1",
+      body: [
+        part("/pl/s1/a", "Section 6041(a) is amended by striking “$600”."),
+        part(
+          "/pl/s1/b",
+          "The amendments made by this section shall apply with respect to payments made after December 31, 2025.",
+        ),
+      ],
+    };
+    const found = passages(tree, { doc: "d" });
+    expect(found[0]?.applies).toBe(
+      "shall apply with respect to payments made after December 31, 2025.",
+    );
+    expect(found[1]?.applies).toBeUndefined();
+  });
+
   it("marks what is only proposed", () => {
     const tree: Part = { kind: "section", id: "H1", body: ["Words."] };
     expect(passages(tree, { doc: "hr1", proposed: true })[0]?.tags).toEqual(["proposed"]);

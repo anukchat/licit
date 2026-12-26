@@ -72,9 +72,14 @@ export function libraryAgent(library: Library): Agent {
       if (!all.length && !found.citedByTotal)
         return { output: `Nothing at ${address}. Search for it.` };
       const cites = [...new Set(all.flatMap((p) => p.cites))];
-      const citedBy = found.citedBy.map(
-        ({ id, tags, path }) => `${id} [${tags.join(",")}] ${heading(path)}`,
-      );
+      // What an amendment says, and from when, is what decides an answer, so it is shown.
+      let shown = 0;
+      const citedBy = found.citedBy.map(({ id, tags, path, text, applies }) => {
+        const line = `${id} [${tags.join(",")}] ${heading(path)}`;
+        if (!tags.includes("amends") || shown++ >= 12) return line;
+        const when = applies ? `\n  It ${clip(applies, 200)}` : "";
+        return `${line}\n  ${clip(text, 300)}${when}`;
+      });
       const output = [
         all[0] && all[0].path.join(" > "),
         show(all),

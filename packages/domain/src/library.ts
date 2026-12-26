@@ -12,11 +12,15 @@ export const Passage = z.object({
   text: z.string(),
   tags: z.array(z.string()),
   cites: z.array(z.string()),
+  /** For an amendment, the words saying from when it applies. */
+  applies: z.string().optional(),
 });
 export type Passage = z.infer<typeof Passage>;
 
 const DEFINITION = /\bterm\s+[“"‘'][^”"’']+[”"’']\s+(?:means|includes)\b/i;
 const AMENDS = /\b(?:is|are) (?:further )?(?:amended|repealed)\b/i;
+const APPLIES =
+  /amendments? made by this (?:section|subsection) (shall (?:apply|take effect)[^.]*(?:\.\d[^.]*)*\.)/i;
 const REGULATION = new RegExp(String.raw`^(?:§\s*)?(${SECTION})((?:\([^)]*\))*)$`);
 
 // Codes a law may name once and then cite by section number alone.
@@ -62,7 +66,14 @@ export function passages(tree: Part, options: Reading): Passage[] {
     return times > 1 ? `${id}-${times}` : id;
   };
 
-  const visit = (part: Part, parent: string, above: string[], section = options.section) => {
+  const visit = (
+    part: Part,
+    parent: string,
+    above: string[],
+    section = options.section,
+    from?: string,
+  ) => {
+    const applies = (part.kind === "section" && APPLIES.exec(textOf(part))?.[1]) || from;
     const means = (scoped && declared(part)) || section;
     const headed = part.heading && !parent.startsWith("/");
     const id = part.id
@@ -80,6 +91,7 @@ export function passages(tree: Part, options: Reading): Passage[] {
         found.set(id, passage);
       }
       passage.text = [passage.text, text].filter(Boolean).join("\n");
+      if (applies && AMENDS.test(passage.text)) passage.applies = applies;
       passage.cites.push(...(part.cites ?? []));
       passage.cites.push(...citations(text, { ...options, ...(means && { section: means }) }));
     }
@@ -92,7 +104,7 @@ export function passages(tree: Part, options: Reading): Passage[] {
       }
       children = true;
       const leadIn = leadsInto(lead);
-      visit(item, id, leadIn ? [...path, leadIn] : path, means);
+      visit(item, id, leadIn ? [...path, leadIn] : path, means, applies);
     }
   };
   visit(tree, options.doc, []);

@@ -63,7 +63,12 @@ export function describeLibrary(name: string, open: () => Promise<Library>): voi
       expect(found.passage).toBeUndefined();
       expect(found.under.map((p) => p.id)).toEqual([`${root}/s1/a`, `${root}/s1/b`]);
       expect(found.citedBy).toEqual([
-        { id: `${root}/r1`, path: ["Return of information as to payments"], tags: [] },
+        {
+          id: `${root}/r1`,
+          path: ["Return of information as to payments"],
+          tags: [],
+          text: "A return is required for $600 or more.",
+        },
       ]);
       expect(found.citedByTotal).toBe(1);
     });
@@ -74,11 +79,15 @@ export function describeLibrary(name: string, open: () => Promise<Library>): voi
       await library.put(`more-${run}`, [
         citing("/c1", []),
         citing("/c2", ["amends", "proposed"]),
-        citing("/c3", ["amends"]),
+        { ...citing("/c3", ["amends"]), applies: "after December 31, 2025." },
       ]);
       const found = await library.get(`${root}/s1/b`);
       expect(found.citedBy.map((c) => c.id.slice(root.length))).toEqual(["/c3", "/c1", "/c2"]);
       expect(found.citedByTotal).toBe(3);
+      expect(found.citedBy[0]).toMatchObject({
+        text: "Words.",
+        applies: "after December 31, 2025.",
+      });
       await library.put(`more-${run}`, []);
     });
 

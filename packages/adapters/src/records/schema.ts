@@ -28,6 +28,7 @@ export const passages = pgTable(
     heading: text().notNull(),
     text: text().notNull(),
     tags: text().array().notNull(),
+    applies: text(),
     // Headings weigh more than the words under them.
     words: tsvector().generatedAlwaysAs(
       sql`setweight(to_tsvector('english', heading), 'A') || to_tsvector('english', text)`,

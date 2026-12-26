@@ -33,9 +33,9 @@ export async function openPostgresLibrary(
       .select()
       .from(citations)
       .where(sql`${citations.source} in ${rows.map((row) => row.id)}`);
-    return rows.map(({ id, doc, path, text, tags }) => {
+    return rows.map(({ id, doc, path, text, tags, applies }) => {
       const cites = cited.filter((c) => c.source === id && c.doc === doc).map((c) => c.target);
-      return { id, doc, path, text, tags, cites };
+      return { id, doc, path, text, tags, cites, ...(applies && { applies }) };
     });
   }
 
@@ -104,7 +104,13 @@ export async function openPostgresLibrary(
         .where(linking);
       // What changes a provision matters most to someone reading it.
       const citedBy = await db
-        .select({ id: passages.id, path: passages.path, tags: passages.tags })
+        .select({
+          id: passages.id,
+          path: passages.path,
+          tags: passages.tags,
+          text: passages.text,
+          applies: passages.applies,
+        })
         .from(passages)
         .where(
           sql`(${passages.id}, ${passages.doc}) in (${db
@@ -121,7 +127,7 @@ export async function openPostgresLibrary(
       return {
         ...(passage && { passage }),
         under: found.filter((item) => item !== passage),
-        citedBy,
+        citedBy: citedBy.map(({ applies, ...item }) => ({ ...item, ...(applies && { applies }) })),
         citedByTotal: count?.total ?? 0,
       };
     },

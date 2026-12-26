@@ -20,7 +20,15 @@ const library: Library = {
       ? { under: [], citedBy: [], citedByTotal: 0 }
       : {
           under: [passage("/s1/a", "Payors shall file.")],
-          citedBy: [{ id: "/r1", path: ["Return of information"], tags: ["amends"] }],
+          citedBy: [
+            {
+              id: "/r1",
+              path: ["Return of information"],
+              tags: ["amends"],
+              text: "Section 1 is amended by striking $600.",
+              applies: "shall apply after 2025.",
+            },
+          ],
           citedByTotal: 7,
         },
 };
@@ -44,7 +52,9 @@ describe("libraryAgent", () => {
     const output = await run("read", { address: "/s1" });
     expect(output).toContain("/s1/a: Payors shall file.");
     expect(output).toContain("Cites: /us/usc/t26/s6042");
-    expect(output).toContain("Cited by 7, such as:\n/r1 [amends] Return of information");
+    expect(output).toContain(
+      "Cited by 7, such as:\n/r1 [amends] Return of information\n  Section 1 is amended by striking $600.\n  It shall apply after 2025.",
+    );
     expect(await run("read", { address: "/nowhere" })).toContain("Nothing at /nowhere");
   });
 
