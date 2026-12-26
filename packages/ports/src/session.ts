@@ -1,6 +1,7 @@
 import type { z } from "zod";
 
-export type ToolContext = { sessionId: string };
+/** The signal aborts when the host shuts down or the turn is stopped. */
+export type ToolContext = { sessionId: string; signal: AbortSignal };
 
 export type Tool<Args = unknown> = {
   name: string;
