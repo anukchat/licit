@@ -40,9 +40,14 @@ export const congressBill: Schema = {
   id: ({ attribs }) => attribs.id,
 };
 
-const ECFR_PARTS = /^(DIV\d?|P|FP.*|TABLE|TR|EXAMPLE|EXTRACT|NOTE|EDNOTE|FTNT|CITA)$/;
-const ECFR_BLOCKS = /^(TD|TH|LI|PSPACE|HED\d?|HD\d|CAPTION|AUTH|SOURCE|br|STARS)$/;
-const ECFR_KINDS: Record<string, string> = { P: "paragraph", TABLE: "table", TR: "row" };
+const ECFR_PARTS = /^(DIV\d?|P|PSPACE|FP.*|TABLE|TR|EXAMPLE|EXTRACT|NOTE|EDNOTE|FTNT|CITA)$/;
+const ECFR_BLOCKS = /^(TD|TH|LI|HED\d?|HD\d|CAPTION|AUTH|SOURCE|br|STARS)$/;
+const ECFR_KINDS: Record<string, string> = {
+  P: "paragraph",
+  PSPACE: "paragraph",
+  TABLE: "table",
+  TR: "row",
+};
 
 export const ecfr: Schema = {
   role({ name }) {

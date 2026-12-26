@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { lostText, type Part } from "@lecit/domain";
+import { lostText, nestNumbered, type Part } from "@lecit/domain";
 import { load } from "cheerio";
 import { detect, readDocument } from "./read.ts";
 
@@ -35,11 +35,14 @@ for (const file of process.argv.slice(2)) {
   const started = performance.now();
   const bytes = await readFile(file);
   const kind = await detect(bytes);
-  const tree = await readDocument(bytes);
+  const read = await readDocument(bytes);
+  // Only regulations show their levels through numbers alone.
+  const { tree, problems } = kind === "ecfr" ? nestNumbered(read) : { tree: read, problems: [] };
   const seconds = ((performance.now() - started) / 1000).toFixed(1);
   const lost = lostText(tree, sourceText(kind, bytes.toString("utf8")));
   console.log(file, kind, `${(bytes.length / 1e6).toFixed(1)} MB`, `${seconds}s`);
   console.log("  text:", lost ? `DIFFERS ${JSON.stringify(lost)}` : "all kept, in order");
+  if (kind === "ecfr") console.log("  numbering:", problems.length, "numbers that do not follow");
   const top = [...count(tree, new Map())].sort((a, b) => b[1] - a[1]).slice(0, 8);
   console.log("  parts:", top.map(([name, n]) => `${name} ${n}`).join(", "));
 }

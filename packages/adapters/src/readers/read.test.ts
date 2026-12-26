@@ -15,6 +15,7 @@ const ECFR = `<?xml version="1.0"?>
 <ECFR><DIV8 N="1.6041-1" TYPE="SECTION">
 <HEAD>§ 1.6041-1   Return of information.</HEAD>
 <P>(a) <I>General rule</I>—(1) Every person &amp; business.</P>
+<EXAMPLE><HED>Example 1.</HED><PSPACE>(i) Facts.</PSPACE></EXAMPLE>
 <CITA TYPE="N">[T.D. 9431]</CITA>
 </DIV8></ECFR>`;
 
@@ -71,6 +72,7 @@ describe("readDocument", () => {
     expect(find(tree, "cita").map(textOf)).toEqual(["[T.D. 9431]"]);
     expect(find(tree, "paragraph").map(textOf)).toEqual([
       "(a) General rule—(1) Every person & business.",
+      "(i) Facts.",
     ]);
   });
 
