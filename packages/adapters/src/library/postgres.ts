@@ -1,4 +1,4 @@
-import { chunks, interleave, type Passage } from "@lecit/domain";
+import { interleave, type Passage } from "@lecit/domain";
 import type { Embedder, Library, Search } from "@lecit/ports";
 import { and, asc, eq, like, or, type SQL, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
