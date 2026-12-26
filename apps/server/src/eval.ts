@@ -1,9 +1,9 @@
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { builtinModels } from "@earendil-works/pi-ai/providers/all";
 import { memoryRecords, webConnector } from "@lecit/adapters";
 import { config } from "./config.ts";
+import { modelsFor } from "./models.ts";
 import { type Case, score } from "./score.ts";
 import { wire } from "./wire.ts";
 
@@ -13,7 +13,7 @@ const directory = mkdtempSync(join(tmpdir(), "lecit-eval-"));
 const { research, records, host } = wire({
   records: memoryRecords(),
   connector: webConnector(),
-  models: builtinModels(),
+  models: modelsFor(config.LECIT_MODEL),
   model: config.LECIT_MODEL,
   directory,
 });
