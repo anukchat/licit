@@ -2,6 +2,7 @@ export * from "./checks/llm.ts";
 export * from "./computer/docker.ts";
 export * from "./documents/html.ts";
 export * from "./documents/web.ts";
+export * from "./extract/llm.ts";
 export * from "./jobs/pgboss.ts";
 export * from "./models/freeai.ts";
 export * from "./readers/read.ts";
