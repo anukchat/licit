@@ -279,6 +279,8 @@ function setMenu() {
 
 async function start() {
   await app.whenReady();
+  // A packaged app has the icon in its bundle; a development run shows Electron's without this.
+  if (!app.isPackaged) app.dock?.setIcon(join(import.meta.dirname, "../build/icon.png"));
   setMenu();
   handle("read", currentView);
   handle("status", () => readStatus(url, machine()));
