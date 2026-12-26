@@ -1,12 +1,10 @@
-import { fileURLToPath } from "node:url";
 import type { Passage } from "@lecit/domain";
 import type { Library } from "@lecit/ports";
 import { and, asc, eq, like, or, type SQL, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
-import { migrate } from "drizzle-orm/node-postgres/migrator";
+import { migrateAlone } from "../records/migrate.ts";
 import { citations, passages } from "../records/schema.ts";
 
-const migrationsFolder = fileURLToPath(new URL("../../migrations", import.meta.url));
 const BATCH = 1000;
 const CITED_BY = 40;
 const UNDER = 500;
@@ -27,7 +25,7 @@ export async function openPostgresLibrary(
   url: string,
 ): Promise<Library & { close(): Promise<void> }> {
   const db = drizzle(url);
-  await migrate(db, { migrationsFolder });
+  await migrateAlone(db);
 
   async function complete(rows: (typeof passages.$inferSelect)[]): Promise<Passage[]> {
     if (!rows.length) return [];

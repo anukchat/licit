@@ -1,18 +1,15 @@
-import { fileURLToPath } from "node:url";
 import { Answer, Entry, Matter, SessionRecord, Snapshot } from "@lecit/domain";
 import type { Records } from "@lecit/ports";
 import { asc, desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
-import { migrate } from "drizzle-orm/node-postgres/migrator";
+import { migrateAlone } from "./migrate.ts";
 import { answers, entries, matters, originals, sessions, snapshots } from "./schema.ts";
-
-const migrationsFolder = fileURLToPath(new URL("../../migrations", import.meta.url));
 
 export async function openPostgresRecords(
   url: string,
 ): Promise<Records & { close(): Promise<void> }> {
   const db = drizzle(url);
-  await migrate(db, { migrationsFolder });
+  await migrateAlone(db);
   const first = <T>(rows: { data: unknown }[], schema: { parse(data: unknown): T }) =>
     rows[0] && schema.parse(rows[0].data);
 
