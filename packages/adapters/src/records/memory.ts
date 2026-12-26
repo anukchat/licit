@@ -1,5 +1,5 @@
 import type { Answer, Entry, Matter, SessionRecord, Snapshot } from "@lecit/domain";
-import type { Records } from "@lecit/ports";
+import type { Fetched, Records } from "@lecit/ports";
 
 export function memoryRecords(): Records {
   const snapshots = new Map<string, Snapshot>();
@@ -7,6 +7,7 @@ export function memoryRecords(): Records {
   const answers = new Map<string, Answer>();
   const sessions = new Map<string, SessionRecord>();
   const logs = new Map<string, Entry[]>();
+  const originals = new Map<string, Fetched>();
   return {
     saveSnapshot: async (snapshot) => void snapshots.set(snapshot.id, snapshot),
     snapshot: async (id) => snapshots.get(id),
@@ -14,6 +15,10 @@ export function memoryRecords(): Records {
       [...snapshots.values()]
         .filter((snapshot) => snapshot.sourceId === sourceId)
         .sort((a, b) => b.fetchedAt.localeCompare(a.fetchedAt))[0],
+    saveOriginal: async (snapshotId, document) => {
+      if (!originals.has(snapshotId)) originals.set(snapshotId, document);
+    },
+    original: async (snapshotId) => originals.get(snapshotId),
     saveMatter: async (matter) => void matters.set(matter.id, matter),
     matter: async (id) => matters.get(id),
     matters: async () =>

@@ -58,4 +58,14 @@ describe("api", () => {
     const form = { method: "POST", body: "{}" };
     expect((await api.request("/api/watch", form)).status).toBe(415);
   });
+
+  it("serves a saved page with the passage marked and scripts shut off", async () => {
+    const api = await app();
+    const page = await api.request("/api/snapshots/law@1/page?mark=B1");
+    const policy = page.headers.get("content-security-policy");
+    expect(policy).toContain("sandbox allow-scripts;");
+    expect(policy).toMatch(/script-src 'sha256-[^']+';/);
+    expect(await page.text()).toContain('id="lecit-B1" class="lecit-cited">A rule.');
+    expect((await api.request("/api/snapshots/nope/page")).status).toBe(404);
+  });
 });

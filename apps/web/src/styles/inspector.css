@@ -67,38 +67,12 @@
   background: none;
   padding: 2px;
 }
-.paper {
+.source iframe {
   flex: 1;
-  overflow-y: auto;
-  padding: 1rem 1.5rem 3rem;
-  font: 1rem / 1.65 var(--serif);
-}
-.paper p {
-  border-left: 3px solid transparent;
-  margin: 0 0 0.6rem;
-  padding: 0.15rem 0.75rem;
-  overflow-wrap: anywhere;
-}
-.paper p.marked {
-  border-left-color: var(--mark-edge);
-  background: color-mix(in srgb, var(--mark) 55%, transparent);
-}
-.paper p.current {
-  background: var(--mark);
-}
-.number {
-  display: block;
-  color: var(--ink-soft);
-  font: 600 0.65rem var(--sans);
-}
-.more {
-  display: block;
-  margin: 0.5rem auto;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: none;
-  padding: 0.25rem 0.9rem;
-  font: 0.8rem var(--sans);
+  width: 100%;
+  border: 0;
+  /* Official pages are written for a light background. */
+  background: #fff;
 }
 .map {
   display: flex;

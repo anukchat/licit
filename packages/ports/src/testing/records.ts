@@ -70,6 +70,16 @@ export function describeRecords(name: string, open: () => Promise<Records>) {
       expect(await records.entries(matterId)).toEqual([asked, looked]);
     });
 
+    it("keeps the first downloaded copy of a snapshot byte for byte", async () => {
+      const records = await open();
+      const snapshotId = id();
+      const page = { bytes: new Uint8Array([60, 0, 200, 62]), contentType: "text/html" };
+      await records.saveOriginal(snapshotId, page);
+      await records.saveOriginal(snapshotId, { ...page, bytes: new Uint8Array([1]) });
+      expect(await records.original(snapshotId)).toEqual(page);
+      expect(await records.original(id())).toBeUndefined();
+    });
+
     it("lists only unfinished sessions", async () => {
       const records = await open();
       const session = {

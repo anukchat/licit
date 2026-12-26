@@ -8,4 +8,6 @@ export interface SourceConnector {
 
 export interface DocumentParser {
   parse(document: Fetched): Promise<Block[]>;
+  /** The document as a page without scripts, each block findable as `lecit-<id>`. */
+  annotate(document: Fetched, options: { marked: string[]; url: string }): Promise<string>;
 }

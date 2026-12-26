@@ -37,7 +37,7 @@ describe("verifyAnswer", () => {
 
   it("rejects a block id that does not exist", () => {
     const [checked] = verifyAnswer([claim("The threshold rose.", "B9")], [law]);
-    expect(checked?.problems).toEqual(["Block B9 is not in law@1."]);
+    expect(checked?.problems).toEqual(["A passage it points to could not be found in the source."]);
   });
 
   it("rejects an amount or year the cited text does not contain", () => {

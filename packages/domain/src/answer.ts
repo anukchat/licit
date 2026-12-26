@@ -32,7 +32,7 @@ export function verifyAnswer(claims: Claim[], snapshots: Snapshot[]): CheckedCla
       for (const blockId of blockIds) {
         const block = byId.get(snapshotId)?.blocks.find((candidate) => candidate.id === blockId);
         if (block) quotes.push({ snapshotId, blockId, text: block.text });
-        else problems.push(`Block ${blockId} is not in ${snapshotId}.`);
+        else problems.push("A passage it points to could not be found in the source.");
       }
     }
     if (problems.length === 0) {
@@ -41,6 +41,11 @@ export function verifyAnswer(claims: Claim[], snapshots: Snapshot[]): CheckedCla
         if (!quoted.has(figure)) problems.push(`${figure} is not in the cited text.`);
       }
     }
-    return { ...claim, quotes, problems, status: problems.length ? "unsupported" : "supported" };
+    return {
+      ...claim,
+      quotes,
+      problems: [...new Set(problems)],
+      status: problems.length ? "unsupported" : "supported",
+    };
   });
 }

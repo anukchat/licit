@@ -2,7 +2,6 @@ import { useAgent, useRenderTool } from "@copilotkit/react-core/v2";
 import {
   BookOpen,
   Check,
-  CircleHelp,
   LibraryBig,
   Loader,
   RefreshCw,
@@ -14,6 +13,7 @@ import type { ReactNode } from "react";
 import { z } from "zod";
 import { AnswerCard } from "./AnswerCard.tsx";
 import { useMatter } from "./context.ts";
+import { Question } from "./Question.tsx";
 
 type StepProps = { icon: ReactNode; running: boolean; children: ReactNode };
 
@@ -74,22 +74,16 @@ export function useStepRenderers() {
     group: false,
     render: ({ status, parameters }) => (
       <Step icon={<BookOpen size={15} />} running={status !== "complete"}>
-        Read around {parameters.from} in <SourceName id={parameters.snapshotId} />
+        Read more of <SourceName id={parameters.snapshotId} />
       </Step>
     ),
   });
   useRenderTool({
     name: "ask_user",
-    parameters: z.object({ question: z.string() }),
+    parameters: z.object({ question: z.string(), options: z.array(z.string()).optional() }),
     group: false,
     render: ({ parameters }) => (
-      <div className="ask">
-        <CircleHelp size={18} aria-hidden />
-        <div>
-          <p className="eyebrow">Lecit needs one detail</p>
-          <p>{parameters.question}</p>
-        </div>
-      </div>
+      <Question question={parameters.question} options={parameters.options} />
     ),
   });
   useRenderTool({

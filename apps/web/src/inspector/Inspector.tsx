@@ -2,7 +2,7 @@ import { X } from "lucide-react";
 import { useState } from "react";
 import { useMatter } from "../matter/context.ts";
 import { ClaimMap } from "./ClaimMap.tsx";
-import { SourceView } from "./SourceView.tsx";
+import { SourcePage } from "./SourcePage.tsx";
 
 const TABS = { source: "Source", map: "Map" } as const;
 
@@ -31,7 +31,7 @@ export function Inspector({ shown, close }: { shown: boolean; close: () => void 
         </button>
       </header>
       {tab === "source" ? (
-        <SourceView />
+        <SourcePage />
       ) : (
         <ClaimMap
           onOpen={(quote) => {

@@ -1,4 +1,4 @@
-import { type CheckedClaim, Claim, type Source, verifyAnswer } from "@lecit/domain";
+import { type CheckedClaim, Claim, type Snapshot, type Source, verifyAnswer } from "@lecit/domain";
 import { type Agent, defineTool, type SupportChecker } from "@lecit/ports";
 import { z } from "zod";
 import { updateMatter } from "./matters.ts";
@@ -31,6 +31,25 @@ export function researchAgent(options: ResearchAgentOptions): Agent {
     return { ...claim, status: "unsupported", problems };
   }
 
+  /** Only the latest version of a source may be cited, by its snapshot id or the source's. */
+  async function resolve(claims: Claim[]) {
+    const ids = [...new Set(claims.flatMap((c) => c.citations.map((x) => x.snapshotId)))];
+    const latest = new Map<string, Snapshot>();
+    for (const id of ids) {
+      const sourceId = (await records.snapshot(id))?.sourceId ?? id;
+      const snapshot = await records.latestSnapshot(sourceId);
+      if (snapshot && (snapshot.id === id || sourceId === id)) latest.set(id, snapshot);
+    }
+    const cited = claims.map((claim) => ({
+      ...claim,
+      citations: claim.citations.map((citation) => ({
+        ...citation,
+        snapshotId: latest.get(citation.snapshotId)?.id ?? citation.snapshotId,
+      })),
+    }));
+    return { cited, snapshots: [...latest.values()] };
+  }
+
   const listSources = defineTool({
     name: "list_sources",
     description: "List the official sources you may read, with their ids and legal weight.",
@@ -54,7 +73,8 @@ export function researchAgent(options: ResearchAgentOptions): Agent {
         (await records.latestSnapshot(sourceId)) ?? (await refresh(options, source)).snapshot;
       const found = searchBlocks(snapshot.blocks, query, 12);
       const lines = found.map((block) => `${block.id}: ${block.text.slice(0, 1200)}`);
-      return { output: `snapshot ${snapshot.id}\n${lines.join("\n") || "No match."}` };
+      const head = `snapshot ${snapshot.id}\nCite these blocks with snapshotId "${snapshot.id}".`;
+      return { output: `${head}\n${lines.join("\n") || "No match."}` };
     },
   });
 
@@ -74,8 +94,12 @@ export function researchAgent(options: ResearchAgentOptions): Agent {
 
   const askUser = defineTool({
     name: "ask_user",
-    description: "Ask the user one question and wait for the reply.",
-    parameters: z.object({ question: z.string().min(1) }),
+    description:
+      "Ask the user one question and wait for the reply. Give 2 to 4 short options when the likely answers are few.",
+    parameters: z.object({
+      question: z.string().min(1),
+      options: z.array(z.string().min(1)).max(4).optional(),
+    }),
     repeatable: true,
     async execute({ question }, { sessionId }) {
       await updateMatter(records, sessionId, { status: "needs_input", note: question });
@@ -90,19 +114,8 @@ export function researchAgent(options: ResearchAgentOptions): Agent {
     parameters: z.object({ claims: z.array(Claim).min(1) }),
     repeatable: true,
     async execute({ claims }, { sessionId }) {
-      const ids = [...new Set(claims.flatMap((c) => c.citations.map((x) => x.snapshotId)))];
-      // Only the latest version of a source may be cited.
-      const found = await Promise.all(
-        ids.map(async (id) => {
-          const snapshot = await records.snapshot(id);
-          const latest = snapshot && (await records.latestSnapshot(snapshot.sourceId));
-          return latest?.id === id ? latest : undefined;
-        }),
-      );
-      const verified = verifyAnswer(
-        claims,
-        found.filter((snapshot) => snapshot !== undefined),
-      );
+      const { cited, snapshots } = await resolve(claims);
+      const verified = verifyAnswer(cited, snapshots);
       const checked = await Promise.all(verified.map(check));
       const createdAt = new Date().toISOString();
       await records.saveAnswer({ matterId: sessionId, claims: checked, createdAt });
@@ -112,7 +125,10 @@ export function researchAgent(options: ResearchAgentOptions): Agent {
         ...(failed.length && { note: "Some statements could not be checked." }),
       });
       if (!failed.length) return { output: "Saved.", endTurn: true };
-      const lines = failed.map((claim) => `"${claim.text}": ${claim.problems.join(" ")}`);
+      const lines = failed.map(
+        (claim) =>
+          `"${claim.text}" cited ${JSON.stringify(claim.citations)}: ${claim.problems.join(" ")}`,
+      );
       return { output: `Saved with problems. Fix and submit again:\n${lines.join("\n")}` };
     },
   });

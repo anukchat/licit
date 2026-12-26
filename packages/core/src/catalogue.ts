@@ -12,6 +12,7 @@ export const catalogue: Source[] = [
     id: "cfr-1.6041-1",
     title: "26 CFR 1.6041-1, information returns",
     url: "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-26?part=1&section=1.6041-1",
+    webUrl: "https://www.ecfr.gov/current/title-26/section-1.6041-1",
     layer: "regulation",
   },
   {

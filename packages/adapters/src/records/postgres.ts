@@ -4,7 +4,7 @@ import type { Records } from "@lecit/ports";
 import { asc, desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
-import { answers, entries, matters, sessions, snapshots } from "./schema.ts";
+import { answers, entries, matters, originals, sessions, snapshots } from "./schema.ts";
 
 const migrationsFolder = fileURLToPath(new URL("../../migrations", import.meta.url));
 
@@ -33,6 +33,16 @@ export async function openPostgresRecords(
           .limit(1),
         Snapshot,
       ),
+    async saveOriginal(snapshotId, document) {
+      await db
+        .insert(originals)
+        .values({ snapshotId, ...document })
+        .onConflictDoNothing();
+    },
+    async original(snapshotId) {
+      const [row] = await db.select().from(originals).where(eq(originals.snapshotId, snapshotId));
+      return row && { bytes: row.bytes, contentType: row.contentType };
+    },
     async saveMatter(data) {
       await db
         .insert(matters)
