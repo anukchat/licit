@@ -71,7 +71,10 @@ describe("read_provision", () => {
 
   it("keeps with an amendment the words saying when it applies", async () => {
     const output = await read("/us/pl/119/21/s1");
-    expect(output).toContain("It shall apply to payments made after December 31, 2025.");
+    // One block, so that citing the amendment also cites when it applies.
+    expect(output).toMatch(
+      /B\d+: \/us\/pl\/119\/21\/s1: Section 6041\(a\) is amended\. It shall apply to payments made after December 31, 2025\./,
+    );
   });
 
   it("does not let a bill be cited", async () => {
