@@ -1,10 +1,53 @@
-import { boolean, customType, index, jsonb, pgTable, serial, text } from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+import {
+  boolean,
+  customType,
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  serial,
+  text,
+} from "drizzle-orm/pg-core";
 
 const bytea = customType<{ data: Uint8Array; driverData: Buffer }>({
   dataType: () => "bytea",
   toDriver: (value) => Buffer.from(value),
   fromDriver: (value) => new Uint8Array(value),
 });
+
+const tsvector = customType<{ data: string }>({ dataType: () => "tsvector" });
+
+export const passages = pgTable(
+  "passages",
+  {
+    id: text().notNull(),
+    doc: text().notNull(),
+    seq: integer().notNull(),
+    path: text().array().notNull(),
+    heading: text().notNull(),
+    text: text().notNull(),
+    tags: text().array().notNull(),
+    // Headings weigh more than the words under them.
+    words: tsvector().generatedAlwaysAs(
+      sql`setweight(to_tsvector('english', heading), 'A') || to_tsvector('english', text)`,
+    ),
+  },
+  (table) => [
+    index().on(table.doc),
+    index("passages_id_prefix").using("btree", sql`${table.id} text_pattern_ops`),
+    index().using("gin", table.words),
+  ],
+);
+
+export const citations = pgTable(
+  "citations",
+  { source: text().notNull(), doc: text().notNull(), target: text().notNull() },
+  (table) => [
+    index().on(table.doc),
+    index("citations_target_prefix").using("btree", sql`${table.target} text_pattern_ops`),
+  ],
+);
 
 export const snapshots = pgTable(
   "snapshots",

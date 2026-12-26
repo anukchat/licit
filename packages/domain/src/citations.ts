@@ -2,9 +2,11 @@
 export type CiteContext = { title?: string; section?: string };
 
 const LEVELS = String.raw`((?:\([0-9A-Za-z]{1,4}\))*)`;
-const CFR = new RegExp(String.raw`§§?\s*(\d+\.\d+[A-Za-z]?(?:-\d+[A-Z]?)?)${LEVELS}`, "g");
+/** A regulation section number, which may hold brackets: 301.6103(h)(2)-1. */
+export const SECTION = String.raw`\d+\.\d+[A-Za-z]?(?:(?:\([0-9A-Za-z]+\))*-\d+[A-Z]*)?`;
+const CFR = new RegExp(String.raw`§§?\s*(${SECTION})${LEVELS}`, "g");
 const USC = new RegExp(
-  String.raw`(?:\b(\d+)\s+U\.S\.C\.\s+|\bsections?\s+)(\d+[A-Z]{0,2}(?![.\d]))${LEVELS}(?!\s+of\s+(?:the|such|Public)\b)`,
+  String.raw`(?:\b(\d+)\s+U\.S\.C\.\s+|\b[Ss]ections?\s+)(\d+[A-Z]{0,2}(?![.\d]))${LEVELS}(?!\s+of\s+(?:the|such|Public)\b)`,
   "g",
 );
 const LAW = /\b(?:Public Law|Pub\. L\.)\s+(\d+)[-–](\d+)/g;

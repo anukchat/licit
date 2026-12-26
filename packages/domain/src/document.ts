@@ -4,6 +4,8 @@ export type Part = {
   id?: string;
   label?: string;
   heading?: string;
+  /** Addresses this part points to, as its publisher marked them. */
+  cites?: string[];
   body: (string | Part)[];
 };
 

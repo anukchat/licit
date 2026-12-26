@@ -67,6 +67,53 @@ describe("passages", () => {
     ]);
   });
 
+  it("addresses sections whose numbers hold brackets", () => {
+    const tree: Part = {
+      kind: "paragraph",
+      id: "301.6103(h)(2)-1(b)(ii)",
+      body: ["Words."],
+    };
+    expect(passages(tree, { doc: "d", title: "26" })[0]?.id).toBe(
+      "/us/cfr/t26/s301.6103(h)(2)-1/b/ii",
+    );
+  });
+
+  it("follows a law's own statement of which code its bare section numbers mean", () => {
+    const amend = (id: string): Part => ({
+      kind: "section",
+      id,
+      body: ["Section 6041(a) is amended."],
+    });
+    const tree: Part = {
+      kind: "pLaw",
+      body: [
+        {
+          kind: "title",
+          id: "/pl/t7",
+          body: [
+            {
+              kind: "section",
+              id: "/pl/s1",
+              body: [
+                "Whenever in this title an amendment is expressed in terms of a section, the reference shall be considered to be made to a section or other provision of the Internal Revenue Code of 1986.",
+              ],
+            },
+            amend("/pl/s2"),
+          ],
+        },
+        { kind: "title", id: "/pl/t8", body: [amend("/pl/s3")] },
+      ],
+    };
+    const cites = Object.fromEntries(passages(tree, { doc: "d" }).map((p) => [p.id, p.cites]));
+    expect(cites["/pl/s2"]).toEqual(["/us/usc/t26/s6041/a"]);
+    expect(cites["/pl/s3"]).toEqual([]);
+  });
+
+  it("marks what is only proposed", () => {
+    const tree: Part = { kind: "section", id: "H1", body: ["Words."] };
+    expect(passages(tree, { doc: "hr1", proposed: true })[0]?.tags).toEqual(["proposed"]);
+  });
+
   it("keeps passages with no address of their own apart, by document", () => {
     const tree: Part = { kind: "document", body: [{ kind: "p", id: "H1", body: ["Words."] }] };
     expect(passages(tree, { doc: "hr1" }).map((p) => p.id)).toEqual(["hr1#H1"]);

@@ -16,6 +16,12 @@ describe("citations", () => {
     ]);
   });
 
+  it("reads regulation numbers that hold brackets", () => {
+    expect(citations("See § 301.6103(h)(2)-1(b).", usTax)).toEqual([
+      "/us/cfr/t26/s301.6103(h)(2)-1/b",
+    ]);
+  });
+
   it("does not guess what a bare section number means", () => {
     expect(citations("See section 6041 and § 1.6041-1.", {})).toEqual([]);
   });

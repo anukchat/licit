@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { type CiteContext, citations } from "./citations.ts";
+import { type CiteContext, citations, SECTION } from "./citations.ts";
 import { risks } from "./coverage.ts";
-import type { Part } from "./document.ts";
+import { type Part, textOf } from "./document.ts";
 import { leadsInto } from "./pieces.ts";
 
 /** One provision as the library keeps it: found by words or tags, followed by what it cites. */
@@ -16,7 +16,19 @@ export const Passage = z.object({
 export type Passage = z.infer<typeof Passage>;
 
 const DEFINITION = /\bterm\s+[“"‘'][^”"’']+[”"’']\s+(?:means|includes)\b/i;
-const REGULATION = /^(?:§\s*)?(\d+\.[^\s()]*(?:\([a-z]\)-\d+[A-Z]?)?)((?:\([^)]*\))*)$/;
+const REGULATION = new RegExp(String.raw`^(?:§\s*)?(${SECTION})((?:\([^)]*\))*)$`);
+
+// Codes a law may name once and then cite by section number alone.
+const CODES: [name: RegExp, address: string][] = [[/Internal Revenue Code of 1986/, "/us/usc/t26"]];
+const DECLARES =
+  /in this (title|subtitle|Act|chapter|section)\b.{0,200}reference shall be considered to be made to a section or other provision of (the [^.]+)/s;
+
+/** The code that bare section numbers mean in this part, if something inside it says so. */
+function declared(part: Part): string | undefined {
+  const [, scope, code = ""] = DECLARES.exec(textOf(part)) ?? [];
+  if (scope?.toLowerCase() !== part.kind.toLowerCase()) return undefined;
+  return CODES.find(([name]) => name.test(code))?.[1];
+}
 
 function address(id: string, parent: string, context: CiteContext): string {
   if (id.startsWith("/")) return id;
@@ -28,10 +40,15 @@ function address(id: string, parent: string, context: CiteContext): string {
   return parent.includes("#") ? `${parent}/${id}` : `${parent.split("/")[0] || parent}#${id}`;
 }
 
-export function passages(tree: Part, options: { doc: string } & CiteContext): Passage[] {
+export type Reading = { doc: string; proposed?: boolean } & CiteContext;
+
+export function passages(tree: Part, options: Reading): Passage[] {
   const found = new Map<string, Passage>();
 
-  const visit = (part: Part, parent: string, above: string[]) => {
+  const scoped = /reference shall be considered to be made to/.test(textOf(tree));
+
+  const visit = (part: Part, parent: string, above: string[], section = options.section) => {
+    const means = (scoped && declared(part)) || section;
     const id = part.id ? address(part.id, parent, options) : parent;
     const title = [part.label, part.heading].filter(Boolean).join(" ");
     const path = title ? [...above, title] : above;
@@ -44,6 +61,7 @@ export function passages(tree: Part, options: { doc: string } & CiteContext): Pa
       }
       passage.text = [passage.text, text].filter(Boolean).join("\n");
       passage.cites.push(...(part.cites ?? []));
+      passage.cites.push(...citations(text, { ...options, ...(means && { section: means }) }));
     }
     let lead = "";
     let children = false;
@@ -54,7 +72,7 @@ export function passages(tree: Part, options: { doc: string } & CiteContext): Pa
       }
       children = true;
       const leadIn = leadsInto(lead);
-      visit(item, id, leadIn ? [...path, leadIn] : path);
+      visit(item, id, leadIn ? [...path, leadIn] : path, means);
     }
   };
   visit(tree, options.doc, []);
@@ -62,7 +80,8 @@ export function passages(tree: Part, options: { doc: string } & CiteContext): Pa
   return [...found.values()].map((passage) => {
     const tags: string[] = risks(passage.text);
     if (DEFINITION.test(passage.text)) tags.push("definition");
-    const cites = new Set([...passage.cites, ...citations(passage.text, options)]);
+    if (options.proposed) tags.push("proposed");
+    const cites = new Set(passage.cites);
     cites.delete(passage.id);
     return { ...passage, tags, cites: [...cites] };
   });
