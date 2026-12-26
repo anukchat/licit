@@ -29,9 +29,7 @@ export const config = z
     /** Trial: a directory set up by `pnpm qmd` whose qmd index answers searches instead of ours. */
     LECIT_QMD: z.string().optional(),
     LECIT_QMD_RERANK: z.stringbool().default(true),
-    /** Lets Google's decision model order search results and check answers. */
-    GEMINI_API_KEY: z.string().optional(),
-    /** TypeSafe's Jev decision model; used before Gemini when both keys are set. */
+    /** Lets TypeSafe's Jev decision model order search results and check answers. */
     JEV_API_KEY: z.string().optional(),
     DATABASE_URL: z.string().default("postgres://lecit:lecit@127.0.0.1:5432/lecit"),
     LECIT_DATA: z.string().default("data"),

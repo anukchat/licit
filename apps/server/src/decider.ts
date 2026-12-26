@@ -1,9 +1,8 @@
-import { geminiDecider, jevDecider } from "@lecit/adapters";
+import { jevDecider } from "@lecit/adapters";
 import { config } from "./config.ts";
 
-/** The decision model the keys allow, if any. */
+/** The decision model, when its key is set. */
 export function decider(options: { retries?: number } = {}) {
-  const { JEV_API_KEY: jev, GEMINI_API_KEY: gemini } = config;
+  const { JEV_API_KEY: jev } = config;
   if (jev) return { name: "Jev", ...jevDecider({ apiKey: jev, ...options }) };
-  if (gemini) return { name: "Gemini", ...geminiDecider({ apiKey: gemini, ...options }) };
 }

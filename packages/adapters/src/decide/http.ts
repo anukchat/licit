@@ -13,42 +13,19 @@ type Options = {
   wait?: (ms: number) => Promise<unknown>;
 };
 
-// Both services take named questions and answer with a probability; only the envelope differs.
-type Service = {
-  url: string;
-  headers: (apiKey: string) => Record<string, string>;
-  model: string;
-  content: "input" | "state";
-};
-
-export const geminiDecider = (options: Options) =>
-  decider(options, {
-    url: "https://generativelanguage.googleapis.com/v1beta/decisions",
-    headers: (apiKey) => ({ "x-goog-api-key": apiKey }),
-    model: "gemini-decision-2",
-    content: "input",
-  });
-
-export const jevDecider = (options: Options) =>
-  decider(options, {
-    url: "https://api.typesafe.ai/v1/systemone",
-    headers: (apiKey) => ({ authorization: `Bearer ${apiKey}` }),
-    model: "jev-latest",
-    content: "state",
-  });
-
-function decider(options: Options, service: Service): Decider {
-  const { apiKey, model = service.model, retries = 0, wait = setTimeout } = options;
+/** TypeSafe's Jev: named questions in, a probability for each out. */
+export function jevDecider(options: Options): Decider {
+  const { apiKey, model = "jev-latest", retries = 0, wait = setTimeout } = options;
   const send = options.fetch ?? fetch;
   return {
     async yes(input, questions) {
       const ask = () =>
-        send(service.url, {
+        send("https://api.typesafe.ai/v1/systemone", {
           method: "POST",
-          headers: { ...service.headers(apiKey), "content-type": "application/json" },
+          headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
           body: JSON.stringify({
             model,
-            [service.content]: input,
+            state: input,
             questions: Object.fromEntries(
               Object.entries(questions).map(([key, instructions]) => [
                 key,
