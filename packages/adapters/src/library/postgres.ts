@@ -104,15 +104,21 @@ export async function openPostgresLibrary(
         .select({ total: sql<number>`count(distinct ${citations.source})::int` })
         .from(citations)
         .where(linking);
+      // What changes a provision matters most to someone reading it.
       const citedBy = await db
-        .selectDistinctOn([citations.source], { id: citations.source, path: passages.path })
-        .from(citations)
-        .innerJoin(
-          passages,
-          and(eq(passages.id, citations.source), eq(passages.doc, citations.doc)),
+        .select({ id: passages.id, path: passages.path, tags: passages.tags })
+        .from(passages)
+        .where(
+          sql`(${passages.id}, ${passages.doc}) in (${db
+            .select({ source: citations.source, doc: citations.doc })
+            .from(citations)
+            .where(linking)})`,
         )
-        .where(linking)
-        .orderBy(citations.source)
+        .orderBy(
+          sql`'proposed' = any(${passages.tags})`,
+          sql`'amends' = any(${passages.tags}) desc`,
+          asc(passages.id),
+        )
         .limit(CITED_BY);
       return {
         ...(passage && { passage }),

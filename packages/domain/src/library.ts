@@ -16,6 +16,7 @@ export const Passage = z.object({
 export type Passage = z.infer<typeof Passage>;
 
 const DEFINITION = /\bterm\s+[“"‘'][^”"’']+[”"’']\s+(?:means|includes)\b/i;
+const AMENDS = /\b(?:is|are) (?:further )?(?:amended|repealed)\b/i;
 const REGULATION = new RegExp(String.raw`^(?:§\s*)?(${SECTION})((?:\([^)]*\))*)$`);
 
 // Codes a law may name once and then cite by section number alone.
@@ -47,9 +48,28 @@ export function passages(tree: Part, options: Reading): Passage[] {
 
   const scoped = /reference shall be considered to be made to/.test(textOf(tree));
 
+  // Headed parts of a page with no ids of its own are addressed by their headings.
+  const taken = new Map<string, number>();
+  const named = (heading: string, parent: string) => {
+    const slug = heading
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "")
+      .slice(0, 60);
+    const id = parent.includes("#") ? `${parent}/${slug}` : `${parent}#${slug}`;
+    const times = (taken.get(id) ?? 0) + 1;
+    taken.set(id, times);
+    return times > 1 ? `${id}-${times}` : id;
+  };
+
   const visit = (part: Part, parent: string, above: string[], section = options.section) => {
     const means = (scoped && declared(part)) || section;
-    const id = part.id ? address(part.id, parent, options) : parent;
+    const headed = part.heading && !parent.startsWith("/");
+    const id = part.id
+      ? address(part.id, parent, options)
+      : headed
+        ? named(part.heading ?? "", parent)
+        : parent;
     const title = [part.label, part.heading].filter(Boolean).join(" ");
     const path = title ? [...above, title] : above;
     const text = part.body.filter((item) => typeof item === "string").join("\n");
@@ -80,6 +100,7 @@ export function passages(tree: Part, options: Reading): Passage[] {
   return [...found.values()].map((passage) => {
     const tags: string[] = risks(passage.text);
     if (DEFINITION.test(passage.text)) tags.push("definition");
+    if (AMENDS.test(passage.text)) tags.push("amends");
     if (options.proposed) tags.push("proposed");
     const cites = new Set(passage.cites);
     cites.delete(passage.id);

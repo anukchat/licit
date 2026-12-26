@@ -2,7 +2,7 @@ import type { Passage } from "@lecit/domain";
 
 export type Search = { tag?: string; under?: string; limit?: number };
 
-export type Listed = { id: string; path: string[] };
+export type Listed = { id: string; path: string[]; tags: string[] };
 
 export type Provision = {
   /** The passage at that address, if it has words of its own. */

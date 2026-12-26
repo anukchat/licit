@@ -109,6 +109,25 @@ describe("passages", () => {
     expect(cites["/pl/s3"]).toEqual([]);
   });
 
+  it("addresses headed parts of a page that has no ids", () => {
+    const tree: Part = {
+      kind: "document",
+      body: [
+        { kind: "section", heading: "What’s New", body: ["The threshold rose."] },
+        { kind: "section", heading: "What’s New", body: ["Again."] },
+      ],
+    };
+    expect(passages(tree, { doc: "page" }).map((p) => p.id)).toEqual([
+      "page#what-s-new",
+      "page#what-s-new-2",
+    ]);
+  });
+
+  it("marks what changes other law", () => {
+    const tree: Part = { kind: "section", id: "/s", body: ["Section 6041(a) is amended."] };
+    expect(passages(tree, { doc: "d" })[0]?.tags).toContain("amends");
+  });
+
   it("marks what is only proposed", () => {
     const tree: Part = { kind: "section", id: "H1", body: ["Words."] };
     expect(passages(tree, { doc: "hr1", proposed: true })[0]?.tags).toEqual(["proposed"]);
