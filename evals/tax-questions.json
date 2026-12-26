@@ -3,6 +3,7 @@
  "statute": "26 U.S.C., uscode.house.gov release through Pub. L. 119-162 except 119-155",
  "regulations": "26 CFR, eCFR as of 2026-12-22",
  "drafted": "2026-12-26",
+ "irsCheck": "Draft answers were compared on 2026-12-26 with the IRS publications and instructions listed per question, including some of their worked examples. Many are 2025 editions, so their yearly figures differ; the law in force on the question date governs. This is not a professional review.",
  "questions": [
   {
    "id": "nanny",
@@ -54,6 +55,11 @@
     "IRS Publication 926 (2026)"
    ],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 926 (2026)"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -80,6 +86,13 @@
     "Rev. Proc. 2025-32"
    ],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 505",
+     "Instructions for 1040S8",
+     "Pub. 501"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -104,6 +117,15 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 503",
+     "Pub. 15b",
+     "Instructions for 2441",
+     "Pub. 505"
+    ],
+    "note": "Pub. 503 (2025) shows the $5,000 exclusion and the old rates; the law for 2026 is $7,500 and up to 50%."
+   },
    "checkedBy": null
   },
   {
@@ -135,6 +157,12 @@
     "Rev. Proc. 2025-32"
    ],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 501"
+    ],
+    "note": "Pub. 501 (2025) gives $5,200; the 2026 figure is $5,300."
+   },
    "checkedBy": null
   },
   {
@@ -157,6 +185,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 970"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -180,6 +213,11 @@
     "Rev. Proc. 2025-32"
    ],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 970"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -200,6 +238,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 970"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -227,6 +270,11 @@
     "Pub. L. 119-21 section 70433"
    ],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for 1099MEC"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -252,6 +300,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for 1099MEC"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -281,6 +334,12 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for 1099K",
+     "Instructions for Form 1040"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -310,6 +369,13 @@
     "Section 530 of the Revenue Act of 1978 (employer relief, not codified in title 26)"
    ],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 15a",
+     "Instructions for Form SS-8",
+     "Instructions for Form 1040"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -348,6 +414,12 @@
     "Social Security wage base: IRS Publication 926 (2026)"
    ],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 334",
+     "Pub. 505"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -373,6 +445,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 505"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -398,6 +475,12 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 587",
+     "Pub. 529"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -427,6 +510,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 463"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -449,6 +537,13 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 583",
+     "Pub. 334"
+    ],
+    "note": "The 180 month period comes from the statute; the publications read do not state it."
+   },
    "checkedBy": null
   },
   {
@@ -457,7 +552,7 @@
    "set": "core",
    "question": "I bought a $40,000 machine for my business. Can I deduct the whole thing now?",
    "appliesTo": "property bought and placed in service in 2026",
-   "draftAnswer": "Generally yes, either by electing to expense it (limit $2,500,000 before indexing, reduced for large purchases and capped at business taxable income) or through 100% bonus depreciation for property acquired after 19 January 2025.",
+   "draftAnswer": "Generally yes, either by electing to expense it (limit $2,560,000 for 2026, reduced once purchases pass $4,090,000, and capped at business taxable income) or through 100% bonus depreciation for property acquired after 19 January 2025.",
    "sections": [
     {
      "id": "/us/usc/t26/s179",
@@ -476,6 +571,12 @@
     "Rev. Proc. 2025-32"
    ],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 946"
+    ],
+    "changed": "Now gives the 2026 limits."
+   },
    "checkedBy": null
   },
   {
@@ -484,7 +585,7 @@
    "set": "core",
    "question": "I lose money on my pottery every year. Can I deduct the losses?",
    "appliesTo": "tax year 2026",
-   "draftAnswer": "Only if the activity is run for profit, judged on all facts; profit in 3 of 5 years creates a presumption. For a hobby the income is taxable and the expenses are not deductible for an individual, since miscellaneous itemized deductions are disallowed.",
+   "draftAnswer": "Only if the activity is run for profit, judged on all facts; profit in 3 of 5 years creates a presumption. For a hobby the income is taxable, net of cost of goods sold. Items deductible anyway (such as some taxes) stay deductible, but the other hobby expenses are not, since miscellaneous itemized deductions are disallowed.",
    "sections": [
     {
      "id": "/us/usc/t26/s183",
@@ -501,10 +602,19 @@
    ],
    "related": [
     "/us/usc/t26/s61",
-    "/us/usc/t26/s162"
+    "/us/usc/t26/s162",
+    "/us/cfr/t26/s1.183-1"
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 525",
+     "Pub. 334"
+    ],
+    "changed": "Added cost of goods sold and items deductible anyway.",
+    "note": "Pub. 525 (2025) does not say that miscellaneous hobby deductions are disallowed."
+   },
    "checkedBy": null
   },
   {
@@ -513,7 +623,7 @@
    "set": "core",
    "question": "I wait tables. Is it true tips aren't taxed any more?",
    "appliesTo": "tax years 2025 through 2028",
-   "draftAnswer": "Not quite. There is an income tax deduction of up to $25,000 for qualified tips in listed occupations, reported on a statement or Form 4137, phased out above $150,000 of modified AGI ($300,000 joint). Social Security and Medicare tax still apply. Married people must file jointly.",
+   "draftAnswer": "Not quite. There is an income tax deduction of up to $25,000 for qualified tips in listed occupations, reported on a statement or Form 4137, phased out above $150,000 of modified AGI ($300,000 joint). Social Security and Medicare tax still apply. A Social Security number is required and married people must file jointly.",
    "sections": [
     {
      "id": "/us/usc/t26/s224",
@@ -532,6 +642,12 @@
     "IRS list of occupations that customarily receive tips"
    ],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for Form 1040"
+    ],
+    "changed": "Added the Social Security number condition."
+   },
    "checkedBy": null
   },
   {
@@ -540,7 +656,7 @@
    "set": "core",
    "question": "I worked a lot of overtime. How much of it is tax free?",
    "appliesTo": "tax years 2025 through 2028",
-   "draftAnswer": "A deduction for the premium part of overtime required by the Fair Labor Standards Act (the half in time and a half), up to $12,500 ($25,000 joint), reduced above $150,000 of modified AGI ($300,000 joint). Payroll taxes still apply.",
+   "draftAnswer": "A deduction for the premium part of overtime required by the Fair Labor Standards Act (the half in time and a half), up to $12,500 ($25,000 joint), reduced above $150,000 of modified AGI ($300,000 joint). A Social Security number is required and married people must file jointly. Payroll taxes still apply.",
    "sections": [
     {
      "id": "/us/usc/t26/s225",
@@ -554,6 +670,12 @@
     "29 U.S.C. 207 (Fair Labor Standards Act)"
    ],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for Form 1040"
+    ],
+    "changed": "Added the Social Security number and joint return conditions."
+   },
    "checkedBy": null
   },
   {
@@ -562,7 +684,7 @@
    "set": "core",
    "question": "I bought a new car with a loan. Is the interest deductible?",
    "appliesTo": "tax years 2025 through 2028",
-   "draftAnswer": "Up to $10,000 a year for a loan taken after 2024 on a new personal-use vehicle with final assembly in the United States, phased out above $100,000 of modified AGI ($200,000 joint). The VIN must be reported. Used cars and leases do not qualify.",
+   "draftAnswer": "Up to $10,000 a year for a loan taken after 2024 secured by a first lien on a new personal-use vehicle with final assembly in the United States, phased out above $100,000 of modified AGI ($200,000 joint). The VIN must be reported. Used cars and leases do not qualify.",
    "sections": [
     {
      "id": "/us/usc/t26/s163",
@@ -574,6 +696,12 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for Form 1040"
+    ],
+    "changed": "Added that the loan must be secured by a first lien."
+   },
    "checkedBy": null
   },
   {
@@ -582,7 +710,7 @@
    "set": "core",
    "question": "I turned 65. Do I get anything extra on my taxes?",
    "appliesTo": "tax year 2026",
-   "draftAnswer": "An additional standard deduction of $1,650 (married) or $2,050 (unmarried), plus a separate $6,000 deduction per person 65 or over for 2025 through 2028, reduced by 6% of modified AGI over $75,000 ($150,000 joint), available whether or not you itemize.",
+   "draftAnswer": "An additional standard deduction of $1,650 (married) or $2,050 (unmarried), plus a separate $6,000 deduction per person 65 or over for 2025 through 2028, reduced by 6% of modified AGI over $75,000 ($150,000 joint), available whether or not you itemize. It requires the person's Social Security number, and married people must file jointly.",
    "sections": [
     {
      "id": "/us/usc/t26/s63",
@@ -601,6 +729,14 @@
     "Rev. Proc. 2025-32"
    ],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 501",
+     "Pub. 505",
+     "Instructions for Form 1040"
+    ],
+    "changed": "Added the Social Security number and joint return conditions."
+   },
    "checkedBy": null
   },
   {
@@ -624,6 +760,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 523"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -649,6 +790,12 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 936"
+    ],
+    "note": "Pub. 936 (2025) says the mortgage insurance premium deduction has expired; the statute allows it again for 2026."
+   },
    "checkedBy": null
   },
   {
@@ -670,6 +817,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for 5695"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -690,6 +842,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 527"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -713,6 +870,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 527"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -734,6 +896,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 505"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -755,6 +922,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 550"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -786,6 +958,13 @@
     "Rev. Proc. 2025-32"
    ],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 550",
+     "Pub. 505",
+     "Pub. 544"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -818,6 +997,11 @@
     "Notice 2014-21"
    ],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for Form 1040"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -844,6 +1028,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 575"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -871,6 +1060,12 @@
     "Notice 2025-67"
    ],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 560",
+     "Pub. 525"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -879,7 +1074,7 @@
    "set": "core",
    "question": "I took money out of my IRA to cover something for a few weeks. Can I put it back without tax?",
    "appliesTo": "distributions in 2026",
-   "draftAnswer": "Yes if the same amount goes back within 60 days, only one such IRA rollover in any 12 months. Otherwise it is income, and possibly subject to the 10% additional tax.",
+   "draftAnswer": "Yes if the same amount goes back within 60 days, only one such IRA rollover in any 12 months. Otherwise it is income, and possibly subject to the 10% additional tax. The IRS can waive the 60 days in cases such as casualty or disaster.",
    "sections": [
     {
      "id": "/us/usc/t26/s408",
@@ -892,6 +1087,12 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 590a"
+    ],
+    "changed": "Added that the IRS can waive the 60 days."
+   },
    "checkedBy": null
   },
   {
@@ -921,6 +1122,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 590b"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -952,6 +1158,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 590b"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -972,6 +1183,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 915"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -997,6 +1213,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 505"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1022,6 +1243,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 4681"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1063,6 +1289,11 @@
     "Rev. Proc. 2025-32"
    ],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for 709"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1087,6 +1318,12 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 505",
+     "Pub. 526"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1112,6 +1349,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 502"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1137,6 +1379,12 @@
     "Rev. Proc. 2025-32"
    ],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 505",
+     "Pub. 501"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1145,7 +1393,7 @@
    "set": "core",
    "question": "I only made $9,000 this year. Do I even have to file?",
    "appliesTo": "tax year 2026",
-   "draftAnswer": "Not for income tax if gross income is below the standard deduction for the filing status (the exemption amount added in the statute is zero for years after 2017). Self-employment net earnings of $400 or more require a return, dependents have lower limits for unearned income, and filing is needed to get back withholding or refundable credits.",
+   "draftAnswer": "Not for income tax if gross income is below the standard deduction for the filing status (the exemption amount added in the statute is zero for years after 2017). Self-employment net earnings of $400 or more require a return, dependents have lower limits for unearned income, and filing is needed to get back withholding or refundable credits. Some situations require a return at any income, such as advance premium tax credit payments, household employment taxes or additional tax on a retirement distribution.",
    "sections": [
     {
      "id": "/us/usc/t26/s6012",
@@ -1166,12 +1414,20 @@
    ],
    "related": [
     "/us/usc/t26/s6511",
-    "/us/usc/t26/s32"
+    "/us/usc/t26/s32",
+    "/us/usc/t26/s36B",
+    "/us/cfr/t26/s1.6011-8"
    ],
    "otherSources": [
     "Rev. Proc. 2025-32"
    ],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 501"
+    ],
+    "changed": "Added situations that require a return at any income."
+   },
    "checkedBy": null
   },
   {
@@ -1213,6 +1469,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for Form 1040"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1221,7 +1482,7 @@
    "set": "core",
    "question": "I never filed last year and I owe money. What happens now?",
    "appliesTo": "return for 2025",
-   "draftAnswer": "Failure to file costs 5% of the unpaid tax a month up to 25%, failure to pay 0.5% a month up to 25% (the first is reduced by the second in overlapping months), with a minimum penalty after 60 days, plus interest. Reasonable cause can remove penalties. File as soon as possible.",
+   "draftAnswer": "Failure to file costs 5% of the unpaid tax a month up to 25%, failure to pay 0.5% a month up to 25% (the first is reduced by the second in overlapping months), with a minimum after 60 days late of the smaller of $525 or the tax due (returns due in 2026), plus interest. Reasonable cause can remove penalties. File as soon as possible.",
    "sections": [
     {
      "id": "/us/usc/t26/s6651",
@@ -1242,9 +1503,16 @@
     "/us/usc/t26/s6654"
    ],
    "otherSources": [
-    "Rev. Proc. giving the minimum failure to file penalty for returns due in 2026"
+    "Instructions for Form 1040 (2025): minimum failure to file penalty"
    ],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for Form 1040",
+     "Pub. 17"
+    ],
+    "changed": "Added the minimum penalty amount."
+   },
    "checkedBy": null
   },
   {
@@ -1253,7 +1521,7 @@
    "set": "core",
    "question": "I can't pay my tax bill all at once. Can I pay monthly?",
    "appliesTo": "current rules",
-   "draftAnswer": "The IRS may agree to installments, and must accept one for an income tax balance of $10,000 or less paid within three years by a taxpayer with a clean five-year history. Interest and a reduced failure to pay penalty continue.",
+   "draftAnswer": "The IRS may agree to installments, and must accept one if the income tax owed (before interest and penalties) is $10,000 or less, the person cannot pay it in full, will pay within three years, and in the past five years filed and paid on time and had no installment agreement. Interest and a reduced failure to pay penalty continue.",
    "sections": [
     {
      "id": "/us/usc/t26/s6159",
@@ -1270,6 +1538,12 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for 9465"
+    ],
+    "changed": "Added that the person cannot pay in full and had no installment agreement in five years."
+   },
    "checkedBy": null
   },
   {
@@ -1278,7 +1552,7 @@
    "set": "core",
    "question": "How long should I keep my tax papers in case they audit me?",
    "appliesTo": "returns already filed",
-   "draftAnswer": "At least three years from filing; six years if more than 25% of gross income was omitted; indefinitely if no return or a fraudulent one. Keep property basis records until the period closes after disposal.",
+   "draftAnswer": "At least three years from filing; six years if more than 25% of gross income was omitted; indefinitely if no return or a fraudulent one; seven years for a claim about a worthless security or bad debt. Keep property basis records until the period closes after disposal.",
    "sections": [
     {
      "id": "/us/usc/t26/s6501",
@@ -1298,6 +1572,12 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 583"
+    ],
+    "changed": "Added the seven year period for worthless securities and bad debts."
+   },
    "checkedBy": null
   },
   {
@@ -1306,7 +1586,7 @@
    "set": "core",
    "question": "I moved to Portugal and work there. Do I still pay US tax?",
    "appliesTo": "tax year 2026",
-   "draftAnswer": "Citizens are taxed on worldwide income. Up to $132,900 of foreign earned income can be excluded with a foreign tax home and either bona fide residence or 330 days abroad in 12 months, plus a housing amount; foreign tax credits are the alternative. A return is still required and self-employment tax can still apply.",
+   "draftAnswer": "Citizens are taxed on worldwide income. Up to $132,900 of foreign earned income can be excluded with a foreign tax home and either bona fide residence or 330 days abroad in 12 months, plus a housing amount; foreign tax credits are the alternative. Pay as a US government employee does not qualify. A return is still required and self-employment tax can still apply.",
    "sections": [
     {
      "id": "/us/usc/t26/s61",
@@ -1331,6 +1611,13 @@
     "Rev. Proc. 2025-32"
    ],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for 2555",
+     "Pub. 54"
+    ],
+    "changed": "Added that US government pay does not qualify."
+   },
    "checkedBy": null
   },
   {
@@ -1362,6 +1649,11 @@
     "31 U.S.C. 5314 and 31 CFR 1010.350 (FBAR)"
    ],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for 8938"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1387,6 +1679,12 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 15",
+     "Pub. 334"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1395,7 +1693,7 @@
    "set": "extra",
    "question": "I'm separated but not divorced and my kid lives with me. Can I file as head of household?",
    "appliesTo": "tax year 2026",
-   "draftAnswer": "A married person can be treated as unmarried if filing separately, the spouse did not live in the home during the last six months of the year, and the person paid over half the cost of a home that was the child's main home for over half the year. A decree of legal separation also ends married status.",
+   "draftAnswer": "A married person can be treated as unmarried if filing separately, the spouse did not live in the home during the last six months of the year, the person paid over half the cost of a home that was the child's main home for over half the year, and the person can claim the child as a dependent (or could but for releasing that claim to the other parent). A decree of legal separation also ends married status.",
    "sections": [
     {
      "id": "/us/usc/t26/s2",
@@ -1412,6 +1710,12 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 501"
+    ],
+    "changed": "Added that the person must be able to claim the child as a dependent."
+   },
    "checkedBy": null
   },
   {
@@ -1438,6 +1742,12 @@
     "Rev. Proc. 2025-32"
    ],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for 8839",
+     "Pub. 505"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1458,6 +1768,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 970"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1484,6 +1799,11 @@
     "Pub. L. 115-97 section 11051(c) (effective date, in the statutory notes)"
    ],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 504"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1513,12 +1833,18 @@
    ],
    "related": [
     "/us/usc/t26/s168",
-    "/us/usc/t26/s179"
+    "/us/usc/t26/s179",
+    "/us/cfr/t26/s1.274-5T"
    ],
    "otherSources": [
     "IRS standard mileage rate notice for 2026"
    ],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 463"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1527,7 +1853,7 @@
    "set": "extra",
    "question": "I took a client to dinner and a ball game. What can I deduct?",
    "appliesTo": "tax year 2026",
-   "draftAnswer": "Half of the meal, if not lavish, the taxpayer or an employee is present and it is billed or priced separately from the entertainment. The game is not deductible.",
+   "draftAnswer": "Half of the meal, if not lavish, the taxpayer or an employee is present and it is bought or stated separately from the entertainment. The game is not deductible.",
    "sections": [
     {
      "id": "/us/usc/t26/s274",
@@ -1536,6 +1862,10 @@
     {
      "id": "/us/usc/t26/s162",
      "quote": "ordinary and necessary expenses paid or incurred during the taxable year in carrying on any trade or business"
+    },
+    {
+     "id": "/us/cfr/t26/s1.274-11",
+     "quote": "the food or beverages are not considered entertainment if the food or beverages are purchased separately from the entertainment"
     }
    ],
    "related": [
@@ -1543,6 +1873,12 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 463"
+    ],
+    "changed": "Added 26 CFR 1.274-11 (food bought or priced separately), which Pub. 463 relies on."
+   },
    "checkedBy": null
   },
   {
@@ -1576,6 +1912,12 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for 2553"
+    ],
+    "note": "The reasonable salary point was not found in the documents read."
+   },
    "checkedBy": null
   },
   {
@@ -1604,6 +1946,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for 4547"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1626,6 +1973,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for 8936"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1648,6 +2000,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Instructions for 8824"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1673,6 +2030,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 550"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1694,6 +2056,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 575"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1720,6 +2087,11 @@
     "Notice 2025-67"
    ],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 590a"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1744,6 +2116,11 @@
     "Rev. Proc. 2025-19"
    ],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 969"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1765,6 +2142,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 525"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1790,6 +2172,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 4345"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1824,6 +2211,12 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 551",
+     "Pub. 544"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1853,6 +2246,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": true,
+   "irsCheck": {
+    "read": [
+     "Pub. 526"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1861,7 +2259,7 @@
    "set": "extra",
    "question": "I'm a teacher and buy supplies with my own money. Can I deduct any of it?",
    "appliesTo": "tax year 2026",
-   "draftAnswer": "An eligible K-12 educator can deduct up to $350 above the line. From 2026 amounts beyond that can also be an itemized deduction that is not subject to the miscellaneous deduction ban.",
+   "draftAnswer": "An eligible educator (early childhood through grade 12, at least 900 hours in the school year) can deduct up to $350 above the line. From 2026 amounts beyond that can also be an itemized deduction that is not subject to the miscellaneous deduction ban.",
    "sections": [
     {
      "id": "/us/usc/t26/s62",
@@ -1877,6 +2275,13 @@
     "Rev. Proc. 2025-32"
    ],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 529",
+     "Pub. 505"
+    ],
+    "changed": "Said K-12 only; early childhood educators count too, with a 900 hour test."
+   },
    "checkedBy": null
   },
   {
@@ -1899,6 +2304,11 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 556"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1907,7 +2317,7 @@
    "set": "extra",
    "question": "The IRS says I underreported and added 20%. Can they do that?",
    "appliesTo": "current rules",
-   "draftAnswer": "A 20% penalty applies to underpayment from negligence or a substantial understatement (more than the greater of 10% of the correct tax or $5,000). Reasonable cause and good faith is a defence, and written supervisory approval is needed unless the penalty was computed automatically.",
+   "draftAnswer": "A 20% penalty applies to underpayment from negligence or a substantial understatement (more than the greater of 10% of the correct tax, 5% if the section 199A deduction is claimed, or $5,000). Reasonable cause and good faith is a defence, and written supervisory approval is needed unless the penalty was computed automatically.",
    "sections": [
     {
      "id": "/us/usc/t26/s6662",
@@ -1928,6 +2338,13 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 17",
+     "Pub. 556"
+    ],
+    "changed": "Added the 5% threshold when section 199A is claimed."
+   },
    "checkedBy": null
   },
   {
@@ -1955,6 +2372,11 @@
     "31 U.S.C. 5331"
    ],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for 8300"
+    ]
+   },
    "checkedBy": null
   },
   {
@@ -1982,6 +2404,12 @@
     "Rev. Proc. 2011-15 (the $50,000 level)"
    ],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Instructions for 990EZ"
+    ],
+    "note": "The text of 26 CFR 1.6033-6 gives $25,000; current IRS instructions use $50,000."
+   },
    "checkedBy": null
   },
   {
@@ -2007,6 +2435,13 @@
    ],
    "otherSources": [],
    "sharesSectionWithSearchJson": false,
+   "irsCheck": {
+    "read": [
+     "Pub. 3",
+     "Instructions for 3903"
+    ],
+    "note": "Pub. 3 (2025) does not mention intelligence community employees; the Form 3903 instructions include them from 2026."
+   },
    "checkedBy": null
   }
  ]
